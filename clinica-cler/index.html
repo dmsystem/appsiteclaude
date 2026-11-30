@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clínica Cler Odontologia | Dentista em São José do Rio Preto</title>
+<meta name="description" content="Odontologia clínica, estética e infantil na região dos Damhas, em São José do Rio Preto. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#f6efe7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6efe7;--sand:#ede2d5;--paper:#fbf7f2;--terra:#a8553c;--terra2:#c97a5a;--wine:#6e2a2a;
+  --forest:#2f3b34;--ink:#221c19;--mu:#6f625a;--ln:rgba(34,28,25,.12);
+  --r:28px;--ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* banner prévia */
+.pv{background:var(--forest);color:#e9e2d8;font-size:.78rem;text-align:center;padding:8px 14px}
+.pv a{color:#f2c4ad;text-decoration:underline}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;transition:.4s var(--ease)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:78px}
+nav.s{background:rgba(246,239,231,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--ln)}
+.logo{display:flex;align-items:baseline;gap:8px}
+.logo b{font-family:Fraunces,serif;font-weight:400;font-size:2rem;letter-spacing:-.02em;color:var(--terra);line-height:1}
+.logo span{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--forest)}
+.links{display:flex;gap:34px;font-size:.92rem;color:var(--mu)}
+.links a{position:relative}
+.links a:after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--terra);transition:.35s var(--ease)}
+.links a:hover{color:var(--ink)}.links a:hover:after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font-weight:600;font-size:.95rem;transition:.35s var(--ease);white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.b1{background:var(--ink);color:var(--cream)}
+.b1:hover{background:var(--terra);transform:translateY(-2px)}
+.b2{border:1px solid var(--ln);background:rgba(255,255,255,.4)}
+.b2:hover{background:#fff}
+.bt{background:var(--terra);color:#fff;box-shadow:0 14px 40px -12px rgba(168,85,60,.6)}
+.bt:hover{background:var(--wine);transform:translateY(-2px)}
+
+/* hero */
+.hero{padding:40px 0 90px;position:relative}
+.hero .g{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:600}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2.9rem,6.4vw,5.6rem);line-height:.98;letter-spacing:-.035em;margin:22px 0 26px}
+h1 em{font-style:italic;color:var(--terra);font-weight:300}
+.lead{font-size:1.14rem;color:var(--mu);max-width:500px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.chip{font-size:.82rem;padding:8px 14px;border-radius:999px;border:1px solid var(--ln);color:var(--forest);background:rgba(255,255,255,.35)}
+.col{position:relative;height:640px}
+.col .ph{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:0 40px 80px -30px rgba(60,30,20,.45)}
+.col .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease)}
+.col .ph:hover img{transform:scale(1.02)}
+.p1{left:0;top:40px;width:58%;height:520px;border-radius:200px 200px var(--r) var(--r)!important}
+.p2{right:0;top:0;width:38%;height:290px}
+.p3{right:0;bottom:30px;width:38%;height:290px}
+.seal{position:absolute;left:46%;bottom:0;width:150px;height:150px;border-radius:50%;background:var(--forest);color:var(--cream);display:grid;place-items:center;z-index:3;box-shadow:0 20px 50px -15px rgba(0,0,0,.4)}
+.seal svg{position:absolute;inset:0;animation:spin 22s linear infinite}
+.seal i{font-style:normal;font-size:2rem;color:#f2c4ad}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* marquee */
+.mq{background:var(--ink);color:var(--cream);overflow:hidden;padding:26px 0;transform:rotate(-1.2deg) scale(1.04);margin:20px 0}
+.mq .t{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite}
+.mq span{font-family:Fraunces,serif;font-size:2rem;font-weight:300;display:flex;align-items:center;gap:56px;white-space:nowrap}
+.mq span:after{content:"✦";color:var(--terra2);font-size:1.1rem}
+.mq em{font-style:italic;color:#f2c4ad}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:120px 0}
+.h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.04;letter-spacing:-.03em;margin:18px 0 20px}
+.h2 em{font-style:italic;color:var(--terra)}
+.sub{color:var(--mu);font-size:1.08rem;max-width:560px}
+
+/* manifesto */
+.man .g{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.man .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;position:relative}
+.man .ph img{width:100%;height:120%;object-fit:cover}
+.quote{font-family:Fraunces,serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:300;line-height:1.25;letter-spacing:-.015em}
+.quote em{color:var(--terra)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.val{border-top:1px solid var(--ln);padding-top:18px}
+.val b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:1.25rem;margin-bottom:6px}
+.val p{font-size:.93rem;color:var(--mu)}
+
+/* tratamentos */
+.tr{background:var(--paper);border-radius:48px 48px 0 0}
+.tr .hd{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(240px,auto);gap:18px}
+.cd{position:relative;border-radius:var(--r);overflow:hidden;background:var(--sand);padding:32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:240px;isolation:isolate;transition:transform .6s var(--ease)}
+.cd:hover{transform:translateY(-6px)}
+.cd.im{color:#fff}
+.cd.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.cd.im:hover img{transform:scale(1.06)}
+.cd.im:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,12,10,0) 35%,rgba(20,12,10,.78))}
+.cd .n{position:absolute;top:26px;left:32px;font-size:.78rem;letter-spacing:.2em;opacity:.7}
+.cd h3{font-family:Fraunces,serif;font-weight:400;font-size:1.75rem;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+.cd p{font-size:.95rem;opacity:.82;max-width:420px}
+.c1{grid-column:span 7;grid-row:span 2}.c2{grid-column:span 5}.c3{grid-column:span 5;background:var(--forest);color:var(--cream)}
+.c4{grid-column:span 4;background:var(--terra);color:#fff}.c5{grid-column:span 4;grid-row:span 1}.c6{grid-column:span 4}
+.cd .ar{position:absolute;top:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;opacity:.6;transition:.4s var(--ease)}
+.cd:hover .ar{opacity:1;transform:rotate(-45deg)}
+
+/* infantil */
+.kid{background:var(--paper)}
+.kid .box{background:linear-gradient(135deg,#f3ddd0,#efe3d6);border-radius:48px;padding:70px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;overflow:hidden}
+.kid .box:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,122,90,.35),transparent 70%);right:-120px;top:-120px}
+.kid .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative;z-index:1}
+.kid .duo div{border-radius:24px;overflow:hidden;aspect-ratio:3/4}
+.kid .duo div:nth-child(2){transform:translateY(48px)}
+.kid .duo img{width:100%;height:100%;object-fit:cover}
+.ticks{list-style:none;margin-top:28px;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li:before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--terra) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;margin-top:2px}
+
+/* jornada */
+.jn .g{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.sticky{position:sticky;top:120px;align-self:start}
+.steps{display:grid;gap:18px}
+.st{border:1px solid var(--ln);border-radius:24px;padding:34px;background:rgba(255,255,255,.35);display:grid;grid-template-columns:70px 1fr;gap:20px;transition:.5s var(--ease)}
+.st:hover{background:#fff;box-shadow:0 30px 60px -30px rgba(60,30,20,.25)}
+.st .k{font-family:Fraunces,serif;font-size:2.6rem;font-weight:300;color:var(--terra);line-height:1}
+.st h4{font-family:Fraunces,serif;font-weight:400;font-size:1.35rem;margin-bottom:6px}
+.st p{color:var(--mu);font-size:.97rem}
+.jn .ph{margin-top:40px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/11}
+.jn .ph img{width:100%;height:100%;object-fit:cover}
+
+/* time */
+.tm{background:var(--forest);color:var(--cream);border-radius:48px;margin:0 2vw}
+.tm .sub{color:rgba(246,239,231,.7)}
+.tm .h2 em{color:#f2c4ad}
+.tm .eyebrow{color:#f2c4ad}
+.team{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;margin-top:56px}
+.pf{border-radius:var(--r);overflow:hidden;position:relative;min-height:440px;background:#3b4840}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf .cap{position:absolute;left:16px;right:16px;bottom:16px;padding:20px 22px;border-radius:20px;background:rgba(34,28,25,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15)}
+.pf .cap b{font-family:Fraunces,serif;font-weight:400;font-size:1.3rem;display:block}
+.pf .cap span{font-size:.88rem;opacity:.8}
+.pf.tx{display:flex;flex-direction:column;justify-content:space-between;padding:36px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.pf.tx b{font-family:Fraunces,serif;font-weight:300;font-size:2rem;line-height:1.1}
+.pf.tx p{opacity:.75}
+.pf.tx .tag{display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#f2c4ad;margin-bottom:14px}
+
+/* galeria */
+.gal{overflow:hidden}
+.rail{display:flex;gap:18px;margin-top:50px;padding-left:4vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:10px;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 auto;width:clamp(240px,26vw,340px);aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;scroll-snap-align:start}
+.rail figure:nth-child(even){margin-top:50px}
+.rail img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.rail figure:hover img{transform:scale(1.05)}
+.hint{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:.88rem;margin-top:10px}
+
+/* faq */
+.fq .g{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+details{border-bottom:1px solid var(--ln);padding:26px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:Fraunces,serif;font-size:1.35rem;font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;transition:.4s var(--ease)}
+details[open] summary i{transform:rotate(45deg);background:var(--ink);color:var(--cream)}
+details p{color:var(--mu);margin-top:14px;max-width:620px}
+
+/* final */
+.fin{padding:0 0 120px}
+.fin .box{position:relative;border-radius:48px;overflow:hidden;padding:110px 70px;color:#fff;isolation:isolate;text-align:center}
+.fin .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.fin .box:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(40,20,15,.55),rgba(110,42,42,.82))}
+.fin .h2{font-size:clamp(2.4rem,5.4vw,4.6rem)}
+.fin .h2 em{color:#f6c9b2}
+.fin p{opacity:.85;max-width:520px;margin:0 auto}
+.fin .cta{justify-content:center}
+.fin .b2{color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
+
+/* contato */
+.ct .g{display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
+.info{display:grid;gap:14px}
+.ic{display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:22px;background:var(--paper);border:1px solid var(--ln)}
+.ic .o{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:var(--sand);display:grid;place-items:center;color:var(--terra)}
+.ic .o svg{width:22px;height:22px}
+.ic small{display:block;color:var(--mu);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.ic b{font-weight:500}
+.map{border-radius:var(--r);overflow:hidden;min-height:420px;border:1px solid var(--ln)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.5) sepia(.25) contrast(.95)}
+
+footer{border-top:1px solid var(--ln);padding:40px 0 110px;color:var(--mu);font-size:.88rem}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+/* whatsapp flutuante */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 16px 40px -10px rgba(37,211,102,.7)}
+.wa svg{width:30px;height:30px}
+.wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.2s infinite}
+@keyframes pulse{to{transform:scale(1.6);opacity:0}}
+.mbar{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.word{display:inline-block;overflow:hidden;vertical-align:top}
+.word>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.ready .word>span{transform:none}
+
+@media (max-width:980px){
+  .links{display:none}
+  .hero .g,.man .g,.kid .box,.jn .g,.fq .g,.ct .g{grid-template-columns:1fr}
+  .col{height:520px}
+  .p1{height:440px}.p2,.p3{height:240px}
+  .bento{grid-template-columns:1fr 1fr}
+  .c1,.c2,.c3,.c4,.c5,.c6{grid-column:span 2;grid-row:auto}
+  .c1{min-height:420px}
+  .team{grid-template-columns:1fr}
+  .sticky{position:static}
+  .kid .box{padding:44px 28px}
+  .man .g{gap:44px}
+}
+@media (max-width:600px){
+  section{padding:84px 0}
+  nav .in{height:66px}
+  nav .btn{display:none}
+  .logo b{font-size:1.7rem}
+  .col{height:440px}
+  .p1{width:62%;height:380px;top:20px}
+  .p2,.p3{width:34%;height:200px}
+  .seal{width:112px;height:112px;left:40%}
+  .vals{grid-template-columns:1fr}
+  .mq span{font-size:1.5rem}
+  .st{grid-template-columns:1fr;padding:26px}
+  .fin .box{padding:80px 26px}
+  .tm{border-radius:32px}
+  .wa{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
+  .mbar a{display:flex;justify-content:center;align-items:center;gap:8px;padding:16px;border-radius:18px;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.35)}
+  .mbar .l{background:var(--ink);color:var(--cream)}
+  .mbar .w{background:#25d366;color:#fff}
+  .mbar svg{width:18px;height:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.word>span{transform:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="pv">Prévia criada pela <a href="https://siteautonomo.com.br" target="_blank" rel="noopener">Site Autônomo</a> para a Clínica Cler. Este ainda não é o site oficial da clínica.</div>
+
+<nav id="nav"><div class="wrap in">
+  <a href="#" class="logo"><b>cler</b><span>odontologia</span></a>
+  <div class="links"><a href="#tratamentos">Tratamentos</a><a href="#infantil">Infantil</a><a href="#time">Equipe</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
+  <a class="btn b1" href="https://wa.me/5517991153769?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a>
+</div></nav>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow rv">Damhas · São José do Rio Preto</span>
+    <h1 class="split">Cuidado de verdade, do <em>primeiro sorriso</em> ao seu melhor sorriso.</h1>
+    <p class="lead rv d1">Odontologia clínica, estética e infantil com diagnóstico completo e um plano feito para você. Um ambiente pensado para você e sua família se sentirem acolhidos em cada etapa.</p>
+    <div class="cta rv d2">
+      <a class="btn bt" href="https://wa.me/5517991153769?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Agendar pelo WhatsApp</a>
+      <a class="btn b2" href="#tratamentos">Ver tratamentos</a>
+    </div>
+    <div class="chips rv d3"><span class="chip">Odontopediatria</span><span class="chip">Clareamento</span><span class="chip">Implantes</span><span class="chip">Prótese</span><span class="chip">Botox</span></div>
+  </div>
+  <div class="col">
+    <div class="ph p1 rv"><img src="fotos/infantil-escovacao.jpg" alt="Atendimento infantil na Clínica Cler" data-par="-0.06"></div>
+    <div class="ph p2 rv d1"><img src="fotos/recepcao-logo.jpg" alt="Recepção da Clínica Cler" data-par="0.05"></div>
+    <div class="ph p3 rv d2"><img src="fotos/atendimento1.jpg" alt="Atendimento odontológico" data-par="0.04"></div>
+    <div class="seal rv d3">
+      <svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs><text font-family="Inter" font-size="11.5" letter-spacing="4.2" fill="#e9e2d8"><textPath href="#c">CLÍNICA CLER · ODONTOLOGIA · RIO PRETO ·</textPath></text></svg>
+      <i>✦</i>
+    </div>
+  </div>
+</div></header>
+
+<div style="overflow:hidden;padding:24px 0"><div class="mq"><div class="t">
+  <span>Odontopediatria</span><span><em>Clareamento</em></span><span>Implantes dentários</span><span><em>Prótese</em></span><span>Cirurgia gengival</span><span><em>Extração de siso</em></span><span>Botox</span><span><em>Diagnóstico completo</em></span>
+  <span>Odontopediatria</span><span><em>Clareamento</em></span><span>Implantes dentários</span><span><em>Prótese</em></span><span>Cirurgia gengival</span><span><em>Extração de siso</em></span><span>Botox</span><span><em>Diagnóstico completo</em></span>
+</div></div></div>
+
+<section class="man"><div class="wrap g">
+  <div class="ph rv"><img src="fotos/diagnostico.jpg" alt="Diagnóstico explicado ao paciente" data-par="-0.08"></div>
+  <div>
+    <span class="eyebrow rv">Nosso propósito</span>
+    <p class="quote rv d1" style="margin-top:22px">Odontologia também é sobre <em>confiança</em>, acolhimento e a forma como cada paciente se sente durante o processo.</p>
+    <p class="sub rv d2" style="margin-top:22px">Na Cler, todo tratamento começa ouvindo você. Não importa há quanto tempo você não vai ao dentista: o mais importante é começar, sem julgamentos.</p>
+    <div class="vals">
+      <div class="val rv"><b>Diagnóstico completo</b><p>Avaliação cuidadosa antes de qualquer tratamento.</p></div>
+      <div class="val rv d1"><b>Orientação clara</b><p>Você entende cada etapa e decide com segurança.</p></div>
+      <div class="val rv d2"><b>Para toda a família</b><p>Do cuidado infantil aos tratamentos estéticos.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="tr" id="tratamentos"><div class="wrap">
+  <div class="hd">
+    <div><span class="eyebrow rv">Tratamentos</span><h2 class="h2 rv d1">Tudo o que seu sorriso<br>precisa, <em>em um só lugar</em>.</h2></div>
+    <p class="sub rv d2">Uma equipe com áreas que se completam: clínica geral, estética, infantil, implantes, prótese e cirurgia.</p>
+  </div>
+  <div class="bento">
+    <a class="cd im c1 rv" href="#infantil"><img src="fotos/infantil3.jpg" alt="Odontopediatria" data-par="-0.05"><span class="n">01</span><span class="ar">↗</span><h3>Odontopediatria</h3><p>Seu pequeno é recebido com cuidado em cada etapa, para criar uma relação tranquila com o dentista desde cedo.</p></a>
+    <div class="cd im c2 rv d1"><img src="fotos/atendimento2.jpg" alt="Clareamento dental"><span class="n">02</span><h3>Clareamento</h3><p>De consultório ou caseiro, sempre com avaliação e acompanhamento profissional.</p></div>
+    <div class="cd c3 rv d2"><span class="n">03</span><span class="ar">↗</span><h3>Implantes e cirurgia</h3><p>Implantes dentários, cirurgia gengival e extração de siso, com técnica e cuidado individual.</p></div>
+    <div class="cd c4 rv"><span class="n">04</span><span class="ar">↗</span><h3>Prótese</h3><p>Reabilitação para voltar a sorrir e mastigar com conforto e segurança.</p></div>
+    <div class="cd im c5 rv d1"><img src="fotos/estetica1.jpg" alt="Botox na Clínica Cler"><span class="n">05</span><h3>Botox</h3><p>Planejado para valorizar sua naturalidade, com avaliação individual.</p></div>
+    <div class="cd im c6 rv d2"><img src="fotos/modelos-dentes.jpg" alt="Clínica geral e prevenção"><span class="n">06</span><h3>Clínica geral</h3><p>Prevenção e tratamentos do dia a dia para manter a saúde bucal em dia.</p></div>
+  </div>
+</div></section>
+
+<section class="kid" id="infantil"><div class="wrap">
+  <div class="box">
+    <div style="position:relative;z-index:1">
+      <span class="eyebrow rv">Cler Kids</span>
+      <h2 class="h2 rv d1">Ir ao dentista pode ser <em>leve</em> para o seu filho.</h2>
+      <p class="sub rv d2">O cuidado com a saúde bucal das crianças começa em casa, nos pequenos hábitos. E continua aqui, com um atendimento paciente e acolhedor.</p>
+      <ul class="ticks rv d3">
+        <li>Primeira consulta pensada para a criança conhecer o ambiente</li>
+        <li>Orientação para os pais sobre escovação e hábitos</li>
+        <li>Prevenção para evitar tratamentos maiores no futuro</li>
+      </ul>
+      <div class="cta rv d3"><a class="btn b1" href="https://wa.me/5517991153769?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener">Agendar consulta infantil</a></div>
+    </div>
+    <div class="duo"><div class="rv"><img src="fotos/infantil2.jpg" alt="Atendimento infantil"></div><div class="rv d2"><img src="fotos/infantil-escovacao.jpg" alt="Escovação infantil"></div></div>
+  </div>
+</div></section>
+
+<section class="jn"><div class="wrap g">
+  <div class="sticky">
+    <span class="eyebrow rv">Como funciona</span>
+    <h2 class="h2 rv d1">Do primeiro contato ao <em>sorriso pronto</em>.</h2>
+    <p class="sub rv d2">Sem pressa e sem surpresa: você sabe exatamente o que vai ser feito e por quê.</p>
+    <div class="ph rv d3"><img src="fotos/equipe-procedimento.jpg" alt="Equipe preparando atendimento" data-par="-0.05"></div>
+  </div>
+  <div class="steps">
+    <div class="st rv"><span class="k">01</span><div><h4>Você chama no WhatsApp</h4><p>Conta o que está sentindo ou o que deseja melhorar e escolhe o melhor horário.</p></div></div>
+    <div class="st rv"><span class="k">02</span><div><h4>Avaliação e diagnóstico</h4><p>Antes de qualquer tratamento, fazemos uma avaliação completa e, se preciso, exames de imagem.</p></div></div>
+    <div class="st rv"><span class="k">03</span><div><h4>Plano personalizado</h4><p>Explicamos as opções com clareza, para você decidir com segurança.</p></div></div>
+    <div class="st rv"><span class="k">04</span><div><h4>Tratamento e acompanhamento</h4><p>Cuidado em cada etapa e retorno para garantir que tudo siga bem.</p></div></div>
+  </div>
+</div></section>
+
+<section class="tm" id="time"><div class="wrap">
+  <span class="eyebrow rv">Equipe</span>
+  <h2 class="h2 rv d1">Profissionais que <em>se completam</em>.</h2>
+  <p class="sub rv d2">Um time que não para de crescer, para oferecer um atendimento cada vez mais completo.</p>
+  <div class="team">
+    <div class="pf rv"><img src="fotos/dentista-retrato.jpg" alt="Dra. Daniela"><div class="cap"><b>Dra. Daniela</b><span>Cirurgia gengival, implantes e siso</span></div></div>
+    <div class="pf tx rv d1"><div><span class="tag">Prótese e cirurgia</span><b>Dr. Renato Silveira</b></div><p>Chegou à Cler para ampliar as possibilidades de cuidado em reabilitação oral.</p></div>
+    <div class="pf rv d2"><img src="fotos/estetica2.jpg" alt="Atendimento estético"><div class="cap"><b>Estética e clínica geral</b><span>Clareamento, botox e prevenção</span></div></div>
+  </div>
+</div></section>
+
+<section class="gal"><div class="wrap">
+  <span class="eyebrow rv">O espaço</span>
+  <h2 class="h2 rv d1">Um lugar pensado para você <em>se sentir bem</em>.</h2>
+  <p class="hint rv d2">Arraste para o lado →</p>
+</div>
+<div class="rail" id="rail">
+  <figure><img src="fotos/recepcao-logo.jpg" alt="Recepção" loading="lazy"></figure>
+  <figure><img src="fotos/atendimento1.jpg" alt="Atendimento" loading="lazy"></figure>
+  <figure><img src="fotos/modelos-dentes.jpg" alt="Orientação ao paciente" loading="lazy"></figure>
+  <figure><img src="fotos/infantil3.jpg" alt="Atendimento infantil" loading="lazy"></figure>
+  <figure><img src="fotos/estetica1.jpg" alt="Procedimento estético" loading="lazy"></figure>
+  <figure><img src="fotos/diagnostico.jpg" alt="Diagnóstico" loading="lazy"></figure>
+  <figure><img src="fotos/atendimento2.jpg" alt="Atendimento" loading="lazy"></figure>
+  <figure><img src="fotos/equipe-procedimento.jpg" alt="Equipe" loading="lazy"></figure>
+</div></section>
+
+<section class="fq" id="duvidas"><div class="wrap g">
+  <div><span class="eyebrow rv">Dúvidas</span><h2 class="h2 rv d1">Perguntas <em>frequentes</em></h2><p class="sub rv d2">Não achou sua resposta? Chama a gente no WhatsApp.</p></div>
+  <div class="rv d1">
+    <details open><summary>Como faço para agendar?<i>+</i></summary><p>É só tocar em qualquer botão de WhatsApp desta página. A equipe responde e encontra o melhor horário para você.</p></details>
+    <details><summary>A primeira consulta é uma avaliação?<i>+</i></summary><p>Sim. Antes de qualquer tratamento fazemos um diagnóstico completo e explicamos as opções com clareza.</p></details>
+    <details><summary>Vocês atendem crianças?<i>+</i></summary><p>Sim. A Cler tem atendimento infantil, com um cuidado especial para a criança se sentir segura desde a primeira visita.</p></details>
+    <details><summary>Qual clareamento é melhor para mim?<i>+</i></summary><p>Depende de cada caso. O de consultório e o caseiro funcionam de formas diferentes, e a avaliação mostra qual faz mais sentido para você.</p></details>
+    <details><summary>Faz tempo que não vou ao dentista. Tudo bem?<i>+</i></summary><p>Tudo bem. Aqui não existe julgamento. O mais importante é começar, e a gente te acompanha em cada passo.</p></details>
+  </div>
+</div></section>
+
+<div class="fin"><div class="wrap"><div class="box">
+  <img src="fotos/atendimento1.jpg" alt="" data-par="-0.06">
+  <span class="eyebrow rv" style="color:#f6c9b2;justify-content:center">Agenda aberta</span>
+  <h2 class="h2 rv d1">Seu próximo sorriso<br>começa com <em>uma mensagem</em>.</h2>
+  <p class="rv d2">Agende sua avaliação e conheça a Clínica Cler.</p>
+  <div class="cta rv d3">
+    <a class="btn bt" href="https://wa.me/5517991153769?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+    <a class="btn b2" href="https://www.instagram.com/clinica.cler/" target="_blank" rel="noopener">Ver o Instagram</a>
+  </div>
+</div></div></div>
+
+<section class="ct" id="contato" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow rv">Contato</span>
+  <h2 class="h2 rv d1" style="margin-bottom:40px">Venha nos <em>conhecer</em>.</h2>
+  <div class="g">
+    <div class="info">
+      <a class="ic rv" href="https://www.google.com/maps/search/?api=1&query=Av.+Silvio+Dela+Roveri,+263,+Jardim+Yolanda,+S%C3%A3o+Jos%C3%A9+do+Rio+Preto" target="_blank" rel="noopener"><span class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><small>Endereço</small><b>Av. Silvio Dela Roveri, 263<br>Jardim Yolanda (região dos Damhas)<br>São José do Rio Preto, SP</b></div></a>
+      <a class="ic rv d1" href="https://wa.me/5517991153769" target="_blank" rel="noopener"><span class="o"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><div><small>WhatsApp</small><b>(17) 99115-3769</b></div></a>
+      <a class="ic rv d2" href="https://www.instagram.com/clinica.cler/" target="_blank" rel="noopener"><span class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><div><small>Instagram</small><b>@clinica.cler</b></div></a>
+    </div>
+    <div class="map rv d1"><iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Av.+Silvio+Dela+Roveri,+263,+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+SP&output=embed"></iframe></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap in">
+  <a href="#" class="logo"><b>cler</b><span>odontologia</span></a>
+  <span>Clínica Cler Odontologia · São José do Rio Preto, SP</span>
+  <span>Prévia por <a href="https://siteautonomo.com.br" style="text-decoration:underline">Site Autônomo</a></span>
+</div></footer>
+
+<a class="wa" href="https://wa.me/5517991153769?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<div class="mbar">
+  <a class="l" href="https://www.google.com/maps/search/?api=1&query=Av.+Silvio+Dela+Roveri,+263,+S%C3%A3o+Jos%C3%A9+do+Rio+Preto" target="_blank" rel="noopener">Como chegar</a>
+  <a class="w" href="https://wa.me/5517991153769?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Agendar</a>
+</div>
+
+<script>
+// título palavra por palavra
+document.querySelectorAll('.split').forEach(h=>{
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.appendChild(document.createTextNode(w));return}const o=document.createElement('span');o.className='word';const i=document.createElement('span');i.textContent=w;o.appendChild(i);f.appendChild(o)});c.replaceWith(f)}
+    else walk(c)})};
+  walk(h);
+  h.querySelectorAll('.word>span').forEach((s,k)=>s.style.transitionDelay=(k*0.06)+'s');
+});
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('ready'),80));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// nav
+const nav=document.getElementById('nav');
+// parallax
+const par=[...document.querySelectorAll('[data-par]')];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(){
+  nav.classList.toggle('s',scrollY>20);
+  if(!reduce){const vh=innerHeight;par.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2);im.style.transform='translateY('+(c*parseFloat(im.dataset.par))+'px) scale(1.12)'})}
+}
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});tick();
+// arrastar galeria
+const rail=document.getElementById('rail');let dn=false,sx=0,sl=0;
+rail.addEventListener('mousedown',e=>{dn=true;sx=e.pageX;sl=rail.scrollLeft;rail.style.scrollSnapType='none'});
+addEventListener('mouseup',()=>{dn=false;rail.style.scrollSnapType=''});
+rail.addEventListener('mousemove',e=>{if(!dn)return;e.preventDefault();rail.scrollLeft=sl-(e.pageX-sx)*1.3});
+</script>
+</body>
+</html>
