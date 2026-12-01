@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo-sm.webp">
+<title>Criadouro Ferreira Costa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,800&family=Manrope:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: orgulhoso e elegante, de criador premiado; noite, ouro e plumagem negra.
+   IDEA: o site se comporta como um catálogo de exposição ornitológica, com fichas de cada ave.
+   PICTURE: o brasão do criadouro com halo azul, e um periquito em SVG que veste a cor de cada mutação.
+   COLOUR and TYPE: azul-noite dominante, ouro de apoio, azul elétrico como acento; Archivo pesado, Manrope no texto, um traço manuscrito como no logo.
+   LAYOUT: cena central no topo, faixas cheias, grade de fichas filtráveis, contato que monta a mensagem de WhatsApp. */
+:root{color-scheme:dark;--bg:#060a13;--bg2:#0b1222;--card:#0f1830;--line:#1d2a47;--ink:#eef2fa;--mute:#9fb0cc;--gold:#e2b04e;--gold2:#f6d58a;--blue:#3a8dff;
+--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin-top:14px;font-size:17px}
+.script{font-family:"Dancing Script",cursive;color:var(--gold);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,border-color 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1204}
+.btn.ghost{background:transparent;border-color:#2b3c63;color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(hover:hover){.btn.ghost:hover{border-color:var(--gold)}.btn.gold:hover{background:var(--gold2)}}
+.ico{width:18px;height:18px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid #121c33}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 16px Archivo,sans-serif;letter-spacing:-.01em}
+.brand img{width:40px;height:40px;border-radius:50%;flex:none}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;transition:color 200ms ease}
+@media(hover:hover){.links a:hover{color:var(--ink)}}
+.nav .btn{min-height:42px;padding:0 16px}
+@media(max-width:760px){.links{order:3;width:100%;margin:0 -12px}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding-top:clamp(36px,6vw,72px);background:
+radial-gradient(60% 55% at 50% 38%,rgba(58,141,255,.28),transparent 70%),
+radial-gradient(40% 30% at 50% 60%,rgba(226,176,78,.12),transparent 70%),var(--bg)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--bg))}
+.crest{position:relative;width:min(440px,78vw);aspect-ratio:1;margin:0 auto}
+.crest img{position:relative;width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.halo{position:absolute;inset:-7%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(246,213,138,.55) 28%,transparent 38% 70%,rgba(58,141,255,.5) 80%,transparent 90%);filter:blur(18px);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.feathers{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero h1{position:relative;z-index:1;font-size:clamp(40px,6.4vw,76px);font-weight:800;margin-top:26px}
+.hero h1 .script{display:block;font-size:.8em;letter-spacing:0;margin-top:2px}
+.hero .lead{margin:16px auto 0;position:relative;z-index:1}
+.cta{position:relative;z-index:1;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.facts{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;margin:48px auto 0;border:1px solid var(--line);border-radius:20px;background:rgba(11,18,34,.7)}
+.facts div{padding:18px 14px}.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font:800 22px Archivo,sans-serif;color:var(--gold2);white-space:nowrap}
+.facts span{color:var(--mute);font-size:14px}
+@media(max-width:600px){.facts{grid-template-columns:1fr}.facts div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pillars{display:grid;gap:14px}
+.pill{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--bg2)}
+.pill svg{width:48px;height:48px;padding:11px;border-radius:14px;background:#14213f;color:var(--gold)}
+.pill p{color:var(--mute);font-size:15px;margin-top:4px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* mutações */
+.mut{background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg2))}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px Manrope,sans-serif;cursor:pointer;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
+.tab:active{transform:scale(.97)}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab small{opacity:.6;font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:transform 200ms var(--ease-out),border-color 200ms ease}
+.card:active{transform:scale(.98)}
+@media(hover:hover){.card:hover{border-color:#34508a;transform:translateY(-3px)}}
+.card .art{height:190px;background:radial-gradient(70% 80% at 50% 70%,var(--glow,#1a2c55),transparent 75%),#0a1226;display:grid;place-items:center}
+.card .art svg{height:170px;width:auto}
+.card .txt{padding:16px 18px 20px}
+.card p{color:var(--mute);font-size:14.5px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:999px;background:#16244a;color:#b9cdf5;font-size:13px;font-weight:600}
+.tag.mel{background:rgba(226,176,78,.14);color:var(--gold2)}
+.star{position:absolute;top:14px;right:14px;padding:4px 10px;border-radius:999px;background:var(--gold);color:#1a1204;font-size:12.5px;font-weight:800}
+[hidden]{display:none!important}
+
+/* dialog */
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:26px;background:var(--bg2);color:var(--ink);transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out),display 220ms allow-discrete,overlay 220ms allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:scale(.96)}}
+dialog:not([open]){opacity:0;transform:scale(.98)}
+dialog::backdrop{background:rgba(2,5,12,.7);backdrop-filter:blur(6px)}
+.dlg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.dlg .art{display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 65%,var(--glow,#1a2c55),transparent 75%),#0a1226;min-height:280px}
+.dlg .art svg{width:80%;max-height:300px}
+.dlg .body{padding:28px}
+.dlg h3{font-size:30px;font-weight:800}
+.dlg ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.dlg li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;color:var(--mute);font-size:15px}
+.dlg li::before{content:"";width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--gold)}
+.dlg dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:18px 0 0;font-size:15px}
+.dlg dt{color:var(--mute)}.dlg dd{margin:0;font-weight:700}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--ink);font-size:22px;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.x:active{transform:scale(.94)}
+@media(max-width:640px){.dlg{grid-template-columns:1fr}.dlg .art{min-height:220px}}
+
+/* herança */
+.inh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.inh div{padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--bg)}
+.inh b{font:800 34px Archivo,sans-serif;color:var(--gold);display:block;margin-bottom:6px}
+.inh p{color:var(--mute);font-size:15px;margin-top:6px}
+@media(max-width:960px){.inh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.inh{grid-template-columns:1fr}}
+
+/* plantel */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+select,input,textarea{min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Manrope,sans-serif;width:100%}
+.filters select{width:auto}
+.birds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:20px}
+.bird{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.bird .art{width:96px;height:110px;border-radius:14px;background:radial-gradient(80% 80% at 50% 70%,var(--glow,#1a2c55),transparent 80%),#0a1226;display:grid;place-items:center}
+.bird .art svg{height:100px}
+.bird h3{font-size:17px}
+.bird .meta{color:var(--mute);font-size:14px;margin-top:2px}
+.bird .ring{font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.st.d{background:rgba(58,141,255,.16);color:#9cc4ff}.st.r{background:rgba(226,176,78,.15);color:var(--gold2)}.st.m{background:#1a2440;color:var(--mute)}
+.bird a{font-size:14px;font-weight:700;color:var(--gold2);display:inline-block;margin-top:8px;padding:6px 0}
+.note{color:var(--mute);font-size:13.5px;margin-top:14px}
+.empty{color:var(--mute);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:20px;grid-column:1/-1}
+
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);background:linear-gradient(135deg,#0c1630,#081022);border:1px solid var(--line);border-radius:30px;padding:clamp(24px,4vw,52px)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14.5px;color:var(--mute)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.info{display:grid;gap:14px;margin-top:24px}
+.info div{display:flex;gap:12px;align-items:flex-start;color:var(--mute)}
+.info b{color:var(--ink);display:block}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font:700 18px Archivo,sans-serif;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;color:var(--gold);transition:transform 200ms var(--ease-out)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:16px;max-width:70ch}
+.faq{max-width:860px}
+
+footer{border-top:1px solid #121c33;padding:36px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer img{width:52px;height:52px;border-radius:50%}
+
+/* entrada ao rolar */
+.rv{opacity:0;transform:translateY(14px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.halo{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition-duration:0ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="cw"><path d="M88 90C122 88 146 128 138 184C120 176 98 154 86 122Z"/></clipPath>
+    <clipPath id="ch"><circle cx="74" cy="60" r="30"/></clipPath>
+    <symbol id="bud" viewBox="0 0 200 250">
+      <ellipse cx="100" cy="242" rx="60" ry="5" fill="#000" opacity=".35"/>
+      <path d="M116 150L156 236L142 239L102 160Z" style="fill:var(--tail)"/>
+      <path d="M72 70C40 90 42 162 82 188C112 204 138 178 134 140C130 104 106 70 72 70Z" style="fill:var(--body)"/>
+      <path d="M60 120C62 160 80 184 104 190C84 192 56 172 52 136Z" fill="#000" opacity=".18"/>
+      <circle cx="74" cy="60" r="30" style="fill:var(--head)"/>
+      <g clip-path="url(#ch)" style="stroke:var(--bar)" fill="none" stroke-width="1.7" stroke-linecap="round" opacity=".55" id="hbars"></g>
+      <path d="M46 58C44 88 60 100 84 98C72 86 68 72 64 52Z" style="fill:var(--mask)"/>
+      <ellipse cx="66" cy="84" rx="6" ry="9" style="fill:var(--cheek)" transform="rotate(-20 66 84)"/>
+      <g style="fill:var(--spots)"><circle cx="58" cy="96" r="2.6"/><circle cx="66" cy="99" r="2.6"/><circle cx="74" cy="99" r="2.6"/></g>
+      <path d="M88 90C122 88 146 128 138 184C120 176 98 154 86 122Z" style="fill:var(--wbg)"/>
+      <g clip-path="url(#cw)" style="stroke:var(--wing)" fill="none" stroke-width="4.5" stroke-linecap="round" id="wbars"></g>
+      <path d="M88 90C122 88 146 128 138 184" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+      <path d="M50 52C40 56 38 70 46 76C46 66 50 58 56 56Z" fill="#e8b04a"/>
+      <path d="M50 46C52 42 60 42 62 46C58 50 52 50 50 46Z" style="fill:var(--cere)"/>
+      <circle cx="68" cy="52" r="5.2" style="fill:var(--ring)"/><circle cx="68" cy="52" r="3.6" style="fill:var(--eye)"/><circle cx="66.8" cy="50.8" r="1.1" fill="#fff"/>
+      <path d="M78 184l-4 10M84 186l2 9M98 188l-3 8M104 188l3 8" stroke="#8d8f99" stroke-width="3.2" stroke-linecap="round"/><rect x="30" y="193" width="140" height="10" rx="5" fill="#8a6a3a"/><rect x="30" y="193" width="140" height="3" rx="1.5" fill="#c79b5a"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="nav">
+    <a class="brand" href="#topo"><img src="logo-sm.webp" alt="">Ferreira Costa</a>
+    <div class="links">
+      <a href="#criadouro">O criadouro</a><a href="#mutacoes">Mutações</a><a href="#heranca">Genética</a><a href="#plantel">Plantel</a><a href="#contato">Contato</a>
+    </div>
+    <a class="btn gold wa" href="#contato">WhatsApp</a>
+  </div>
+</nav>
+
+<header class="hero band" id="topo">
+  <svg class="feathers" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#3a8dff" stroke-opacity=".35" stroke-width="1.2" id="fea"></g>
+  </svg>
+  <div class="crest"><div class="halo"></div><img src="logo.webp" alt="Brasão do Criadouro Ferreira Costa, periquito de manto negro com asas abertas" width="560" height="560"></div>
+  <h1>Criadouro Ferreira Costa <span class="script">O mentor dos mantos negros</span></h1>
+  <p class="lead">Periquitos australianos melânicos criados com seleção genética, manejo cuidadoso e registro na Federação Ornitológica do Brasil. Direto de São Bento do Una, Pernambuco.</p>
+  <div class="cta"><a class="btn gold" href="#mutacoes">Conhecer as mutações</a><a class="btn ghost" href="#plantel">Ver o plantel</a></div>
+  <div class="facts">
+    <div><b>FOB ND 066</b><span>Criador registrado</span></div>
+    <div><b>São Bento do Una</b><span>Agreste de Pernambuco</span></div>
+    <div><b>Melânicos</b><span>Manto negro, cara negra, antracite</span></div>
+  </div>
+</header>
+
+<section class="band" id="criadouro">
+  <div class="wrap about">
+    <div class="rv">
+      <h2>Plumagem escura, linhagem clara</h2>
+      <p class="lead">O Criadouro Ferreira Costa se dedica ao periquito australiano com foco nas mutações melânicas, aquelas que intensificam a melanina e dão às aves o visual escuro e profundo que virou a nossa marca. Cada casal é formado pensando em tipo, postura, saúde e na fixação da cor.</p>
+      <p class="lead">Trabalhamos com aves anilhadas e acompanhamos as gerações para que quem leva um filhote saiba de onde ele vem e o que ele pode transmitir.</p>
+    </div>
+    <div class="pillars">
+      <div class="pill rv" style="--d:60ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M7 21c0-2 10-2 10 0M8 7h8M8 17h8"/></svg><div><h3>Seleção genética</h3><p>Casais planejados por mutação e por fenótipo, com registro de cada cruzamento.</p></div></div>
+      <div class="pill rv" style="--d:120ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg><div><h3>Manejo e bem-estar</h3><p>Alimentação balanceada, higiene diária e acompanhamento da saúde de todo o plantel.</p></div></div>
+      <div class="pill rv" style="--d:180ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg><div><h3>Anilha e registro FOB</h3><p>Filhotes com anilha fechada e origem rastreável pelo registro ND 066.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band mut" id="mutacoes">
+  <div class="wrap">
+    <div class="head rv"><div><h2>Mutações</h2><p class="lead">Um guia das cores e padrões que trabalhamos e que mais aparecem no periquito australiano. Toque numa ficha para ver a herança e as características.</p></div></div>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Filtrar mutações"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="heranca">
+  <div class="wrap">
+    <h2 class="rv">Como cada mutação passa adiante</h2>
+    <p class="lead rv">Saber o tipo de herança é o que permite planejar um casal. Estes são os quatro modos que aparecem nas fichas acima.</p>
+    <div class="inh">
+      <div class="rv"><b>D</b><h3>Dominante</h3><p>Basta um dos pais. Uma ave com o gene sempre mostra a cor, então não existe portador oculto.</p></div>
+      <div class="rv" style="--d:60ms"><b>DI</b><h3>Dominante incompleta</h3><p>Fator simples e fator duplo têm aparências diferentes, como no antracite e no fator escuro.</p></div>
+      <div class="rv" style="--d:120ms"><b>R</b><h3>Recessiva</h3><p>Precisa vir dos dois pais. Aves "portadoras" parecem normais, mas carregam o gene.</p></div>
+      <div class="rv" style="--d:180ms"><b>LS</b><h3>Ligada ao sexo</h3><p>O gene está no cromossomo Z. Machos podem ser portadores, fêmeas mostram ou não mostram.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band mut" id="plantel">
+  <div class="wrap">
+    <h2 class="rv">Plantel</h2>
+    <p class="lead rv">Reprodutores e filhotes da temporada. Para reservar, mande a anilha da ave pelo WhatsApp.</p>
+    <div class="filters">
+      <select id="fm" aria-label="Filtrar por mutação"></select>
+      <select id="fs" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option>Disponível</option><option>Reservado</option><option>Matriz</option></select>
+    </div>
+    <div class="birds" id="birds"></div>
+    <p class="note">Aves de exemplo, para mostrar como o plantel aparece no site. Troque pelas aves reais do criadouro.</p>
+  </div>
+</section>
+
+<section class="band" id="contato">
+  <div class="wrap contact">
+    <div>
+      <h2>Vamos conversar</h2>
+      <p class="lead">Interesse em filhotes, troca de reprodutores ou visita ao criadouro. Preencha e a mensagem abre pronta no seu WhatsApp.</p>
+      <div class="info">
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#e2b04e" stroke-width="2"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>São Bento do Una, PE</b>Visitas somente com horário marcado</div></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#e2b04e" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b id="tel">(81) 9 0000-0000</b>Número de exemplo, troque pelo número do criadouro</div></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#e2b04e" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg><div><b>FOB ND 066</b>Federação Ornitológica do Brasil</div></div>
+      </div>
+    </div>
+    <form id="form">
+      <div class="row2"><label>Seu nome<input id="nome" required autocomplete="name"></label><label>Cidade<input id="cidade" autocomplete="address-level2"></label></div>
+      <label>Interesse<select id="int"><option>Comprar filhotes</option><option>Reprodutores</option><option>Agendar visita</option><option>Outro assunto</option></select></label>
+      <label>Mutação de interesse<select id="mi"></select></label>
+      <label>Mensagem<textarea id="msg" rows="3" placeholder="Conte o que você procura"></textarea></label>
+      <button class="btn gold" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Preparar mensagem</button>
+      <a class="btn ghost" id="go" hidden target="_blank" rel="noopener">Abrir conversa no WhatsApp</a>
+      <p class="note" id="fnote" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap faq">
+    <h2 class="rv" style="margin-bottom:12px">Perguntas frequentes</h2>
+    <details><summary>Vocês enviam aves para outras cidades?</summary><p>Combinamos caso a caso, sempre respeitando o transporte legal e o bem-estar da ave. Fale com a gente pelo WhatsApp para ver as opções para a sua região.</p></details>
+    <details><summary>O que é um periquito melânico?</summary><p>É a ave que carrega mutações que aumentam a melanina, como manto negro, cara negra e antracite. O resultado é uma plumagem bem mais escura que a do periquito comum.</p></details>
+    <details><summary>As aves saem anilhadas?</summary><p>Sim. Os filhotes recebem anilha fechada com a identificação do criadouro, o que garante a origem e facilita o registro.</p></details>
+    <details><summary>Posso visitar o criadouro?</summary><p>Pode, com horário marcado. Assim a rotina das aves não é interrompida e conseguimos atender você com calma.</p></details>
+  </div>
+</section>
+
+<footer><div class="wrap"><div style="display:flex;gap:14px;align-items:center"><img src="logo-sm.webp" alt=""><div><b style="color:var(--ink)">Criadouro Ferreira Costa</b><br>São Bento do Una, PE · FOB ND 066</div></div><span class="script" style="font-size:22px">O mentor dos mantos negros</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="x" id="dx" aria-label="Fechar">×</button><div class="dlg" id="dbody"></div></dialog>
+
+<script>
+{
+// Coloque aqui o número do WhatsApp com DDI e DDD, só dígitos. Ex.: '5581999999999'. Vazio = o WhatsApp pede para escolher o contato.
+const WHATSAPP = '';
+const wa = t => (WHATSAPP ? 'https://wa.me/' + WHATSAPP : 'https://wa.me/') + '?text=' + encodeURIComponent(t);
+
+const base = {body:'#5fbf3a',head:'#f2d43c',mask:'#f6dc4a',bar:'#111',wbg:'#f2d43c',wing:'#111',tail:'#1f4e8a',cheek:'#6a4cc2',spots:'#111',cere:'#3a6fe0',eye:'#111',ring:'#fff',glow:'#1f3a24'};
+const blue = {...base,body:'#5aa9e6',head:'#f3f6fb',mask:'#f3f6fb',wbg:'#f3f6fb',glow:'#163257'};
+const M = [
+ {id:'manto',n:'Manto Negro',g:'mel',h:'Dominante',star:1,c:{...blue,body:'#58708c',head:'#22303f',bar:'#0b0f15',mask:'#e6ecf4',wbg:'#151a22',wing:'#5f6f86',tail:'#0e1218',glow:'#1b2a46'},
+  d:'Mutação brasileira recente que concentra melanina na cabeça, na nuca e no manto. As costas e a parte de cima do corpo ficam bem escuras, enquanto o peito e o ventre mantêm a cor de base. É a especialidade da casa.',
+  t:['Cabeça, nuca e dorso muito escurecidos','Ventre na cor de base, criando contraste','Combina bem com violeta, opalino e arlequim recessivo','Herança descrita por criadores como dominante: não há portador oculto'],o:'Brasil, década de 2020'},
+ {id:'cara',n:'Cara Negra',g:'mel',h:'Recessiva',c:{...blue,body:'#3e5a86',head:'#d9e0ea',mask:'#2a2f38',cheek:'#22262d',spots:'#22262d',wbg:'#eef1f6',glow:'#18294a'},
+  d:'Conhecida lá fora como blackface. Concentra pigmento escuro na máscara e no abdômen e escurece o corpo como um todo, dando à ave um rosto sombreado muito marcante.',
+  t:['Máscara escura no lugar da amarela ou branca','Abdômen com pigmento escuro','Como é recessiva, dois pais normais portadores podem gerar filhotes cara negra'],o:'Holanda, anos 1990'},
+ {id:'antr',n:'Antracite',g:'mel',h:'Dominante incompleta',c:{...blue,body:'#2b2f36',head:'#e8ecf2',mask:'#eef1f6',cheek:'#1c1f24',wbg:'#eef1f6',tail:'#15171b',glow:'#20242c'},
+  d:'Escurece o corpo de maneira uniforme. Com um fator a ave fica cinza-carvão médio; com dois fatores o corpo fica quase preto, a cor mais escura conhecida no periquito.',
+  t:['Fator simples: cinza-carvão médio','Fator duplo: corpo quase preto','Bochechas também escurecem','Muito usada para aprofundar a cor de outras melânicas'],o:'Alemanha, 1998'},
+ {id:'cinza',n:'Cinza',g:'cor',h:'Dominante',c:{...blue,body:'#8a939e',cheek:'#5d6672',tail:'#2a2e34',glow:'#22293a'},
+  d:'O cinza dominante troca o azul do corpo por tons de cinza, do claro ao escuro conforme o fator escuro presente. Na série verde produz o verde-cinza.',
+  t:['Corpo cinza em vez de azul','Bochechas cinza-azuladas','Cauda escura, quase preta'],o:'Austrália, anos 1930'},
+ {id:'sel',n:'Verde (selvagem)',g:'cor',h:'Forma original',c:base,
+  d:'A cor da natureza e a base de toda a genética. Corpo verde, máscara amarela com pintas pretas, ondulações negras sobre fundo amarelo na cabeça e nas asas.',
+  t:['Verde claro, verde escuro ou oliva conforme o fator escuro','Seis pintas na garganta','Referência para entender qualquer outra mutação'],o:'Austrália, ave silvestre'},
+ {id:'azul',n:'Azul',g:'cor',h:'Recessiva',c:blue,
+  d:'Retira o pigmento amarelo da plumagem. O verde vira azul-céu e a máscara amarela vira branca. É a porta de entrada da série azul, onde vivem a maioria das melânicas.',
+  t:['Máscara e fundo das asas brancos','Corpo azul-céu','Base para cobalto, malva, violeta e cinza'],o:'Europa, anos 1880'},
+ {id:'escuro',n:'Fator Escuro',g:'cor',h:'Dominante incompleta',c:{...blue,body:'#2d4fb0',glow:'#16245a'},
+  d:'Escurece a cor de corpo em degraus. Na série azul, um fator dá o cobalto e dois fatores dão o malva. Na série verde, verde escuro e oliva.',
+  t:['Um fator: cobalto ou verde escuro','Dois fatores: malva ou oliva','Essencial para tons profundos nas melânicas'],o:'França, anos 1910'},
+ {id:'violeta',n:'Violeta',g:'cor',h:'Dominante',c:{...blue,body:'#6b4bc4',glow:'#2a1c55'},
+  d:'Adiciona um tom violeta à cor de corpo. O violeta mais intenso aparece quando combinado com um fator escuro sobre a série azul.',
+  t:['Visual mais forte com cobalto e um fator violeta','Também altera discretamente a série verde','Muito usado em exposição'],o:'Europa, anos 1920'},
+ {id:'opal',n:'Opalino',g:'pad',h:'Ligada ao sexo',c:{...blue,body:'#4f8fd8',head:'#e9eef6',bar:'#5d6b80',wbg:'#4f8fd8',wing:'#151a22',glow:'#163257'},
+  d:'Reduz as ondulações da cabeça e da nuca, forma um "V" limpo nas costas e espalha a cor do corpo pelo centro das penas das asas.',
+  t:['Cabeça e nuca mais limpas','Asas com a cor do corpo entre as marcas','Machos podem ser portadores, fêmeas não'],o:'Austrália, anos 1930'},
+ {id:'spangle',n:'Spangle',g:'pad',h:'Dominante incompleta',c:{...blue,wbg:'#1a1f27',wing:'#f3f6fb',spots:'#e7ecf3',glow:'#163257'},
+  d:'Inverte o desenho das asas: o centro das penas fica claro e a borda escura. Com dois fatores a ave fica quase toda branca ou amarela, de olhos pretos.',
+  t:['Penas das asas com centro claro','Pintas da garganta viram pequenos alvos','Fator duplo: ave clara de olhos pretos'],o:'Austrália, anos 1970'},
+ {id:'canela',n:'Canela',g:'dil',h:'Ligada ao sexo',c:{...base,body:'#7fc65a',bar:'#7a5234',wing:'#7a5234',spots:'#7a5234',tail:'#5c6f86',glow:'#2c2a1c'},
+  d:'Troca as marcas pretas por um marrom quente e suaviza a cor de corpo. Os filhotes nascem com olhos vinho, que escurecem com os dias.',
+  t:['Ondulações marrons no lugar das pretas','Cor de corpo um pouco mais clara','Muito usada para dar maciez às penas'],o:'Inglaterra, anos 1930'},
+ {id:'caraam',n:'Cara Amarela',g:'cor',h:'Dominante (alelo do azul)',c:{...blue,mask:'#f4d64a',head:'#f6ecb8',wbg:'#f6ecb8',body:'#4fb0c9',glow:'#123a4a'},
+  d:'Ave da série azul que conserva um pouco do pigmento amarelo na máscara e, em algumas formas, no corpo. O resultado é a máscara amarela sobre um corpo azul ou azul-esverdeado.',
+  t:['Máscara amarela sobre corpo azul','Tipos 1 e 2 com intensidades diferentes de amarelo','Pertence à mesma série genética do azul'],o:'Europa, anos 1930'},
+ {id:'ino',n:'Lutino e Albino',g:'dil',h:'Ligada ao sexo',c:{...base,body:'#f7e05a',head:'#f7e05a',mask:'#fbe873',bar:'#f7e05a',wbg:'#f7e05a',wing:'#fff6b8',tail:'#fff4c2',cheek:'#e9e4f6',spots:'#f7e05a',eye:'#b3122a',ring:'#b3122a',glow:'#3a3216'},
+  d:'Remove a melanina por completo. Na série verde resulta no lutino amarelo e na série azul no albino branco, ambos de olhos vermelhos.',
+  t:['Sem marcas escuras','Olhos vermelhos','Bochechas branco-prateadas'],o:'Europa, anos 1930'},
+ {id:'clara',n:'Asa Clara',g:'dil',h:'Recessiva',c:{...blue,body:'#3d7fe0',wing:'#cfd8e6',bar:'#cfd8e6',spots:'#cfd8e6',glow:'#163257'},
+  d:'Clareia muito as asas e mantém a cor de corpo forte e brilhante. O contraste entre o corpo saturado e as asas quase brancas é o que define a boa asa clara.',
+  t:['Asas muito claras','Corpo com cor intensa','Pede seleção cuidadosa para manter o contraste'],o:'Austrália, anos 1930'}
+];
+const G = [['all','Todas'],['mel','Melânicas'],['cor','Cor de base'],['pad','Padrão'],['dil','Diluição']];
+const GN = {mel:'Melânica',cor:'Cor de base',pad:'Padrão',dil:'Diluição'};
+const vars = c => Object.entries(c).map(([k,v]) => '--' + k + ':' + v).join(';');
+const art = (m, cls='') => `<svg viewBox="0 0 200 250" class="${cls}" style="${vars(m.c)}" role="img" aria-label="Ilustração de periquito ${m.n}"><use href="#bud"/></svg>`;
+
+// ondulações das asas e da cabeça (desenhadas uma vez no símbolo)
+let wb = '';
+for (let y = 88; y < 190; y += 10) for (let x = 80 + (y / 10 % 2) * 7; x < 146; x += 14) wb += `<path d="M${x} ${y}q7 7 14 0"/>`;
+document.getElementById('wbars').innerHTML = wb;
+let hb = '';
+for (let y = 41; y < 82; y += 5.5) hb += `<path d="M${50 + (y - 32) * .3} ${y}q12 5 24 0t24 0"/>`;
+document.getElementById('hbars').innerHTML = hb;
+
+// penas decorativas do topo
+let fe = '';
+for (let i = 0; i < 14; i++) { const a = i * 0.22 - 1.4, x = 600 + Math.cos(a) * 520, y = 420 + Math.sin(a) * 340; fe += `<path d="M600 420Q${(600 + x) / 2 + 40} ${(420 + y) / 2 - 60} ${x.toFixed(0)} ${y.toFixed(0)}"/>`; }
+document.getElementById('fea').innerHTML = fe;
+
+// abas e grade de mutações
+const tabs = document.getElementById('tabs'), grid = document.getElementById('grid');
+tabs.innerHTML = G.map(([k, l], i) => `<button class="tab" data-g="${k}" aria-pressed="${i === 0}">${l}<small>${k === 'all' ? M.length : M.filter(m => m.g === k).length}</small></button>`).join('');
+grid.innerHTML = M.map((m, i) => `<button class="card rv" style="--d:${(i % 4) * 50}ms;--glow:${m.c.glow}" data-g="${m.g}" data-id="${m.id}">
+  ${m.star ? '<span class="star">Especialidade</span>' : ''}<div class="art">${art(m)}</div>
+  <div class="txt"><h3>${m.n}</h3><p>${m.d}</p><span class="tag ${m.g === 'mel' ? 'mel' : ''}">${m.h}</span></div></button>`).join('');
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  tabs.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-pressed', t === b));
+  grid.querySelectorAll('.card').forEach(c => { c.hidden = !(b.dataset.g === 'all' || c.dataset.g === b.dataset.g); c.classList.add('in'); });
+});
+
+// ficha detalhada
+const dlg = document.getElementById('dlg'), dbody = document.getElementById('dbody');
+grid.addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const m = M.find(x => x.id === c.dataset.id);
+  dbody.style.setProperty('--glow', m.c.glow);
+  dbody.innerHTML = `<div class="art">${art(m)}</div><div class="body"><span class="tag ${m.g === 'mel' ? 'mel' : ''}" style="margin:0 0 10px">${GN[m.g]}</span><h3 id="dt">${m.n}</h3><p class="lead" style="font-size:15.5px">${m.d}</p>
+  <dl><dt>Herança</dt><dd>${m.h}</dd><dt>Surgimento</dt><dd>${m.o}</dd></dl><ul>${m.t.map(t => `<li>${t}</li>`).join('')}</ul>
+  <a class="btn gold" style="margin-top:22px" href="${wa('Olá! Tenho interesse em periquitos ' + m.n + ' do Criadouro Ferreira Costa.')}" target="_blank" rel="noopener">Perguntar sobre ${m.n}</a></div>`;
+  dlg.showModal();
+});
+document.getElementById('dx').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+// plantel (exemplo)
+const P = [
+ ['FC-066-001','manto','Macho',2025,'Matriz'],['FC-066-014','manto','Fêmea',2025,'Matriz'],['FC-066-031','manto','Macho',2026,'Disponível'],
+ ['FC-066-033','manto','Fêmea',2026,'Reservado'],['FC-066-008','antr','Macho',2025,'Matriz'],['FC-066-040','antr','Fêmea',2026,'Disponível'],
+ ['FC-066-019','cara','Macho',2025,'Matriz'],['FC-066-044','cara','Fêmea',2026,'Disponível'],['FC-066-047','violeta','Macho',2026,'Disponível'],
+ ['FC-066-052','opal','Fêmea',2026,'Reservado'],['FC-066-055','spangle','Macho',2026,'Disponível'],['FC-066-058','cinza','Fêmea',2026,'Disponível']
+];
+const fm = document.getElementById('fm'), fs = document.getElementById('fs'), birds = document.getElementById('birds');
+const used = [...new Set(P.map(p => p[1]))];
+fm.innerHTML = '<option value="">Todas as mutações</option>' + used.map(id => `<option value="${id}">${M.find(m => m.id === id).n}</option>`).join('');
+document.getElementById('mi').innerHTML = '<option>Sem preferência</option>' + M.map(m => `<option>${m.n}</option>`).join('');
+const stc = {'Disponível':'d','Reservado':'r','Matriz':'m'};
+const drawBirds = () => {
+  const list = P.filter(p => (!fm.value || p[1] === fm.value) && (!fs.value || p[4] === fs.value));
+  birds.innerHTML = list.length ? list.map(([r, id, s, y, st]) => { const m = M.find(x => x.id === id), c = {...m.c, cere: s === 'Macho' ? '#3a6fe0' : '#c9a57a'};
+    return `<article class="bird" style="--glow:${m.c.glow}"><div class="art">${art({...m, c})}</div><div><h3>${m.n}</h3><div class="meta">${s} · ${y} · <span class="ring">${r}</span></div><span class="st ${stc[st]}">${st}</span><br>
+    ${st === 'Disponível' ? `<a href="${wa('Olá! Quero saber da ave ' + r + ' (' + m.n + ', ' + s.toLowerCase() + ').')}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>` : ''}</div></article>`; }).join('')
+    : '<div class="empty">Nenhuma ave com esse filtro agora. Fale com a gente para entrar na lista de espera.</div>';
+};
+fm.onchange = fs.onchange = drawBirds; drawBirds();
+
+// formulário de contato
+const nome = document.getElementById('nome');
+try { nome.value = localStorage.getItem('fc-nome') || ''; } catch (e) {}
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  try { localStorage.setItem('fc-nome', nome.value); } catch (er) {}
+  const v = id => document.getElementById(id).value.trim();
+  const t = `Olá, Criadouro Ferreira Costa! Sou ${v('nome')}${v('cidade') ? ' de ' + v('cidade') : ''}.\nInteresse: ${v('int')}\nMutação: ${v('mi')}${v('msg') ? '\n' + v('msg') : ''}`;
+  const go = document.getElementById('go'); go.href = wa(t); go.hidden = false;
+  document.getElementById('fnote').textContent = 'Mensagem pronta. Toque no botão acima para abrir o WhatsApp e enviar por lá.';
+});
+document.querySelectorAll('.wa').forEach(a => a.href = wa('Olá! Vim pelo site do Criadouro Ferreira Costa.'));
+document.querySelectorAll('.wa').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+
+// revelar ao rolar
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
