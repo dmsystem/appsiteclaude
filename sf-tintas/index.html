@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>S&amp;F Tintas</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loja de bairro confiante e calorosa, fala direto com quem vai pintar a casa.
+   IDEA: um leque de cores de balcão de loja de tintas; tudo vira amostra.
+   PICTURE: fachada ilustrada cuja parede muda de cor ao tocar nas amostras.
+   COLOUR and TYPE: azul-marinho do logo dominante, dourado de apoio, laranja-vermelho como acento; Archivo 900/500.
+   LAYOUT: faixas de ponta a ponta; hero com texto e casa, catálogo em grade, cores, calculadora, sobre, contato. */
+:root{
+  color-scheme:light dark;
+  --navy:#0b1f4b;--navy2:#132d6b;--gold:#e2b04a;--gold2:#b8862b;--hot:#e8452c;--blue:#1e6fd9;
+  --bg:light-dark(#ffffff,#071431);--bg2:light-dark(#f4f1ea,#0d1d45);--ink:light-dark(#0b1f4b,#eef1f8);
+  --mute:light-dark(#4a5677,#a9b3cc);--line:light-dark(#e3ddd0,#22356a);--card:light-dark(#ffffff,#0f2252);
+  --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --wall:#e8452c;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-0.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:900}
+p{max-width:65ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lead{color:var(--mute);font-size:17px;margin:12px 0 0}
+button,.btn{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease}
+.btn:active,.press:active{transform:scale(0.97)}
+.btn-wa{background:#1fa855;color:#fff}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+svg.i{width:20px;height:20px;flex:none}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
+.nav{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:20px}
+.brand img{width:46px;height:46px;border-radius:10px}
+.brand small{display:block;font-weight:500;font-size:12px;color:#c9d2ea}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;color:#dfe5f5;transition:background-color 200ms ease,color 200ms ease}
+.cartbtn{position:relative;background:var(--gold);color:var(--navy);min-height:44px;padding:0 16px}
+.cartbtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--navy);color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){.links a:hover{background:#ffffff1a;color:#fff}.btn-wa:hover{background:#18924a}.btn-gold:hover{background:#f0c264}}
+@media(max-width:860px){.links{display:none}.nav{justify-content:space-between}}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 40%;height:120%;background:radial-gradient(closest-side,#1e6fd955,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:900}
+.hero p{color:#c9d2ea;font-size:18px;margin:18px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-ghost{color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;color:#c9d2ea;font-size:14px}
+.facts span{display:flex;align-items:center;gap:6px}
+.facts svg{color:var(--gold)}
+.scene{position:relative;aspect-ratio:5/4}
+.scene svg{width:100%;height:100%;display:block}
+.wallfill{fill:var(--wall);transition:fill 300ms ease}
+.fan{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;gap:6px;padding:8px;background:#ffffff14;border-radius:16px;backdrop-filter:blur(6px)}
+.chip{width:34px;height:34px;border-radius:9px;border:2px solid #ffffff40;transition:transform 160ms var(--ease-out),border-color 200ms ease}
+.chip[aria-pressed=true]{border-color:#fff;transform:translateY(-4px)}
+.chip:active{transform:scale(0.94)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{order:2}}
+
+/* Hero entrance choreography: título lidera, apoio segue mais curto, casa entra junto */
+.in{animation:rise 600ms var(--ease-out) both}
+.in.d1{animation-delay:90ms}.in.d2{animation-delay:150ms}.in.d3{animation-delay:190ms}
+.scene.in{animation-name:sceneIn;animation-duration:700ms;animation-delay:60ms}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes sceneIn{from{opacity:0;transform:translateY(24px) scale(0.97)}}
+
+/* Faixa */
+.strip{background:var(--gold);color:var(--navy)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px max(5vw,16px)}
+.strip div{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+@media(max-width:860px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Catálogo */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease,border-color 200ms ease}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme=dark] .tab[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}}
+.search{flex:1 1 220px;max-width:320px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform 200ms var(--ease-out),box-shadow 200ms ease}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #0b1f4b66}}
+.card .art{height:120px;border-radius:14px;display:grid;place-items:center;background:var(--bg2)}
+.card .art svg{height:96px}
+.card h3{font-size:19px;font-weight:800}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg2);color:var(--mute)}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.size{min-height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;transition:background-color 200ms ease,border-color 200ms ease}
+.size[aria-pressed=true]{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 12%,transparent)}
+.add{min-height:44px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+:root[data-theme=dark] .add{background:var(--gold);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .add{background:var(--gold);color:var(--navy)}}
+.add:active{transform:scale(0.97)}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:20px}
+
+/* Cores */
+.cores{background:var(--bg2)}
+.cwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.room{border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.room svg{display:block;width:100%;height:auto}
+.picked{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
+.picked b{font-size:20px}
+.picked span{color:var(--mute);font-size:14px;display:block}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:20px}
+.sw{border:0;padding:0;background:var(--card);border-radius:14px;overflow:hidden;text-align:left;color:var(--ink);box-shadow:0 0 0 1px var(--line);transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+.sw i{display:block;height:58px}
+.sw span{display:block;padding:6px 8px;font-size:13px;font-weight:600;line-height:1.2}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sw:active{transform:scale(0.96)}
+@media(max-width:860px){.cwrap{grid-template-columns:1fr}}
+
+/* Calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.form input,.form select,.drawer input,.drawer textarea{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+.form .full{grid-column:1/-1}
+.form small{font-weight:400;color:var(--mute);font-size:13px}
+.result{background:var(--navy);color:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.result .big{font-size:clamp(48px,7vw,80px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
+.result .big small{font-size:0.35em;font-weight:700;color:var(--gold);margin-left:6px}
+.result p{margin:0;color:#c9d2ea}
+.cans{display:flex;flex-wrap:wrap;gap:8px}
+.cans span{background:#ffffff18;padding:8px 12px;border-radius:10px;font-weight:700;white-space:nowrap}
+.result .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+@media(max-width:480px){.form{grid-template-columns:1fr}}
+
+/* Sobre / contato */
+.sobre{background:var(--navy);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.sobre p{color:#c9d2ea;font-size:17px}
+.badge{justify-self:center;width:min(320px,80%);aspect-ratio:1;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -30px #000c,0 0 0 1px #ffffff22}
+.badge img{width:100%;height:100%;display:block}
+.dl{display:grid;gap:10px;margin-top:24px;font-size:15px}
+.dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;border-top:1px solid #ffffff22;padding-top:10px}
+.dl dt{color:var(--gold);font-weight:700}.dl dd{margin:0}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.ccard h3{font-size:18px}
+.ccard p{margin:0;color:var(--mute)}
+.ccard .btn{margin-top:auto;align-self:flex-start}
+.ccard .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--hot)}
+@media(max-width:860px){.two,.contact{grid-template-columns:1fr}.dl div{grid-template-columns:1fr;gap:2px}}
+footer{background:#06112b;color:#9aa6c4;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:28px max(5vw,16px)}
+
+/* Reveal ao rolar (uma vez) */
+.rv{opacity:0;transform:translateY(20px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+.rv.on{opacity:1;transform:none}
+
+/* Gaveta do orçamento */
+.scrim{position:fixed;inset:0;background:#06112b99;z-index:40;opacity:0;pointer-events:none;transition:opacity 300ms ease}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:41;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;transform:translateX(100%);transition:transform 500ms var(--ease-drawer);box-shadow:-20px 0 60px -20px #0008;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer.off{transition:transform 300ms var(--ease-out),visibility 0s 300ms}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px}
+.x{width:44px;height:44px;border-radius:12px;border:0;background:var(--bg2);color:var(--ink);display:grid;place-items:center}
+.items{flex:1;overflow:auto;padding:12px 20px;display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px}
+.item i{width:14px;height:40px;border-radius:4px}
+.item b{display:block;font-size:15px}.item span{font-size:13px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.qty output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.df .row{display:flex;gap:10px}.df .row>*{flex:1}
+.drawer textarea{padding:10px 12px;min-height:70px;resize:vertical}
+.small{font-size:13px;color:var(--mute);margin:0}
+
+/* Toast */
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(380px,calc(100% - 32px))}
+.toast{background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px -12px #000a;opacity:1;transform:translateY(0);transition:opacity 400ms ease,transform 400ms ease}
+@starting-style{.toast{opacity:0;transform:translateY(100%)}}
+.toast.out{opacity:0;transform:translateY(100%)}
+.toast i{width:18px;height:18px;border-radius:5px;flex:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .in,.scene.in{animation-name:fade}
+  .rv{transform:none}
+  .drawer{transition:opacity 200ms ease,visibility 0s;transform:none;opacity:0}
+  .drawer.on{opacity:1}
+  .toast,.card,.chip{transform:none!important}
+  @starting-style{.toast{transform:none}}
+}
+@keyframes fade{from{opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M7 3h7l4 4v14H7V3Zm7 0v4h4M10 12h5M10 16h5"/></symbol>
+</svg>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#inicio"><img src="logo.png" alt="Logo S&amp;F Tintas"><span>S&amp;F Tintas<small>Tintas e pinturas</small></span></a>
+    <div class="links"><a href="#catalogo">Catálogo</a><a href="#cores">Cores</a><a href="#calculadora">Calculadora</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div>
+    <button class="btn cartbtn" id="openCart" aria-label="Abrir orçamento"><svg class="i"><use href="#bag"/></svg>Orçamento <b id="count">0</b></button>
+  </nav>
+</header>
+
+<main id="inicio">
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1 class="in">A cor certa para a sua casa, pertinho de você.</h1>
+      <p class="in d1">Tintas para parede, fachada, madeira, metal e piso, além de massas, impermeabilizantes e acessórios. Monte seu orçamento aqui e receba o atendimento da S&amp;F Tintas direto no WhatsApp.</p>
+      <div class="cta in d2">
+        <a class="btn btn-wa" id="heroWa" href="https://wa.me/5517992415720" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Pedir orçamento</a>
+        <a class="btn btn-ghost" href="#catalogo">Ver catálogo</a>
+      </div>
+      <div class="facts in d3">
+        <span><svg class="i"><use href="#pin"/></svg>Rua Achilles Morato de Carvalho, 921, Jd. Zé Menino</span>
+        <span><svg class="i"><use href="#wa"/></svg>(17) 99241-5720</span>
+      </div>
+    </div>
+    <div class="scene in" aria-label="Ilustração de uma casa com a parede pintada na cor escolhida">
+      <svg viewBox="0 0 500 400" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e6fd9" stop-opacity=".35"/><stop offset="1" stop-color="#0b1f4b" stop-opacity="0"/></linearGradient>
+          <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+          <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b04a"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
+        </defs>
+        <circle cx="70" cy="70" r="34" fill="#e2b04a" opacity=".9"/>
+        
+        <ellipse cx="250" cy="348" rx="240" ry="26" fill="#06112b"/>
+        <rect x="70" y="160" width="250" height="180" class="wallfill"/>
+        <rect x="320" y="200" width="110" height="140" class="wallfill"/>
+        <rect x="320" y="200" width="110" height="140" fill="url(#shade)"/>
+        <path d="M52 170 195 70l143 100z" fill="url(#roof)"/>
+        <path d="M195 70l143 100h-14L195 82z" fill="#fff" opacity=".35"/>
+        <path d="M308 206 375 150l67 56z" fill="#b8862b"/>
+        <rect x="70" y="160" width="250" height="10" fill="#000" opacity=".15"/>
+        <g fill="#0b1f4b"><rect x="170" y="250" width="50" height="90" rx="4"/></g>
+        <circle cx="210" cy="296" r="3" fill="#e2b04a"/>
+        <g fill="#e2b04a" stroke="#0b1f4b" stroke-width="5"><rect x="96" y="200" width="50" height="46" rx="3"/><rect x="244" y="200" width="50" height="46" rx="3"/><rect x="350" y="236" width="50" height="44" rx="3"/></g>
+        <g stroke="#0b1f4b" stroke-width="3"><path d="M121 200v46M96 223h50M269 200v46M244 223h50M375 236v44M350 258h50"/></g>
+        <!-- rolo -->
+        <g transform="rotate(-28 430 230)">
+          <rect x="400" y="120" width="80" height="34" rx="12" class="wallfill"/>
+          <rect x="400" y="120" width="80" height="12" rx="6" fill="#fff" opacity=".3"/>
+          <path d="M480 137h12v40h-52v24" fill="none" stroke="#e8eefc" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="432" y="200" width="16" height="70" rx="7" fill="#e8452c"/>
+        </g>
+      </svg>
+      <div class="fan" id="fan" role="group" aria-label="Escolha uma cor para a parede"></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><svg class="i"><use href="#wa"/></svg>Atendimento pelo WhatsApp</div>
+    <div><svg class="i"><use href="#doc"/></svg>Orçamento sem compromisso</div>
+    <div><svg class="i"><use href="#ok"/></svg>Ajuda para escolher a cor</div>
+    <div><svg class="i"><use href="#bag"/></svg>Tudo para a sua pintura</div>
+  </div>
+</div>
+
+<section class="band" id="catalogo">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Catálogo</h2><p class="lead">Escolha o produto e a embalagem e adicione ao orçamento. A gente confirma marca, cor e preço com você no WhatsApp.</p></div>
+      <input class="search" id="q" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+    </div>
+    <div class="tools" id="tabs" role="group" aria-label="Categorias"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Catálogo ilustrativo. Marcas, cores disponíveis e preços são confirmados no atendimento.</p>
+  </div>
+</section>
+
+<section class="band cores" id="cores">
+  <div class="wrap cwrap">
+    <div class="room rv">
+      <svg viewBox="0 0 600 380" aria-hidden="true">
+        <rect width="600" height="300" class="wallfill"/>
+        <rect width="600" height="300" fill="url(#shade)" opacity=".5"/>
+        <rect y="300" width="600" height="80" fill="#c9a26b"/>
+        <rect y="296" width="600" height="8" fill="#fff" opacity=".85"/>
+        <rect x="60" y="60" width="150" height="110" rx="4" fill="#fff" opacity=".92"/>
+        <rect x="70" y="70" width="130" height="90" fill="#9fc3ef"/>
+        <path d="M70 160l45-45 30 30 20-20 35 35z" fill="#1e6fd9" opacity=".6"/>
+        <rect x="300" y="200" width="230" height="70" rx="18" fill="#0b1f4b"/>
+        <rect x="290" y="170" width="30" height="110" rx="12" fill="#132d6b"/>
+        <rect x="510" y="170" width="30" height="110" rx="12" fill="#132d6b"/>
+        <rect x="320" y="180" width="90" height="40" rx="12" fill="#e2b04a"/>
+        <rect x="418" y="180" width="90" height="40" rx="12" fill="#e8452c"/>
+        <rect x="330" y="270" width="8" height="30" fill="#06112b"/><rect x="492" y="270" width="8" height="30" fill="#06112b"/>
+        <path d="M110 300v-60" stroke="#2c6e3f" stroke-width="5"/><circle cx="110" cy="230" r="26" fill="#3b8a52"/><rect x="92" y="270" width="36" height="34" rx="6" fill="#e2b04a"/>
+        <circle cx="430" cy="90" r="34" fill="#fff" opacity=".9"/><circle cx="430" cy="90" r="28" fill="none" stroke="#0b1f4b" stroke-width="3"/><path d="M430 90V70M430 90l14 8" stroke="#0b1f4b" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="picked">
+        <div><b id="pName">Coral Vivo</b><span id="pHex">#E8452C</span></div>
+        <button class="btn btn-gold" id="addColor">Adicionar cor ao orçamento</button>
+      </div>
+    </div>
+    <div class="rv">
+      <h2>Veja a cor na parede antes de pintar</h2>
+      <p class="lead">Toque numa amostra para pintar a sala e a fachada lá em cima. Leve a sugestão para o balcão ou mande no WhatsApp que ajudamos a achar o tom mais próximo.</p>
+      <div class="swatches" id="sw" role="group" aria-label="Cartela de cores"></div>
+      <p class="note">As cores na tela são aproximadas. Confira sempre na cartela física da loja.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calculadora">
+  <div class="wrap">
+    <div class="head rv"><div><h2>Quanta tinta eu preciso?</h2><p class="lead">Uma conta rápida para você chegar sabendo o tamanho da lata. Descontamos portas e janelas e somamos as demãos.</p></div></div>
+    <div class="calc rv">
+      <form class="form" id="calc">
+        <label>Comprimento total das paredes (m)<input id="cL" type="number" inputmode="decimal" min="0" step="0.1" value="14"></label>
+        <label>Altura das paredes (m)<input id="cH" type="number" inputmode="decimal" min="0" step="0.1" value="2.7"></label>
+        <label>Portas<input id="cD" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
+        <label>Janelas<input id="cW" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
+        <label>Demãos<select id="cC"><option>1</option><option selected>2</option><option>3</option></select></label>
+        <label>Rendimento (m² por litro, por demão)<input id="cR" type="number" inputmode="decimal" min="1" step="0.5" value="10"><small>Veja o valor no rótulo da lata.</small></label>
+        <p class="small full">Contamos 1,6 m² por porta e 1,5 m² por janela. É uma estimativa, a gente confere com você no atendimento.</p>
+      </form>
+      <div class="result" aria-live="polite">
+        <p>Você vai precisar de aproximadamente</p>
+        <div class="big"><span id="rL">0</span><small>litros</small></div>
+        <p id="rA">para 0 m² de parede</p>
+        <p>Sugestão de embalagens</p>
+        <div class="cans" id="rC"></div>
+        <button class="btn btn-gold" id="addCalc" type="button">Adicionar ao orçamento</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sobre" id="sobre">
+  <div class="wrap two">
+    <div class="rv">
+      <h2>Silva &amp; Fortini, a sua loja de tintas do bairro</h2>
+      <p>A S&amp;F Tintas é uma loja de bairro especializada em tintas e pinturas. Aqui você encontra o que precisa para renovar a casa, do primeiro pote de massa ao último retoque, com gente que conversa com você e ajuda a escolher.</p>
+      <dl class="dl">
+        <div><dt>Razão social</dt><dd>Silva &amp; Fortini Comércio de Tintas e Pinturas LTDA</dd></div>
+        <div><dt>CNPJ</dt><dd>40.375.028/0001-28</dd></div>
+        <div><dt>Inscrição estadual</dt><dd>162.611.333.110</dd></div>
+      </dl>
+    </div>
+    <div class="badge rv"><img src="logo.png" alt="Selo da S&amp;F Tintas"></div>
+  </div>
+</section>
+
+<section class="band" id="contato">
+  <div class="wrap">
+    <div class="head rv"><div><h2>Fale com a gente</h2><p class="lead">Mande sua lista, uma foto da parede ou a cor que você quer. Respondemos pelo WhatsApp.</p></div></div>
+    <div class="contact">
+      <div class="ccard rv"><div class="ico"><svg class="i"><use href="#wa"/></svg></div><h3>WhatsApp e telefone</h3><p>(17) 99241-5720</p><a class="btn btn-wa" href="https://wa.me/5517992415720" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Chamar no WhatsApp</a></div>
+      <div class="ccard rv"><div class="ico"><svg class="i"><use href="#pin"/></svg></div><h3>Endereço</h3><p>Rua Achilles Morato de Carvalho, 921<br>Jardim Zé Menino</p><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Achilles+Morato+de+Carvalho+921+Jardim+Z%C3%A9+Menino" target="_blank" rel="noopener">Abrir no mapa</a></div>
+      <div class="ccard rv"><div class="ico"><svg class="i"><use href="#doc"/></svg></div><h3>Orçamento</h3><p>Monte a lista no site e envie de uma vez. Sem compromisso.</p><button class="btn btn-gold" id="openCart2">Ver meu orçamento</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© S&amp;F Tintas · Silva &amp; Fortini Comércio de Tintas e Pinturas LTDA · CNPJ 40.375.028/0001-28</span><span>Rua Achilles Morato de Carvalho, 921, Jd. Zé Menino · (17) 99241-5720</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dh"><h2 id="dTitle">Seu orçamento</h2><button class="x press" id="close" aria-label="Fechar">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <input id="nm" placeholder="Seu nome (opcional)" aria-label="Seu nome">
+    <textarea id="obs" placeholder="Observações: cor, cômodo, prazo…" aria-label="Observações"></textarea>
+    <a class="btn btn-wa" id="send" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Enviar pelo WhatsApp</a>
+    <div class="row"><button class="btn btn-ghost" id="copy">Copiar lista</button><button class="btn btn-ghost" id="clear">Limpar</button></div>
+    <p class="small">O WhatsApp abre com a mensagem pronta. É só conferir e enviar.</p>
+  </div>
+</aside>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+{
+const WA='5517992415720';
+const CATS=[['todos','Todos'],['parede','Paredes internas'],['fachada','Fachadas'],['madeira','Madeira e metal'],['piso','Pisos'],['prep','Preparação'],['imper','Impermeabilizantes'],['acess','Acessórios']];
+const P=[
+ ['Tinta acrílica premium fosca','parede','Alto rendimento e ótima cobertura para salas e quartos. Lavável.',['18 L','3,6 L','900 ml'],'#e9e4da'],
+ ['Tinta acrílica acetinada','parede','Toque suave e fácil de limpar. Boa para cozinha e corredor.',['18 L','3,6 L'],'#f1d9b5'],
+ ['Látex PVA econômico','parede','Para tetos e áreas internas secas, com bom custo-benefício.',['18 L','3,6 L'],'#ffffff'],
+ ['Acrílica para fachada','fachada','Resistente a sol e chuva, protege a parede externa por mais tempo.',['18 L','3,6 L'],'#e8452c'],
+ ['Textura acrílica','fachada','Acabamento com relevo que disfarça imperfeições do reboco.',['25 kg','5 kg'],'#c9a26b'],
+ ['Esmalte sintético brilhante','madeira','Portas, portões, grades e janelas. Brilho e proteção.',['3,6 L','900 ml','225 ml'],'#1e6fd9'],
+ ['Esmalte base água','madeira','Seca rápido e quase sem cheiro. Para madeira e metal.',['3,6 L','900 ml'],'#2f8f6a'],
+ ['Verniz para madeira','madeira','Realça os veios e protege a madeira de sol e umidade.',['3,6 L','900 ml'],'#a8551b'],
+ ['Tinta para piso','piso','Garagens, calçadas e quadras. Alta resistência ao tráfego.',['18 L','3,6 L'],'#7a8696'],
+ ['Massa corrida','prep','Nivela e corrige paredes internas antes da pintura.',['25 kg','5 kg','1,5 kg'],'#f4f1ea'],
+ ['Massa acrílica','prep','Para áreas externas e úmidas, como banheiro e fachada.',['25 kg','5 kg'],'#e3ddd0'],
+ ['Selador acrílico','prep','Prepara o reboco novo e economiza tinta.',['18 L','3,6 L'],'#dfe7f2'],
+ ['Fundo preparador de paredes','prep','Firma superfícies que esfarelam e melhora a aderência.',['18 L','3,6 L'],'#f7eccf'],
+ ['Impermeabilizante para laje','imper','Membrana elástica que protege lajes e calhas contra infiltração.',['18 kg','4 kg'],'#5a6b8c'],
+ ['Rolo de lã 23 cm','acess','Para tintas acrílicas e látex em paredes lisas.',['Unidade'],'acc'],
+ ['Kit pincéis','acess','Pincéis de vários tamanhos para recortes e acabamentos.',['Kit'],'acc'],
+ ['Fita crepe','acess','Protege rodapés, batentes e tomadas durante a pintura.',['18 mm','24 mm','48 mm'],'acc'],
+ ['Lixas e bandeja','acess','Lixas para parede e madeira e bandeja para rolo.',['Lixa','Bandeja'],'acc'],
+];
+const COLORS=[['Coral Vivo','#e8452c'],['Azul Marinho','#16336e'],['Ouro Velho','#d9a441'],['Azul Céu','#7fb2e5'],['Areia','#e6d3b3'],['Branco Neve','#f7f6f2'],['Cinza Concreto','#9aa1a8'],['Verde Sálvia','#9db59a'],['Terracota','#c0653f'],['Amarelo Sol','#f2c94c'],['Rosa Antigo','#d8a7a0'],['Verde Musgo','#56704b'],['Lavanda','#b9aed6'],['Grafite','#3d434c'],['Pêssego','#f3b89a'],['Azul Petróleo','#1f5f6b']];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cart=[];try{cart=JSON.parse(localStorage.getItem('sf-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('sf-cart',JSON.stringify(cart))}catch(e){}};
+
+/* Lata ilustrada */
+const can=(c)=>c==='acc'
+ ?'<svg viewBox="0 0 100 100"><rect x="18" y="30" width="56" height="26" rx="10" fill="#e8452c"/><rect x="18" y="30" width="56" height="8" rx="4" fill="#fff" opacity=".35"/><path d="M74 43h10v22H50v28" fill="none" stroke="#0b1f4b" stroke-width="5" stroke-linejoin="round"/></svg>'
+ :`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="32" ry="6" fill="#0b1f4b" opacity=".15"/><path d="M22 22h56v60a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="#0b1f4b"/><rect x="22" y="40" width="56" height="30" fill="${c}"/><rect x="22" y="40" width="10" height="30" fill="#fff" opacity=".25"/><ellipse cx="50" cy="22" rx="28" ry="7" fill="#e2b04a"/><ellipse cx="50" cy="22" rx="20" ry="4" fill="#b8862b"/><path d="M26 24c10-18 38-18 48 0" fill="none" stroke="#9aa6c4" stroke-width="3"/></svg>`;
+
+/* Catálogo */
+let cat='todos',q='';const sel={};
+$('#tabs').innerHTML=CATS.map(([k,v])=>`<button class="tab press" data-k="${k}" aria-pressed="${k===cat}">${v}</button>`).join('');
+const renderGrid=()=>{
+  const n=q.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+  const list=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='todos'||p[1]===cat)&&(!n||(p[0]+' '+p[2]).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().includes(n)));
+  $('#grid').innerHTML=list.length?list.map(([p,i])=>{const s=sel[i]??0;return `<article class="card"><div class="art">${can(p[4])}</div><span class="tag">${CATS.find(c=>c[0]===p[1])[1]}</span><h3>${p[0]}</h3><p>${p[2]}</p><div class="sizes" role="group" aria-label="Embalagem">${p[3].map((z,j)=>`<button class="size" data-i="${i}" data-j="${j}" aria-pressed="${j===s}">${z}</button>`).join('')}</div><button class="add" data-add="${i}"><svg class="i"><use href="#bag"/></svg>Adicionar</button></article>`}).join('')
+   :'<div class="empty">Nada encontrado. Tente outra palavra ou pergunte no WhatsApp, temos muito mais na loja.</div>';
+};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cat=b.dataset.k;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t===b));renderGrid()});
+$('#q').addEventListener('input',e=>{q=e.target.value;renderGrid()});
+$('#grid').addEventListener('click',e=>{
+  const s=e.target.closest('.size');
+  if(s){sel[s.dataset.i]=+s.dataset.j;s.parentNode.querySelectorAll('.size').forEach(b=>b.setAttribute('aria-pressed',b===s));return}
+  const a=e.target.closest('[data-add]');if(!a)return;
+  const p=P[a.dataset.add],z=p[3][sel[a.dataset.add]??0];
+  addItem(p[0],z,p[4]==='acc'?'#e8452c':p[4]);
+});
+
+/* Carrinho */
+const addItem=(name,detail,color)=>{
+  const f=cart.find(c=>c.name===name&&c.detail===detail);
+  if(f)f.q++;else cart.push({name,detail,color,q:1});
+  save();renderCart();toast(`${name} (${detail}) no orçamento`,color);
+};
+const msg=()=>{
+  const nm=$('#nm').value.trim(),obs=$('#obs').value.trim();
+  let t=`Olá, S&F Tintas!${nm?' Aqui é '+nm+'.':''} Gostaria de um orçamento:\n\n`;
+  t+=cart.map(c=>`• ${c.q}x ${c.name} (${c.detail})`).join('\n');
+  if(obs)t+=`\n\nObservações: ${obs}`;
+  return t;
+};
+const renderCart=()=>{
+  const n=cart.reduce((a,c)=>a+c.q,0);$('#count').textContent=n;
+  $('#items').innerHTML=cart.length?cart.map((c,i)=>`<div class="item"><i style="background:${esc(c.color)}"></i><div><b>${esc(c.name)}</b><span>${esc(c.detail)}</span></div><div class="qty"><button class="press" data-d="${i}" aria-label="Diminuir">−</button><output>${c.q}</output><button class="press" data-u="${i}" aria-label="Aumentar">+</button></div></div>`).join('')
+   :'<div class="empty">Seu orçamento está vazio. Adicione produtos do catálogo, uma cor ou o resultado da calculadora.</div>';
+  updLink();
+};
+const updLink=()=>{$('#send').href=`https://wa.me/${WA}?text=${encodeURIComponent(cart.length?msg():'Olá, S&F Tintas! Gostaria de um orçamento.')}`};
+$('#heroWa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Olá, S&F Tintas! Gostaria de um orçamento.')}`;
+$('#items').addEventListener('click',e=>{
+  const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');
+  if(u)cart[u.dataset.u].q++;
+  else if(d){const i=+d.dataset.d;if(--cart[i].q<1)cart.splice(i,1)}else return;
+  save();renderCart();
+});
+$('#nm').addEventListener('input',updLink);$('#obs').addEventListener('input',updLink);
+$('#clear').addEventListener('click',()=>{cart=[];save();renderCart()});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());toast('Lista copiada','#1fa855')}catch(e){toast('Não deu para copiar aqui','#e8452c')}});
+
+/* Gaveta */
+const dr=$('#drawer'),sc=$('#scrim');let last=null;
+const open=()=>{last=document.activeElement;dr.classList.remove('off');dr.classList.add('on');sc.classList.add('on');setTimeout(()=>$('#close').focus(),50)};
+const close=()=>{dr.classList.add('off');dr.classList.remove('on');sc.classList.remove('on');last&&last.focus()};
+$('#openCart').addEventListener('click',open);$('#openCart2').addEventListener('click',open);
+$('#close').addEventListener('click',close);sc.addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))close()});
+
+/* Toast */
+const toast=(t,c)=>{
+  const el=document.createElement('div');el.className='toast';el.innerHTML=`<i style="background:${esc(c)}"></i><span></span>`;el.querySelector('span').textContent=t;
+  const box=$('#toasts');box.appendChild(el);while(box.children.length>3)box.firstChild.remove();
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),400)},2600);
+};
+
+/* Cores */
+let color=0;
+const fanIdx=[0,1,2,3,7,4];
+$('#fan').innerHTML=fanIdx.map(i=>`<button class="chip" data-c="${i}" style="background:${COLORS[i][1]}" aria-label="${COLORS[i][0]}"></button>`).join('');
+$('#sw').innerHTML=COLORS.map(([n,h],i)=>`<button class="sw" data-c="${i}"><i style="background:${h}"></i><span>${n}</span></button>`).join('');
+const setColor=i=>{
+  color=i;const [n,h]=COLORS[i];
+  document.documentElement.style.setProperty('--wall',h);
+  $('#pName').textContent=n;$('#pHex').textContent=h.toUpperCase();
+  document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===i));
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setColor(+b.dataset.c)});
+$('#addColor').addEventListener('click',()=>{const [n,h]=COLORS[color];addItem('Cor '+n,'referência '+h.toUpperCase(),h)});
+
+/* Calculadora */
+const num=id=>Math.max(0,parseFloat($(id).value.replace(',','.'))||0);
+let calcRes={L:0,A:0,pack:[]};
+const pack=L=>{
+  let best=null;
+  for(let a=0;a<=Math.ceil(L/18)+1;a++)for(let b=0;b<=5;b++)for(let c=0;c<=4;c++){
+    const v=a*18+b*3.6+c*0.9;if(v+1e-9<L)continue;
+    const k=[v,a+b+c];if(!best||k[0]<best.k[0]-1e-9||(Math.abs(k[0]-best.k[0])<1e-9&&k[1]<best.k[1]))best={k,a,b,c};
+  }
+  return best?[[best.a,'lata 18 L'],[best.b,'galão 3,6 L'],[best.c,'quarto 900 ml']].filter(x=>x[0]):[];
+};
+const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const calc=()=>{
+  const A=Math.max(0,num('#cL')*num('#cH')-num('#cD')*1.6-num('#cW')*1.5);
+  const L=A*(+$('#cC').value)/Math.max(1,num('#cR'));
+  calcRes={L,A,pack:pack(L)};
+  $('#rL').textContent=fmt(L);$('#rA').textContent=`para ${fmt(A)} m² de parede, ${$('#cC').value} demão(s)`;
+  $('#rC').innerHTML=L>0?calcRes.pack.map(([n,t])=>`<span>${n}× ${t}</span>`).join(''):'<span>Preencha as medidas</span>';
+};
+$('#calc').addEventListener('input',calc);$('#calc').addEventListener('submit',e=>e.preventDefault());
+$('#addCalc').addEventListener('click',()=>{if(calcRes.L<=0)return toast('Preencha as medidas primeiro','#e8452c');addItem(`Tinta para ${fmt(calcRes.A)} m² (cor ${COLORS[color][0]})`,`≈ ${fmt(calcRes.L)} L: `+calcRes.pack.map(([n,t])=>`${n}× ${t}`).join(' + '),COLORS[color][1])});
+
+/* Revelar ao rolar, uma vez só */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{rootMargin:'0px 0px -80px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentNode.classList.contains('contact')?[0,60,100][[...el.parentNode.children].indexOf(el)]:0)+'ms';io.observe(el)});
+
+renderGrid();renderCart();setColor(0);calc();
+}
+</script>
+</body>
+</html>
