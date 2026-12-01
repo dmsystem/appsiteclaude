@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veda Ata · Vedações hidráulicas</title>
+  <meta name="description" content="Veda Ata: O-rings, retentores, vedações de haste e pistão, raspadores, gaxetas e kits de reparo para cilindros hidráulicos. Peça seu orçamento pelo WhatsApp.">
+  <meta property="og:title" content="Veda Ata · Vedações hidráulicas">
+  <meta property="og:description" content="O-rings, retentores, gaxetas e kits de reparo. Orçamento rápido pelo WhatsApp.">
+  <meta name="theme-color" content="#0c1c2e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f26b1d' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#catalogo">Pular para o catálogo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="#" class="brand" aria-label="Veda Ata, início">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="16" cy="16" r="11" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1" stroke-dasharray="2 3"/></svg>
+        <span class="brand__name">Veda <b>Ata</b></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#catalogo">Produtos</a>
+        <a href="#como">Como comprar</a>
+        <a href="#sobre">A empresa</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="cart-btn" id="openCart" aria-label="Abrir orçamento">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z M6 6 5 3H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-btn__label">Orçamento</span>
+        <span class="badge" id="cartCount" data-empty="true">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Vedações hidráulicas e pneumáticas</p>
+          <h1>A peça certa para o seu cilindro voltar a trabalhar.</h1>
+          <p class="lead">O-rings, retentores, vedações de haste e pistão, raspadores, gaxetas e kits de reparo completos. Monte sua lista e receba o orçamento pelo WhatsApp.</p>
+          <div class="hero__actions">
+            <a href="#catalogo" class="btn btn--primary">Ver produtos</a>
+            <a href="#" class="btn btn--ghost" data-wa="Olá! Preciso de ajuda para identificar uma vedação.">Falar no WhatsApp</a>
+          </div>
+          <ul class="hero__facts">
+            <li><b>Linha completa</b> hidráulica e pneumática</li>
+            <li><b>Sob medida</b> por amostra</li>
+            <li><b>Orçamento</b> rápido no WhatsApp</li>
+          </ul>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <defs>
+              <radialGradient id="g1" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3a4656"/><stop offset=".6" stop-color="#151d28"/><stop offset="1" stop-color="#05080d"/></radialGradient>
+              <radialGradient id="g2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff9a55"/><stop offset=".6" stop-color="#f26b1d"/><stop offset="1" stop-color="#a63c05"/></radialGradient>
+            </defs>
+            <circle class="ring ring--a" cx="200" cy="200" r="140" fill="none" stroke="url(#g1)" stroke-width="44"/>
+            <circle class="ring ring--b" cx="285" cy="110" r="52" fill="none" stroke="url(#g2)" stroke-width="18"/>
+            <circle class="ring ring--c" cx="110" cy="300" r="34" fill="none" stroke="#e7ecf2" stroke-width="12"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Catálogo</p>
+            <h2>Produtos</h2>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Buscar: retentor, viton, haste 40 mm…" autocomplete="off" aria-label="Buscar produtos">
+          </label>
+        </div>
+        <div class="chips" id="chips" role="tablist" aria-label="Categorias"></div>
+        <div class="grid" id="grid" aria-live="polite"></div>
+        <div class="empty" id="empty" hidden>
+          <p>Não achou o que precisa? Mande uma foto ou as medidas da peça que a gente encontra para você.</p>
+          <a href="#" class="btn btn--primary" data-wa="Olá! Não encontrei no site a peça que preciso. Vou mandar foto/medidas.">Enviar foto da peça</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="como" class="how">
+      <div class="wrap">
+        <p class="eyebrow">Como comprar</p>
+        <h2>Orçamento em três passos</h2>
+        <ol class="steps">
+          <li><span>1</span><h3>Monte sua lista</h3><p>Escolha os itens, a medida e a quantidade. Se não souber a medida, descreva a aplicação.</p></li>
+          <li><span>2</span><h3>Envie pelo WhatsApp</h3><p>A lista vai pronta para o nosso atendimento, sem precisar digitar nada.</p></li>
+          <li><span>3</span><h3>Receba e pague</h3><p>Confirmamos preço, prazo e frete. Pague por Pix, cartão ou boleto e retire ou receba em casa.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="sobre" class="about">
+      <div class="wrap about__inner">
+        <div>
+          <p class="eyebrow">A empresa</p>
+          <h2>Especialistas em vedação</h2>
+          <p>A Veda Ata atende oficinas, indústrias, produtores rurais e locadoras de máquinas com vedações para cilindros, bombas, motores e comandos hidráulicos. Trabalhamos com NBR, Viton, poliuretano, PTFE e silicone, e identificamos a peça pela amostra quando a medida não está à mão.</p>
+        </div>
+        <ul class="about__list">
+          <li><b>Linha pesada</b> Retroescavadeiras, escavadeiras, tratores e guindastes</li>
+          <li><b>Indústria</b> Prensas, injetoras, cilindros e unidades hidráulicas</li>
+          <li><b>Agrícola</b> Plantadeiras, pulverizadores e colheitadeiras</li>
+          <li><b>Automotivo</b> Macacos, elevadores e caminhões basculantes</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contato" class="contact">
+      <div class="wrap contact__inner">
+        <div>
+          <p class="eyebrow">Contato</p>
+          <h2>Fale com a gente</h2>
+          <dl class="contact__list" id="contactList"></dl>
+        </div>
+        <div class="contact__cta">
+          <p>Tem uma peça velha na mão? Tire uma foto ao lado de uma régua e mande para nós.</p>
+          <a href="#" class="btn btn--primary btn--lg" data-wa="Olá! Vou mandar a foto de uma peça para orçamento.">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year"></span> Veda Ata · Vedações hidráulicas</span>
+      <span>Prévia de novo site</span>
+      <a id="fbLink" href="#" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float" data-wa="Olá! Vim pelo site da Veda Ata." aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+  </a>
+
+  <!-- Detalhe do produto -->
+  <dialog class="modal" id="productModal" aria-labelledby="pmTitle">
+    <form method="dialog" class="modal__body" id="productForm">
+      <button class="icon-btn modal__close" value="cancel" aria-label="Fechar">✕</button>
+      <div class="modal__art" id="pmArt"></div>
+      <div class="modal__content">
+        <p class="eyebrow" id="pmCat"></p>
+        <h3 id="pmTitle"></h3>
+        <p class="muted" id="pmMat"></p>
+        <p id="pmDesc"></p>
+        <label class="field">Medida / tipo
+          <select id="pmSize"></select>
+        </label>
+        <label class="field">Detalhes (opcional)
+          <input id="pmNote" type="text" placeholder="Ex.: 40 x 50 x 7 mm, ou marca e modelo da máquina">
+        </label>
+        <div class="modal__row">
+          <div class="qty" aria-label="Quantidade">
+            <button type="button" data-step="-1" aria-label="Diminuir">−</button>
+            <input id="pmQty" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantidade">
+            <button type="button" data-step="1" aria-label="Aumentar">+</button>
+          </div>
+          <button type="submit" value="add" class="btn btn--primary btn--grow" id="pmAdd">Adicionar ao orçamento</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Orçamento (carrinho) -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__scrim" data-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer__head">
+        <h3 id="drawerTitle">Seu orçamento</h3>
+        <button class="icon-btn" data-close aria-label="Fechar">✕</button>
+      </header>
+      <div class="drawer__items" id="cartItems"></div>
+      <form class="drawer__form" id="checkout">
+        <label class="field">Seu nome<input name="nome" required autocomplete="name"></label>
+        <label class="field">Cidade / UF<input name="cidade" autocomplete="address-level2"></label>
+        <label class="field">Retirada ou entrega
+          <select name="entrega"><option>Retirar na loja</option><option>Entrega / envio</option></select>
+        </label>
+        <button class="btn btn--primary btn--lg btn--grow" type="submit">Enviar pelo WhatsApp</button>
+        <p class="tiny muted">Os preços são confirmados pelo atendimento conforme medida e estoque.</p>
+      </form>
+    </aside>
+  </div>
+
+  <div class="toaster" id="toaster" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
