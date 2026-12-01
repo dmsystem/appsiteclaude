@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151829">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Fluimang · Mangueiras e Conexões</title>
+<meta name="description" content="Fluimang Mangueiras e Conexões Hidráulicas em São José do Rio Preto/SP. Qualidade, agilidade e atendimento profissional desde 2019.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, industrial, confiante; balcão técnico que resolve rápido.
+   IDEA: a página se comporta como uma linha hidráulica: uma mangueira com conexões leva o fluido de seção em seção.
+   PICTURE: no topo, uma mangueira grande em curva com terminais prensados e fluido correndo por dentro.
+   COLOUR and TYPE: as cores do logo: azul-marinho domina, amarelo Fluimang como acento, triângulos cinza-violeta como textura; Archivo larga e pesada.
+   LAYOUT: faixas de largura total, conteúdo até 1240px, grades que empilham em celular. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1020);
+  --ink:light-dark(#151829,#eef0f4);
+  --mute:light-dark(#585c70,#9ea2b8);
+  --line:light-dark(#e4e4ec,#262a40);
+  --card:light-dark(#f4f4f8,#171a2c);
+  --rubber:#151829;--rubber2:#1d2036;--tri:#343144;
+  --y:#ffdd0f;--yInk:light-dark(#151829,#ffdd0f);
+  --steel:#c8ced5;--steel2:#8d96a0;
+  --red:#ffdd0f;--red2:#ffe74d;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-io:cubic-bezier(.77,0,.175,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+h1,h2,h3{font-stretch:112%;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6.2vw,76px);font-weight:850}
+h2{font-size:clamp(30px,4vw,48px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}
+.lede{font-size:17px;color:var(--mute)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--rubber) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid #ffffff14}
+.nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:850;font-stretch:118%;font-size:22px;letter-spacing:-.02em}
+.logo{color:var(--y)!important;text-transform:uppercase;font-weight:900;font-stretch:125%;font-size:21px;letter-spacing:.01em}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#d9dde2;transition:color .2s ease,background-color .2s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 "Archivo",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform 160ms var(--ease-out),background-color .2s ease,box-shadow .2s ease;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.links a:focus-visible,.chip:focus-visible{outline:3px solid var(--y);outline-offset:3px;box-shadow:0 0 0 6px #151829}
+.btn.red{background:var(--y);color:#151829;box-shadow:0 8px 24px -10px #ffdd0f99}
+.btn.ghost{background:#ffffff12;color:#fff;box-shadow:inset 0 0 0 1px #ffffff30}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(hover:hover) and (pointer:fine){
+  .links a:hover{color:#fff;background:#ffffff10}
+  .btn.red:hover{background:var(--red2)}
+  .btn.ghost:hover{background:#ffffff1f}
+  .sector:hover .ico{transform:translateY(-3px) rotate(-4deg)}
+}
+@media(max-width:820px){.links{display:none}}
+
+/* hero */
+.hero{background:var(--rubber);color:#fff;position:relative;overflow:hidden;padding-top:clamp(40px,6vw,80px);padding-bottom:0}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='%23343144'%3E%3Cpath d='M0 0h40L20 34.6z' opacity='.9'/%3E%3Cpath d='M60 52l20 34.6H40z' opacity='.7'/%3E%3Cpath d='M80 0h30l-15 26z' opacity='.5'/%3E%3Cpath d='M10 70l12 20.8H-2z' opacity='.6'/%3E%3Cpath d='M95 60h25l-12.5 21.6z' opacity='.8'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 208px;opacity:.75;
+  mask-image:radial-gradient(ellipse 90% 80% at 75% 40%,#000 25%,transparent 85%)}
+.hero .top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{color:#b8bfc7;margin-top:22px;font-size:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#d9dde2;background:#ffffff0d;border:1px solid #ffffff1c;padding:6px 12px 6px 8px;border-radius:999px;margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:#3bd16f;box-shadow:0 0 0 4px #3bd16f33}
+.hose-fig{position:relative;aspect-ratio:1.1/1;width:100%;max-height:620px}
+.hose-fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flow{stroke-dasharray:18 26;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff1a;margin-top:clamp(28px,4vw,48px)}
+.facts div{padding:22px 0;padding-right:16px}
+.facts div+div{border-left:1px solid #ffffff1a;padding-left:clamp(14px,3vw,32px)}
+.facts strong{display:block;font-size:clamp(22px,2.6vw,30px);font-stretch:112%;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:#9aa3ad}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}.hose-fig{max-height:420px;aspect-ratio:1.5/1}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.facts div+div{border-left:0;border-top:1px solid #ffffff1a;padding-left:0}}
+
+/* intro entrance (choreographed: título lidera, apoio segue, decoração só aparece) */
+.in{animation:rise .7s var(--ease-out) both;animation-delay:var(--d,0ms)}
+.in.fade{animation-name:fade}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(3px)}}
+@keyframes fade{from{opacity:0}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s var(--ease-io) .15s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:var(--d,0ms)}
+.rv.on{opacity:1;transform:none}
+
+/* setores */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:40px}
+.head p{max-width:46ch}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sector{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:190px}
+.sector .ico{width:56px;height:56px;border-radius:16px;background:var(--rubber);color:var(--y);display:grid;place-items:center;transition:transform .35s var(--ease-out)}
+.sector p{font-size:15px;color:var(--mute)}
+.sector.cta{background:var(--y);color:#151829;border-color:transparent;justify-content:space-between}
+.sector.cta p{color:#3b3a2a}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.sector{min-height:0}}
+
+/* empresa */
+.company{background:var(--card);border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.split .copy p{margin-top:18px}
+.since{display:flex;align-items:baseline;gap:14px;margin:28px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.since strong{font-size:clamp(44px,6vw,72px);font-weight:900;font-stretch:120%;letter-spacing:-.04em;line-height:1;color:var(--yInk);box-shadow:inset 0 -.22em 0 var(--y);font-variant-numeric:tabular-nums}
+.since span{color:var(--mute);font-size:15px}
+.mvv{display:grid;gap:14px}
+.mv{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px 24px 24px 76px;position:relative}
+.mv svg{position:absolute;left:20px;top:22px;width:42px;height:42px;padding:6px;border-radius:12px;background:var(--rubber);color:#fff}
+.mv p{margin-top:6px;color:var(--mute);font-size:15.5px}
+.values{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--rubber);color:#fff;box-shadow:inset 3px 0 0 var(--y)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* parceiro */
+.partner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px 40px;align-items:center;background:var(--rubber);color:#fff;border-radius:28px;padding:clamp(28px,4vw,48px);overflow:hidden;position:relative}
+.partner .mark{font-weight:900;font-stretch:125%;font-size:clamp(34px,4vw,48px);letter-spacing:-.03em;line-height:1}
+.partner .mark span{color:var(--red2)}
+.partner p{color:#b8bfc7}
+@media(max-width:760px){.partner{grid-template-columns:minmax(0,1fr)}}
+
+/* contato */
+.contact .split{align-items:stretch}
+.info{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.row .i{width:44px;height:44px;border-radius:12px;background:var(--rubber);display:grid;place-items:center;color:var(--y)}
+.row small{display:block;color:var(--mute);font-size:13.5px}
+.row a,.row div>span{font-weight:600;font-size:17px;text-decoration:none}
+.row a:hover{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:4px}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 18px;font-size:16px;font-variant-numeric:tabular-nums}
+.hours span:nth-child(odd){color:var(--mute)}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.open i{width:8px;height:8px;border-radius:50%;background:var(--steel2)}
+.open.yes i{background:#2fbf63;box-shadow:0 0 0 3px #2fbf6333}
+.map{position:relative;border-radius:28px;overflow:hidden;background:var(--rubber);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-decoration:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .cap{position:relative;padding:24px;background:linear-gradient(transparent,#101222eb 40%);display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
+.map .cap p{color:#c8ced5;font-size:15px}
+.pin{transform-box:fill-box;transform-origin:50% 100%;animation:pin 2.6s var(--ease-out) infinite}
+@keyframes pin{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+
+/* footer */
+footer{background:var(--rubber);color:#9aa3ad;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer .logo{color:#fff}
+.social{display:flex;gap:8px}
+.social a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#ffffff0d;border:1px solid #ffffff1a;color:#fff;transition:background-color .2s ease,transform 160ms var(--ease-out)}
+.social a:active{transform:scale(.95)}
+.social a:hover{background:var(--y);color:#151829}
+.legal{width:100%;display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid #ffffff14;padding-top:20px}
+
+/* whatsapp flutuante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:#1fae55;color:#fff;text-decoration:none;font-weight:700;padding:0 20px 0 14px;height:56px;border-radius:999px;box-shadow:0 12px 30px -10px #0008;transition:transform 160ms var(--ease-out);animation:rise .6s var(--ease-out) 1.2s both}
+.wa:active{transform:scale(.96)}
+@media(max-width:520px){.wa span{display:none}.wa{padding:0 16px}}
+
+@media(prefers-reduced-motion:reduce){
+  .in,.wa{animation:fade .3s ease both}
+  .flow,.pin{animation:none}
+  .draw{animation:none;stroke-dashoffset:0}
+  .rv{transform:none;transition:opacity .3s ease}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="logo" href="#inicio" aria-label="Fluimang, início">
+      <svg width="38" height="31" viewBox="28 24 446 362" aria-hidden="true"><g fill="#ffdd0f"><path d="M232 28 300 150 172 382H32z"/><path d="M330 132 470 382H296l-52-90z"/><path d="M236 308l42 74h-86z"/></g></svg>
+      <span>Fluimang</span>
+    </a>
+    <div class="links">
+      <a href="#setores">Setores</a>
+      <a href="#empresa">A empresa</a>
+      <a href="#parceiro">Korax</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a class="btn red" href="tel:+551735122535">(17) 3512-2535</a>
+  </nav>
+</header>
+
+<main>
+<section class="band hero" id="inicio">
+  <div class="wrap top">
+    <div>
+      <div class="tag in fade" style="--d:0ms"><i></i>São José do Rio Preto · SP</div>
+      <h1 class="in" style="--d:60ms">Líder em mangueiras e conexões hidráulicas</h1>
+      <p class="lede in" style="--d:180ms">Mangueiras e conexões de alta qualidade para a necessidade exata do seu equipamento, com agilidade, eficiência e atendimento profissional do balcão à entrega.</p>
+      <div class="ctas in" style="--d:260ms">
+        <a class="btn red" id="waHero" href="#contato">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+          Pedir orçamento no WhatsApp</a>
+        <a class="btn ghost" href="#contato">Como chegar na loja</a>
+      </div>
+    </div>
+
+    <div class="hose-fig in fade" style="--d:120ms" aria-hidden="true">
+      <svg viewBox="0 0 600 540">
+        <defs>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f4f7"/><stop offset=".45" stop-color="#b9c1ca"/><stop offset=".55" stop-color="#8d96a0"/><stop offset="1" stop-color="#d7dce1"/></linearGradient>
+          <linearGradient id="steelV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1f4f7"/><stop offset=".45" stop-color="#b9c1ca"/><stop offset=".55" stop-color="#8d96a0"/><stop offset="1" stop-color="#d7dce1"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdd0f" stop-opacity=".22"/><stop offset="1" stop-color="#ffdd0f" stop-opacity="0"/></radialGradient>
+          <g id="fitting">
+            <rect x="-14" y="-30" width="64" height="60" rx="6" fill="url(#steel)"/>
+            <path d="M-14 -18h64M-14 -6h64M-14 6h64M-14 18h64" stroke="#7d868f" stroke-opacity=".45" stroke-width="2"/>
+            <rect x="50" y="-22" width="22" height="44" rx="3" fill="#9aa3ad"/>
+            <path d="M72 -38 h40 l12 20 v36 l-12 20 h-40 z" fill="url(#steel)" stroke="#6f7881" stroke-width="1.5"/>
+            <path d="M72 -12h52M72 12h52" stroke="#6f7881" stroke-opacity=".6" stroke-width="1.5"/>
+            <rect x="124" y="-16" width="34" height="32" rx="3" fill="url(#steel)"/>
+            <path d="M130 -16v32M138 -16v32M146 -16v32" stroke="#6f7881" stroke-opacity=".55" stroke-width="2"/>
+          </g>
+        </defs>
+        <circle cx="330" cy="260" r="240" fill="url(#glow)"/>
+        <ellipse cx="320" cy="505" rx="230" ry="18" fill="#000" opacity=".35"/>
+        <!-- mangueira -->
+        <path id="hp" class="draw" pathLength="1" d="M92 420 C 40 260, 170 120, 320 140 S 560 260, 470 380 S 250 450, 250 330 S 400 210, 470 120" fill="none" stroke="#07080f" stroke-width="58" stroke-linecap="round"/>
+        <path class="draw" pathLength="1" d="M92 420 C 40 260, 170 120, 320 140 S 560 260, 470 380 S 250 450, 250 330 S 400 210, 470 120" fill="none" stroke="#262838" stroke-width="46" stroke-linecap="round"/>
+        <path class="draw" pathLength="1" d="M92 420 C 40 260, 170 120, 320 140 S 560 260, 470 380 S 250 450, 250 330 S 400 210, 470 120" fill="none" stroke="#3b3d52" stroke-width="10" stroke-linecap="round" transform="translate(-6,-9)" opacity=".8"/>
+        <path class="flow" d="M92 420 C 40 260, 170 120, 320 140 S 560 260, 470 380 S 250 450, 250 330 S 400 210, 470 120" fill="none" stroke="#ffdd0f" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+        <!-- terminais -->
+        <g transform="translate(92 420) rotate(108)"><use href="#fitting"/></g>
+        <g transform="translate(470 120) rotate(-52)"><use href="#fitting"/></g>
+        <!-- etiqueta de pressão -->
+        <g transform="translate(372 452)">
+          <rect width="176" height="58" rx="14" fill="#ffffff" />
+          <circle cx="29" cy="29" r="15" fill="none" stroke="#e3e6ea" stroke-width="5"/>
+          <path d="M29 14 a15 15 0 0 1 13 22" fill="none" stroke="#ffdd0f" stroke-width="5" stroke-linecap="round"/>
+          <text x="54" y="25" font-family="Archivo" font-size="12" fill="#5b636d">Linha hidráulica</text>
+          <text x="54" y="44" font-family="Archivo" font-size="16" font-weight="800" fill="#14171b">Sob medida</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap facts in fade" style="--d:340ms">
+    <div><strong>Desde 2019</strong><span>Fundada em 29/10/2019</span></div>
+    <div><strong>7 setores</strong><span>Da lavoura à estrada</span></div>
+    <div><strong>Seg a sáb</strong><span>Atendimento no balcão e por telefone</span></div>
+  </div>
+</section>
+
+<section class="band" id="setores">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Mangueiras e conexões para quem não pode parar</h2>
+      <p class="lede rv" style="--d:80ms">O mercado brasileiro de mangueiras e conexões é amplo e diverso. A Fluimang atende os setores que movem a região, cada um com a peça certa para a sua pressão de trabalho.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band company" id="empresa">
+  <div class="wrap split">
+    <div class="copy">
+      <h2 class="rv">Inovação e qualidade em cada conexão</h2>
+      <p class="lede rv" style="--d:60ms" >A Fluimang Mangueiras e Conexões Hidráulicas nasceu em São José do Rio Preto para se destacar em um mercado exigente. Nosso compromisso é simples: entregar a mangueira e a conexão que o cliente precisa, com rapidez e sem retrabalho.</p>
+      <p class="rv" style="--d:100ms">Acreditamos que o nosso sucesso está ligado ao sucesso de quem atendemos. Por isso cada pedido é tratado com atenção técnica, do primeiro contato à peça instalada.</p>
+      <div class="since rv" style="--d:140ms"><strong data-count="2019">2019</strong><span>ano de fundação, em São José do Rio Preto/SP</span></div>
+    </div>
+    <div class="mvv">
+      <div class="mv rv">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#ffdd0f" stroke-width="3"/><circle cx="18" cy="18" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="18" r="2.5" fill="#ffdd0f"/></svg>
+        <h3>Missão</h3>
+        <p>Fornecer mangueiras e conexões de alta qualidade que atendam às necessidades específicas de cada cliente, com eficiência, agilidade e profissionalismo.</p>
+      </div>
+      <div class="mv rv" style="--d:70ms">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 18s5.5-10 15-10 15 10 15 10-5.5 10-15 10S3 18 3 18z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="18" r="5" fill="#ffdd0f"/></svg>
+        <h3>Visão</h3>
+        <p>Ser reconhecida como líder no mercado de mangueiras e conexões pela qualidade dos produtos e pelo atendimento ao cliente.</p>
+      </div>
+      <div class="mv rv" style="--d:120ms">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l4.4 9 9.6 1.3-7 6.7 1.7 9.5L18 25l-8.7 4.5L11 20l-7-6.7 9.6-1.3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="17" r="3" fill="#ffdd0f"/></svg>
+        <h3>Valores</h3>
+        <div class="values">
+          <span class="chip">Comprometimento</span><span class="chip">Qualidade</span><span class="chip">Inovação</span><span class="chip">Respeito ao cliente</span><span class="chip">Responsabilidade</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="parceiro">
+  <div class="wrap">
+    <div class="partner rv">
+      <div class="mark">KOR<span>A</span>X</div>
+      <div>
+        <h3 style="font-size:22px">Empresa parceira</h3>
+        <p style="margin-top:6px">A Fluimang caminha junto com a Korax. Conheça também o trabalho dos nossos parceiros.</p>
+      </div>
+      <a class="btn ghost" href="https://www.korax.com.br" target="_blank" rel="noopener">Visitar korax.com.br</a>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contato" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Fale com a Fluimang</h2>
+      <p class="lede rv" style="--d:60ms">Ligue, mande um e-mail ou venha até a loja. Traga a peça ou a medida, que a gente resolve.</p>
+    </div>
+    <div class="split">
+      <div class="info">
+        <div class="row rv"><div class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><small>Telefone</small><a href="tel:+551735122535">(17) 3512-2535</a></div></div>
+        <div class="row rv" style="--d:50ms"><div class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+          <div><small>E-mail de vendas</small><a href="mailto:vendas@fluimang.com.br">vendas@fluimang.com.br</a></div></div>
+        <div class="row rv" style="--d:90ms"><div class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><small>Horário de atendimento</small>
+            <div class="hours"><span>Segunda a sexta</span><span>07:30 às 18:00</span><span>Sábado</span><span>08:00 às 12:00</span></div>
+            <span class="open" id="open"><i></i><em style="font-style:normal">Verificando horário…</em></span></div></div>
+        <div class="row rv" style="--d:120ms"><div class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><small>Endereço</small><span>Rua João Miguel Attab, 95, Jardim Santa Maria</span><br><span style="font-weight:400;color:var(--mute);font-size:15px">São José do Rio Preto, SP · CEP 15080-220</span></div></div>
+      </div>
+
+      <a class="map rv" style="--d:80ms" href="https://www.google.com/maps/search/?api=1&query=Rua+Jo%C3%A3o+Miguel+Attab%2C+95%2C+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+SP" target="_blank" rel="noopener" aria-label="Abrir a localização da loja no Google Maps">
+        <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="480" fill="#151829"/>
+          <g fill="#1f2236"><rect x="20" y="20" width="160" height="120" rx="10"/><rect x="210" y="20" width="170" height="120" rx="10"/><rect x="410" y="20" width="170" height="200" rx="10"/><rect x="20" y="170" width="160" height="140" rx="10"/><rect x="210" y="170" width="170" height="140" rx="10"/><rect x="410" y="250" width="170" height="210" rx="10"/><rect x="20" y="340" width="160" height="120" rx="10"/><rect x="210" y="340" width="170" height="120" rx="10"/></g>
+          <path d="M0 155 H600 M195 0 V480 M395 0 V480 M0 325 H395" stroke="#2b2d45" stroke-width="18"/>
+          <path d="M-20 420 C 150 380 250 260 600 235" stroke="#343144" stroke-width="26" fill="none"/>
+          <path d="M-20 420 C 150 380 250 260 600 235" stroke="#ffdd0f" stroke-width="3" stroke-dasharray="10 12" fill="none" opacity=".7"/>
+          <g transform="translate(300 210)"><g class="pin"><ellipse cx="0" cy="50" rx="18" ry="5" fill="#000" opacity=".4"/><path d="M0 48 C -26 18 -30 4 -30 -6 a30 30 0 0 1 60 0 c0 10 -4 24 -30 54z" fill="#ffdd0f"/><circle cx="0" cy="-6" r="11" fill="#151829"/></g></g>
+        </svg>
+        <div class="cap"><div><h3>Venha até a loja</h3><p>Jardim Santa Maria · São José do Rio Preto</p></div><span class="btn red">Abrir rotas no mapa</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:44px">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><svg width="32" height="26" viewBox="28 24 446 362" aria-hidden="true"><g fill="#ffdd0f"><path d="M232 28 300 150 172 382H32z"/><path d="M330 132 470 382H296l-52-90z"/><path d="M236 308l42 74h-86z"/></g></svg><span>Fluimang</span></a>
+    <div class="social">
+      <a href="http://instagram.com/fluimang/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61575009458172" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+      <a href="https://www.linkedin.com/in/fuimang/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4 6h4v1.7A4.3 4.3 0 0 1 18 8.8c3 0 3.6 2 3.6 4.6V21h-4v-6.7c0-1.6 0-3.3-2-3.3s-2.4 1.6-2.4 3.2V21h-4z"/></svg></a>
+    </div>
+    <div class="legal">
+      <span>Fluimang Mangueiras e Conexões Hidráulicas LTDA</span>
+      <span>CNPJ 30.950.624/0001-30</span>
+      <span>© <span id="yr">2026</span> Fluimang</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="#contato" aria-label="Falar no WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+{
+  /* CONFIGURAÇÃO: coloque aqui o número do WhatsApp com DDI e DDD, só dígitos (ex.: 5517999999999).
+     Enquanto estiver vazio, os botões de WhatsApp levam para a seção de contato. */
+  const WHATSAPP = '';
+  const MSG = 'Olá, Fluimang! Gostaria de um orçamento de mangueira/conexão.';
+  if (WHATSAPP) {
+    const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MSG);
+    for (const id of ['wa', 'waHero']) {
+      const a = document.getElementById(id);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    }
+  }
+
+  const ico = {
+    car:'<path d="M5 17h14M4 17v-4l2-5h12l2 5v4M7 17v2M17 17v2"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>',
+    gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+    tractor:'<circle cx="7" cy="16" r="4"/><circle cx="18" cy="17" r="3"/><path d="M7 12V6h6l2 6h4v5M11 6v6"/>',
+    road:'<path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/>',
+    roller:'<rect x="3" y="14" width="10" height="6" rx="3"/><path d="M13 17h4l3-7h-6v-4H8v8"/>',
+    truck:'<path d="M2 6h11v10H2zM13 10h5l3 3v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+    box:'<path d="M3 8 12 3l9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'
+  };
+  const sectors = [
+    ['Montadoras', 'Linhas hidráulicas para quem fabrica e monta equipamentos.', 'gear'],
+    ['Automotivo', 'Mangueiras e conexões para oficinas, frotas e reposição.', 'car'],
+    ['Agrícola', 'Tratores, colheitadeiras e implementos rodando na safra.', 'tractor'],
+    ['Rodoviário', 'Máquinas de obra e manutenção de estradas.', 'road'],
+    ['Pavimentação', 'Rolos, vibroacabadoras e usinas sem parada.', 'roller'],
+    ['Transporte', 'Caminhões, carretas e basculantes na estrada.', 'truck'],
+    ['Armazenagem', 'Empilhadeiras, elevadores e sistemas de movimentação.', 'box']
+  ];
+  /* atrasos não uniformes: diminuem ao longo da grade (choreograph) */
+  const delays = [0, 60, 110, 150, 180, 205, 225, 240];
+  document.getElementById('grid').innerHTML = sectors.map((s, i) =>
+    `<article class="sector rv" style="--d:${delays[i]}ms"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[s[2]]}</svg></div><h3>${s[0]}</h3><p>${s[1]}</p></article>`
+  ).join('') + `<a class="sector cta rv" style="--d:${delays[7]}ms;text-decoration:none" href="#contato"><h3 style="font-size:22px">Não achou o seu setor?</h3><p>Fale com a gente e conte a aplicação. A peça certa começa por uma boa conversa.</p><span style="font-weight:700">Falar com vendas →</span></a>`;
+
+  /* revelação ao rolar */
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* aberto agora? (horário de Brasília) */
+  const open = document.getElementById('open');
+  try {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(p => [p.type, p.value]));
+    const m = (+parts.hour) * 60 + (+parts.minute), d = parts.weekday;
+    const wk = ['Mon','Tue','Wed','Thu','Fri'].includes(d);
+    const isOpen = (wk && m >= 450 && m < 1080) || (d === 'Sat' && m >= 480 && m < 720);
+    open.classList.toggle('yes', isOpen);
+    open.querySelector('em').textContent = isOpen ? 'Aberto agora' : 'Fechado agora';
+  } catch (e) { open.remove(); }
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
