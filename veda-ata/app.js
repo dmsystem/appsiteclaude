@@ -23,7 +23,7 @@
   // Foto do item por cima da ilustração; se a foto não carregar, a ilustração aparece.
   const IMGS = window.VEDA_IMAGENS || {};
   const imgUrl = (p) => { const f = p.imagem || IMGS[p.categoria]; return f ? (CFG.imagensBase || "") + f : ""; };
-  const media = (p) => { const u = imgUrl(p); return art(p.categoria) + (u ? `<img src="${esc(u)}" alt="${esc(p.nome)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : ""); };
+  const media = (p) => { const u = imgUrl(p); return art(p.art || p.categoria) + (u ? `<img src="${esc(u)}" alt="${esc(p.nome)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : ""); };
   const catName = (id) => (CATS.find((c) => c.id === id) || {}).nome || "";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -73,7 +73,7 @@
 
     $("#grid").innerHTML = list.map((p, i) => `
       <button class="card" data-id="${p.id}" style="--i:${Math.min(i, 12)}">
-        <div class="card__art">${media(p)}${p.destaque ? '<span class="card__tag">Mais pedido</span>' : ""}</div>
+        <div class="card__art">${media(p)}</div>
         <div class="card__body">
           <h3>${esc(p.nome)}</h3>
           <div class="card__mat">${esc(p.material)}</div>
