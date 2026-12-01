@@ -121,7 +121,7 @@ const P=window.MB_PRODUTOS||[];const byId=id=>P.find(p=>p.id==id);MB.byId=byId;
 let Q={};try{Q=JSON.parse(localStorage.getItem("mbQ")||"{}")}catch(e){}
 function saveQ(){try{localStorage.setItem("mbQ",JSON.stringify(Q))}catch(e){}renderQ()}
 function addQ(id,n=1){Q[id]=(Q[id]||0)+n;if(Q[id]<=0)delete Q[id];saveQ()}
-MB.addQ=(id)=>{addQ(id);toast("Adicionado à lista de orçamento");const b=$("#qCount");b.animate([{transform:"scale(1.5)"},{transform:"scale(1)"}],{duration:350})};
+MB.addQ=(id)=>{addQ(id);toast("Adicionado à lista de orçamento");const b=$("#qCount");b.animate([{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:200,easing:"cubic-bezier(.23,1,.32,1)"})};
 function renderQ(){
   const ids=Object.keys(Q).filter(byId);const tot=ids.reduce((a,i)=>a+Q[i],0);
   const c=$("#qCount");c.textContent=tot;c.classList.toggle("on",tot>0);
@@ -139,7 +139,7 @@ MB.card=(p)=>`<article class="pc rv"><span class="bdg">${esc(p.marca)}</span><di
 document.addEventListener("click",e=>{
   const a=e.target.closest("[data-add]");if(a){e.preventDefault();MB.addQ(a.dataset.add)}
   const q=e.target.closest("[data-qv]");if(q)openQV(q.dataset.qv);
-  const t=e.target.closest(".thumbs img");if(t){const g=t.closest(".gal");g.querySelector(":scope>img").src=t.src;$$(".thumbs img",g).forEach(x=>x.classList.toggle("on",x===t))}
+  const t=e.target.closest(".thumbs img");if(t){const g=t.closest(".gal"),m=g.querySelector(":scope>img");m.classList.add("swap");setTimeout(()=>{m.src=t.src;m.onload=()=>m.classList.remove("swap")},120);$$(".thumbs img",g).forEach(x=>x.classList.toggle("on",x===t))}
 });
 MB.desc=p=>({
   "Limpeza":"Produto de limpeza MultBom com alto padrão de fabricação: resistente, eficiente e pensado para facilitar a rotina de casas, comércios e empresas.",
@@ -158,7 +158,8 @@ function openQV(id){const p=byId(id);if(!p)return;
 MB.openQV=openQV;
 
 /* reveal + contadores */
-MB.reveal=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv:not(.in)").forEach(el=>io.observe(el))};
+MB.plural=(n,one,many)=>n+" "+(new Intl.PluralRules("pt-BR").select(n)==="one"?one:many);
+MB.reveal=()=>{document.querySelectorAll(".grid").forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty("--i",i%8)));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv:not(.in)").forEach(el=>io.observe(el))};
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,pre=el.dataset.pre||"",suf=el.dataset.suf||"";const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);co.unobserve(el)}),{threshold:.5});
 $$("[data-count]").forEach(el=>co.observe(el));
 

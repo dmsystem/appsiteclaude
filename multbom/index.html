@@ -151,7 +151,7 @@ document.getElementById("collage").innerHTML=col.map((p,i)=>`<div class="c c${i+
 const mq=MB.marcas.map(m=>`<a href="produtos.html?marca=${encodeURIComponent(m.n)}"><img src="${m.img}" alt="${m.n}" loading="lazy"></a>`).join("");
 document.getElementById("marq").innerHTML=mq+mq+mq+mq;
 const cats=[["Limpeza",86,"b1"],["Tapetes e Passadeiras",107,"b2"],["Bazar",127,""],["Higiene Pessoal",131,""],["Pet",138,"b2"]];
-document.getElementById("bento").innerHTML=cats.map(([c,id,cl])=>{const n=P.filter(p=>p.categoria===c).length;return`<a class="${cl} rv" href="produtos.html?categoria=${encodeURIComponent(c)}"><img src="${MB.byId(id).img}" alt="${c}" loading="lazy"><span class="ar">${ic.arrow}</span><h3>${c}</h3><span>${n} produtos ${ic.arrow.replace("<svg",'<svg width="14" height="14"')}</span></a>`}).join("");
+document.getElementById("bento").innerHTML=cats.map(([c,id,cl])=>{const n=P.filter(p=>p.categoria===c).length;return`<a class="${cl} rv" href="produtos.html?categoria=${encodeURIComponent(c)}"><img src="${MB.byId(id).img}" alt="${c}" loading="lazy"><span class="ar">${ic.arrow}</span><h3>${c}</h3><span>${MB.plural(n,"produto","produtos")} ${ic.arrow.replace("<svg",'<svg width="14" height="14"')}</span></a>`}).join("");
 const rail=document.getElementById("rail");
 rail.innerHTML=pick([53,51,54,124,86,104,64,108,111,94,131,138]).map(MB.card).join("");
 document.getElementById("rp").innerHTML=ic.left;document.getElementById("rn").innerHTML=ic.right;

@@ -23,7 +23,7 @@
 
 <script>
 (function(){const MB=window.MB,P=window.MB_PRODUTOS,ic=window.MBic;
-document.getElementById("brands").innerHTML=MB.marcas.map((m,i)=>{const n=P.filter(p=>p.marca===m.n).length;return`<a class="brand rv d${i%4}" href="produtos.html?marca=${encodeURIComponent(m.n)}"><div class="lg"><img src="${m.img}" alt="${m.n}" loading="lazy"></div><h3>${m.n}</h3><p>${m.d}</p><span class="btn btn-o btn-sm">${n?n+" produtos":"Consulte a linha"} ${ic.arrow}</span></a>`}).join("");MB.reveal();})();
+document.getElementById("brands").innerHTML=MB.marcas.map((m,i)=>{const n=P.filter(p=>p.marca===m.n).length;return`<a class="brand rv d${i%4}" href="produtos.html?marca=${encodeURIComponent(m.n)}"><div class="lg"><img src="${m.img}" alt="${m.n}" loading="lazy"></div><h3>${m.n}</h3><p>${m.d}</p><span class="btn btn-o btn-sm">${n?MB.plural(n,"produto","produtos"):"Consulte a linha"} ${ic.arrow}</span></a>`}).join("");MB.reveal();})();
 </script>
 </body>
 </html>
