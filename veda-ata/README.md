@@ -13,7 +13,10 @@ Site estático (HTML, CSS e JavaScript puro, sem build) com catálogo de produto
 Tudo que muda o conteúdo fica em **`products.js`**:
 - `VEDA_CONFIG`: WhatsApp (só dígitos, com 55 + DDD), telefone, e-mail, endereço, horário, redes
 - `VEDA_CATEGORIAS`: categorias do filtro
-- `VEDA_PRODUTOS`: produtos (nome, categoria, material, descrição, medidas, destaque)
+- `VEDA_IMAGENS`: foto padrão de cada categoria
+- `VEDA_PRODUTOS`: produtos (nome, categoria, material, descrição, medidas, destaque, imagem)
+
+> As fotos dos itens vêm da vitrine da Agel (agel.com.br), carregadas direto do site deles, e são só de referência. Use-as apenas com autorização da Agel, ou troque por fotos próprias em `assets/` (mude `imagensBase` para `"assets/"`). Se uma foto não carregar, o site mostra uma ilustração no lugar.
 
 > ⚠️ Os dados de contato estão como exemplo (`5500000000000`). Troque pelos dados reais antes de publicar.
 

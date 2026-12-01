@@ -6,11 +6,11 @@
   const STORE = "vedaata.orcamento.v1";
 
   // ---------- Ilustrações SVG por categoria ----------
-  const rubber = `<defs><radialGradient id="r" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#4a5666"/><stop offset=".55" stop-color="#1a222d"/><stop offset="1" stop-color="#06090e"/></radialGradient><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#a9b3be"/><stop offset="1" stop-color="#6d7783"/></linearGradient><linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa262"/><stop offset="1" stop-color="#d4560f"/></linearGradient></defs>`;
+  const rubber = `<defs><radialGradient id="r" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#4a5666"/><stop offset=".55" stop-color="#1a222d"/><stop offset="1" stop-color="#06090e"/></radialGradient><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#a9b3be"/><stop offset="1" stop-color="#6d7783"/></linearGradient><linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec5a5e"/><stop offset="1" stop-color="#a91c21"/></linearGradient></defs>`;
   const ART = {
     oring: `<svg viewBox="0 0 120 120">${rubber}<circle cx="60" cy="60" r="38" fill="none" stroke="url(#r)" stroke-width="14"/></svg>`,
     retentor: `<svg viewBox="0 0 120 120">${rubber}<circle cx="60" cy="60" r="42" fill="none" stroke="url(#m)" stroke-width="8"/><circle cx="60" cy="60" r="31" fill="none" stroke="url(#r)" stroke-width="14"/><circle cx="60" cy="60" r="24" fill="none" stroke="#c9a24a" stroke-width="2" stroke-dasharray="1.5 1.5"/></svg>`,
-    haste: `<svg viewBox="0 0 120 120">${rubber}<circle cx="60" cy="60" r="40" fill="none" stroke="url(#o)" stroke-width="12"/><circle cx="60" cy="60" r="30" fill="none" stroke="#a6440b" stroke-width="3"/></svg>`,
+    haste: `<svg viewBox="0 0 120 120">${rubber}<circle cx="60" cy="60" r="40" fill="none" stroke="url(#o)" stroke-width="12"/><circle cx="60" cy="60" r="30" fill="none" stroke="#7d1418" stroke-width="3"/></svg>`,
     pistao: `<svg viewBox="0 0 120 120">${rubber}<circle cx="60" cy="60" r="42" fill="none" stroke="#e9e3d2" stroke-width="6"/><circle cx="60" cy="60" r="34" fill="none" stroke="url(#r)" stroke-width="10"/><circle cx="60" cy="60" r="26" fill="none" stroke="#e9e3d2" stroke-width="6"/></svg>`,
     raspador: `<svg viewBox="0 0 120 120">${rubber}<circle cx="60" cy="60" r="40" fill="none" stroke="#1f6fb8" stroke-width="12"/><circle cx="60" cy="60" r="30" fill="none" stroke="#164f86" stroke-width="4"/></svg>`,
     guia: `<svg viewBox="0 0 120 120">${rubber}<path d="M24 60a36 36 0 1 1 10 25" fill="none" stroke="#8a5a2b" stroke-width="12" stroke-linecap="butt"/><path d="M24 60a36 36 0 1 1 10 25" fill="none" stroke="#b07a42" stroke-width="2" stroke-dasharray="3 4"/></svg>`,
@@ -20,6 +20,10 @@
   // Cada SVG precisa de ids únicos para os gradientes
   let uid = 0;
   const art = (cat) => { const n = ++uid; return (ART[cat] || ART.oring).replace(/id="(r|m|o)"/g, `id="$1${n}"`).replace(/url\(#(r|m|o)\)/g, `url(#$1${n})`); };
+  // Foto do item por cima da ilustração; se a foto não carregar, a ilustração aparece.
+  const IMGS = window.VEDA_IMAGENS || {};
+  const imgUrl = (p) => { const f = p.imagem || IMGS[p.categoria]; return f ? (CFG.imagensBase || "") + f : ""; };
+  const media = (p) => { const u = imgUrl(p); return art(p.categoria) + (u ? `<img src="${esc(u)}" alt="${esc(p.nome)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : ""); };
   const catName = (id) => (CATS.find((c) => c.id === id) || {}).nome || "";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -69,7 +73,7 @@
 
     $("#grid").innerHTML = list.map((p, i) => `
       <button class="card" data-id="${p.id}" style="--i:${Math.min(i, 12)}">
-        <div class="card__art">${p.destaque ? '<span class="card__tag">Mais pedido</span>' : ""}${art(p.categoria)}</div>
+        <div class="card__art">${media(p)}${p.destaque ? '<span class="card__tag">Mais pedido</span>' : ""}</div>
         <div class="card__body">
           <h3>${esc(p.nome)}</h3>
           <div class="card__mat">${esc(p.material)}</div>
@@ -87,7 +91,7 @@
   function openProduct(id) {
     current = PRODUCTS.find((p) => p.id === id);
     if (!current) return;
-    $("#pmArt").innerHTML = art(current.categoria);
+    $("#pmArt").innerHTML = media(current);
     $("#pmCat").textContent = catName(current.categoria);
     $("#pmTitle").textContent = current.nome;
     $("#pmMat").textContent = current.material;
@@ -144,7 +148,7 @@
     box.innerHTML = cart.map((l, i) => {
       const p = PRODUCTS.find((x) => x.id === l.id) || { nome: l.id, categoria: "oring" };
       return `<div class="line" data-i="${i}">
-        <div class="line__art">${art(p.categoria)}</div>
+        <div class="line__art">${p.id ? media(p) : art("oring")}</div>
         <div><div class="line__name">${esc(p.nome)}</div><div class="line__meta">${esc(l.medida)}${l.obs ? " · " + esc(l.obs) : ""}</div></div>
         <div class="line__side">
           <div class="qty qty--sm"><button type="button" data-d="-1" aria-label="Diminuir">−</button><input value="${l.qtd}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-d="1" aria-label="Aumentar">+</button></div>
