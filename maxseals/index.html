@@ -104,6 +104,14 @@ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradien
 .mq span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(20px,2.4vw,30px);font-weight:800;font-variation-settings:"wdth" 120;letter-spacing:-.02em;white-space:nowrap}
 .mq span::after{content:"";width:18px;height:18px;border-radius:50%;border:5px solid var(--red);flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
+.gs .piston,.gs .mq .tr{animation:none}
+.gs .hero .kick,.gs .hero h1,.gs .hero-top .lead,.gs .hero-ctas,.gs #tilt{visibility:hidden}
+.fund{margin:32px 0 0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;padding:16px;border-radius:26px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset}
+.fund img{width:200px;height:200px;object-fit:cover;border-radius:18px}
+.fund small{display:inline-block;font-size:13px;font-weight:700;color:#111;background:var(--y);padding:3px 10px;border-radius:999px}
+.fund b{display:block;font-size:30px;font-weight:850;font-variation-settings:"wdth" 118;letter-spacing:-.02em;margin-top:8px;line-height:1.1}
+.fund span{display:block;color:var(--mute);margin:6px 0 16px;font-size:15.5px}
+@media(max-width:600px){.fund{grid-template-columns:minmax(0,1fr)}.fund img{width:100%;height:auto;aspect-ratio:1}}
 /* sobre */
 .sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
 .sobre .txt p+p{margin-top:16px}
@@ -123,8 +131,6 @@ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradien
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:14px;margin-top:32px}
 .prod{display:flex;flex-direction:column;border-radius:22px;background:var(--card);padding:20px;transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
 .prod.off{display:none}
-.prod.in{animation:pin 260ms var(--ease-out) both}
-@keyframes pin{from{opacity:0;transform:scale(.97) translateY(6px)}}
 .prod .pic{aspect-ratio:16/10;border-radius:14px;background:radial-gradient(120% 90% at 30% 20%,#2c2e35,#141518);display:grid;place-items:center;margin-bottom:16px;overflow:hidden}
 .prod .pic svg{width:58%;height:auto;transition:transform 400ms var(--ease-out)}
 @media (hover:hover){.prod:hover .pic svg{transform:scale(1.05) rotate(-4deg)}}
@@ -193,6 +199,7 @@ footer{border-top:6px solid var(--y);background:#0b0c0d;color:#c9cbd0;padding:56
 @media(max-width:600px){.deps,.difs,.two{grid-template-columns:minmax(0,1fr)}.hd .logo img{height:42px}.hd .btn span{display:none}.hd .btn{padding:0 13px}.cat{grid-template-columns:48px minmax(0,1fr) auto;gap:14px;padding:14px}.cat .doc{width:48px;height:58px;font-size:12px}.ft{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.piston{animation:none}.mq .tr{animation:none}.tilt{transform:none!important}.prod.in{animation:none}html{scroll-behavior:auto}*{transition-duration:0ms!important}}
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('gs');setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove('gs')},4000)</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -301,7 +308,11 @@ footer{border-top:6px solid var(--y);background:#0b0c0d;color:#c9cbd0;padding:56
 <h2>23 anos de excelência em vedações</h2>
 <p class="lead" style="margin-top:20px">Com 23 anos de experiência no mercado, a MaxSeals é referência em soluções de vedação para os setores industrial, agrícola e automotivo.</p>
 <p class="lead">Nossa missão é fornecer produtos de alta qualidade que garantam o máximo desempenho e a durabilidade dos seus sistemas. Com uma equipe especializada, seguimos sempre em busca de inovação para atender cada cliente com excelência.</p>
-<div class="hero-ctas"><a class="btn btn-ghost" href="#contato">Fale com a equipe</a></div>
+<figure class="fund">
+<img src="assets/robson-socio-fundador.webp" alt="Robson, sócio fundador da MaxSeals, em frente à loja" width="480" height="480" loading="lazy">
+<figcaption><small>Sócio fundador</small><b>Robson</b><span>Atendimento direto com quem conhece cada peça da MaxSeals.</span>
+<a class="btn btn-y" href="https://wa.me/551735135552?text=Ol%C3%A1%2C%20Robson!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Falar com o Robson</a></figcaption>
+</figure>
 </div>
 <div class="segs" id="linhas">
 <div class="seg"><div class="ic"><svg><use href="#i-trac"/></svg></div><div><h3>Agrícola</h3><p>Kits de reparo para cilindros hidráulicos, peças para tratores, empilhadeiras, colheitadeiras de cana e implementos.</p></div></div>
@@ -406,6 +417,10 @@ footer{border-top:6px solid var(--y);background:#0b0c0d;color:#c9cbd0;padding:56
 </footer>
 <a class="wa" href="https://wa.me/5517991973559" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg></a>
 
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/SplitText.min.js"></script>
+<script src="assets/js/Flip.min.js"></script>
 <script>
 {
 const WA='551735135552';
@@ -425,23 +440,62 @@ const msg=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const grid=document.getElementById('grid');
 grid.innerHTML=P.map((p,j)=>`<article class="prod" data-j="${j}" data-s="${p.s.join(' ')}" data-k="${p.k}"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#${p.i}"/></svg></div><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.s.map(s=>`<span>${S[s]}</span>`).join('')}</div><a class="btn btn-ghost q" href="${msg('Olá! Gostaria de um orçamento de: '+p.n)}" target="_blank" rel="noopener">Pedir orçamento</a></article>`).join('');
 const cards=[...grid.children],chips=[...document.querySelectorAll('.chip')];
-const show=f=>{cards.forEach((c,j)=>{const on=f==='todos'||c.dataset.s.includes(f);c.classList.toggle('off',!on);c.classList.remove('in');if(on){void c.offsetWidth;c.style.animationDelay=Math.min(j,6)*25+'ms';c.classList.add('in')}})};
-chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.s)}));
-const pulse=k=>{chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='todos'));show('todos');cards.filter(c=>c.dataset.k===k).forEach(c=>{c.animate([{boxShadow:'0 0 0 2px #e2231a'},{boxShadow:'0 0 0 0 transparent'}],{duration:1600,easing:'cubic-bezier(.23,1,.32,1)'})})};
-document.querySelectorAll('[data-f]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>pulse(a.dataset.f),350)));
 const sel=document.getElementById('fp');sel.insertAdjacentHTML('beforeend',P.map(p=>`<option>${p.n}</option>`).join('')+'<option>Peça especial sob encomenda</option>');
 const f=document.getElementById('f'),send=document.getElementById('send');
 const upd=()=>{const v=id=>document.getElementById(id).value.trim();const t=['Olá, MaxSeals!',v('fn')&&'Meu nome é '+v('fn')+(v('fc')?' ('+v('fc')+')':'')+'.',v('fp')&&'Tenho interesse em: '+v('fp')+'.',v('fm')].filter(Boolean).join('\n');send.href=msg(t)};
 f.addEventListener('input',upd);f.addEventListener('submit',e=>e.preventDefault());upd();
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=window.gsap,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=new Intl.NumberFormat('pt-BR');
-const cnts=[...document.querySelectorAll('.cnt')];
-const run=el=>{const n=+el.dataset.n,t0=performance.now(),D=1400;const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);el.textContent=fmt.format(Math.round(n*e));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
-if(!rm&&'IntersectionObserver' in window){cnts.forEach(c=>c.textContent='0');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});cnts.forEach(c=>io.observe(c))}
-const tl=document.getElementById('tilt'),hero=document.querySelector('.hero');
-if(!rm&&matchMedia('(hover: hover)').matches){let tx=0,ty=0,cx=0,cy=0,raf=0;const loop=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;tl.style.setProperty('--ry',(cx*7).toFixed(2)+'deg');tl.style.setProperty('--rx',(-cy*5).toFixed(2)+'deg');raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.001?requestAnimationFrame(loop):0};
-hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;if(!raf)raf=requestAnimationFrame(loop)});
-hero.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!raf)raf=requestAnimationFrame(loop)})}
+const flipOK=!!(G&&window.Flip&&!rm);
+const show=f=>{const st=flipOK?Flip.getState(cards):null;cards.forEach(c=>c.classList.toggle('off',!(f==='todos'||c.dataset.s.includes(f))));
+if(st)Flip.from(st,{duration:.6,ease:'power3.inOut',absolute:true,stagger:.015,onEnter:els=>G.fromTo(els,{autoAlpha:0,scale:.94},{autoAlpha:1,scale:1,duration:.45,ease:'power3.out'}),onLeave:els=>G.to(els,{autoAlpha:0,scale:.94,duration:.25,ease:'power2.out'}),onComplete:()=>ScrollTrigger.refresh()})};
+chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.s)}));
+const pulse=k=>{chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='todos'));show('todos');cards.filter(c=>c.dataset.k===k).forEach(c=>{c.animate([{boxShadow:'0 0 0 2px #ffd400'},{boxShadow:'0 0 0 0 transparent'}],{duration:1600,easing:'cubic-bezier(.23,1,.32,1)'})})};
+document.querySelectorAll('[data-f]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>pulse(a.dataset.f),350)));
+const root=document.documentElement;
+if(!G||!window.ScrollTrigger||!window.SplitText){root.classList.remove('gs')}else{
+G.registerPlugin(ScrollTrigger,SplitText,Flip);
+const ready=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]);
+ready.then(()=>{
+const mm=G.matchMedia();
+mm.add({ok:'(prefers-reduced-motion: no-preference)',hover:'(hover: hover)'},ctx=>{
+const {ok,hover}=ctx.conditions;
+if(!ok){root.classList.remove('gs');return}
+const hero=document.querySelector('.hero'),tilt=document.getElementById('tilt');
+/* abertura */
+const h1=SplitText.create('.hero h1',{type:'lines',mask:'lines'});
+G.set('.hero h1',{autoAlpha:1});
+G.timeline({defaults:{ease:'expo.out'}})
+.from('.hero .kick',{autoAlpha:0,x:-16,duration:.7})
+.from(h1.lines,{yPercent:105,duration:1.1,stagger:.08},'<.05')
+.from('.hero-top .lead',{autoAlpha:0,y:18,duration:.8},'-=.85')
+.from('.hero-ctas',{autoAlpha:0,y:18,duration:.8},'-=.7')
+.from(tilt,{autoAlpha:0,y:40,duration:1.1},'-=.75')
+.from('#tilt .seal',{scaleY:.2,autoAlpha:0,transformOrigin:'50% 50%',duration:.7,stagger:.07,ease:'back.out(2.2)'},'-=.6')
+.from('#tilt .lbls a',{autoAlpha:0,y:10,duration:.6,stagger:.08},'-=.4');
+/* haste do cilindro ligada à rolagem */
+G.to('#tilt .piston',{x:110,ease:'none',scrollTrigger:{trigger:'.draw',start:'top 70%',end:'bottom 20%',scrub:.8}});
+/* inclinação com o mouse */
+let off=()=>{};
+if(hover){G.set(tilt,{transformPerspective:1200});const rx=G.quickTo(tilt,'rotationX',{duration:.9,ease:'power3'}),ry=G.quickTo(tilt,'rotationY',{duration:.9,ease:'power3'});
+const mv=e=>{const r=hero.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*10);rx(-((e.clientY-r.top)/r.height-.5)*7)},lv=()=>{rx(0);ry(0)};
+hero.addEventListener('pointermove',mv);hero.addEventListener('pointerleave',lv);off=()=>{hero.removeEventListener('pointermove',mv);hero.removeEventListener('pointerleave',lv)}}
+/* contadores */
+document.querySelectorAll('.cnt').forEach(el=>{const o={v:0},n=+el.dataset.n;el.textContent='0';G.to(o,{v:n,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true},onUpdate:()=>{el.textContent=fmt.format(Math.round(o.v))}})});
+/* faixa que acelera com a rolagem */
+const mq=G.to('.mq .tr',{xPercent:-50,ease:'none',duration:36,repeat:-1});mq.totalTime(3600);
+ScrollTrigger.create({onUpdate:s=>{const d=s.direction,b=Math.min(6,Math.abs(s.getVelocity())/350);G.to(mq,{timeScale:d*(1+b),duration:.2,overwrite:true,onComplete:()=>G.to(mq,{timeScale:d,duration:1.2,ease:'power2.out',overwrite:true})})}});
+/* títulos das seções */
+G.utils.toArray('main section:not(.hero) h2').forEach(h=>{const s=SplitText.create(h,{type:'lines',mask:'lines'});G.from(s.lines,{yPercent:105,duration:1,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:h,start:'top 88%',once:true}})});
+/* cartões entrando em grupo */
+const items=G.utils.toArray('.fund,.seg,.prod,.dif,.cat,.dep,.row,form');
+G.set(items,{autoAlpha:0,y:32});
+ScrollTrigger.batch(items,{start:'top 90%',once:true,onEnter:b=>G.to(b,{autoAlpha:1,y:0,duration:.8,ease:'power3.out',stagger:.07,overwrite:true})});
+return ()=>{off();root.classList.remove('gs')};
+});
+});
+}
+
 }
 </script>
 </body>
