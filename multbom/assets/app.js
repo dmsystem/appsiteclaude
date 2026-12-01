@@ -5,7 +5,7 @@ const MB={
   email:"online@multbom.com.br",rh:"rh@multbom.com.br",
   end:"Estr. Vicinal João Parise, 1250 – Brejo Alegre, São José do Rio Preto – SP, 15062-626",
   fb:"https://www.facebook.com/multbom",ig:"https://www.instagram.com/multbom",yt:"https://www.youtube.com/@Multbom",
-  logo:"https://multbom.com.br/img/layout/logo.png",
+  logo:"https://multbom.com.br/img/layout/logo.png",grupo:"https://chat.whatsapp.com/JpCT794Kr9HHWTxnPMZONz",slogan:"Feito por quem entende. Usado por quem confia.",
   map:"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3728.9084859681516!2d-49.337356!3d-20.835401599999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94bdacee55933365%3A0x50ad23e9d5ad06cb!2sMultbom!5e0!3m2!1spt-BR!2sbr!4v1741436604815!5m2!1spt-BR!2sbr"
 };
 const IMG="https://multbom.com.br/img/posts/postagens/";
@@ -62,7 +62,7 @@ const links=[["index.html","Início","home"],["sobre.html","Sobre","sobre"],["ma
 const navHTML=links.map(([h,t,k])=>k==="marcas"
   ?`<div class="dd"><a href="${h}" class="${page===k?"on":""}">${t} ${ic.chev}</a><div class="mega">${MB.marcas.map(m=>`<a href="produtos.html?marca=${encodeURIComponent(m.n)}"><img src="${m.img}" alt="${m.n}" loading="lazy">${m.n}</a>`).join("")}</div></div>`
   :`<a href="${h}" class="${page===k?"on":""}">${t}</a>`).join("");
-const logoHTML=`<a href="index.html" class="logo" aria-label="MultBom"><span class="mk">M</span><span>Mult<b>Bom</b></span></a>`;
+const logoHTML=`<a href="index.html" class="logo" aria-label="MultBom"><img class="lg" src="${MB.logo}" alt="MultBom" onerror="this.outerHTML='<span class=mk>M</span><span>Mult<b>Bom</b></span>'"></a>`;
 document.body.insertAdjacentHTML("afterbegin",`
 <div class="aviso">Prévia criada pela <b>ImpulzAI Tecnologia</b> para MultBom. Este ainda não é o site oficial da empresa.</div>
 <header class="hd">
@@ -85,11 +85,11 @@ document.body.insertAdjacentHTML("afterbegin",`
 document.body.insertAdjacentHTML("beforeend",`
 <footer class="ft"><div class="w">
   <div class="g">
-    <div>${logoHTML}<p class="about">Desde 2005 entregando produtos de excelência, com máquinas modernas, frota própria e uma equipe que veste a camisa. Presente em SP, MG, MS e GO.</p>
+    <div>${logoHTML}<p class="about"><b style="color:#fff">${MB.slogan}</b><br>Desde 2005 entregando produtos de excelência, com máquinas modernas, frota própria e uma equipe que veste a camisa. Presente em SP, MG, MS e GO.</p>
       <div class="soc"><a href="${MB.fb}" target="_blank" rel="noopener" aria-label="Facebook">${ic.fb}</a><a href="${MB.ig}" target="_blank" rel="noopener" aria-label="Instagram">${ic.ig}</a><a href="${MB.yt}" target="_blank" rel="noopener" aria-label="YouTube">${ic.yt}</a></div></div>
     <div><h5>Navegação</h5><ul>${links.map(([h,t])=>`<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="trabalhe-conosco.html">Trabalhe conosco</a></li></ul></div>
     <div><h5>Categorias</h5><ul>${["Limpeza","Tapetes e Passadeiras","Bazar","Higiene Pessoal","Pet"].map(c=>`<li><a href="produtos.html?categoria=${encodeURIComponent(c)}">${c}</a></li>`).join("")}</ul></div>
-    <div><h5>Fale com a gente</h5><ul><li><a href="${MB.telLink}">${MB.tel}</a></li><li><a href="${wa("Olá! Gostaria de saber mais sobre os produtos MultBom.")}" target="_blank" rel="noopener">WhatsApp comercial</a></li><li><a href="mailto:${MB.email}">${MB.email}</a></li><li>${MB.end}</li></ul></div>
+    <div><h5>Fale com a gente</h5><ul><li><a href="${MB.telLink}">${MB.tel}</a></li><li><a href="${wa("Olá! Gostaria de saber mais sobre os produtos MultBom.")}" target="_blank" rel="noopener">WhatsApp comercial</a></li><li><a href="${MB.grupo}" target="_blank" rel="noopener">Grupo de ofertas no WhatsApp</a></li><li><a href="mailto:${MB.email}">${MB.email}</a></li><li>${MB.end}</li></ul></div>
   </div>
   <div class="bt"><span>© ${new Date().getFullYear()} MultBom – Excelência em produtos de limpeza desde 2005.</span><span><a href="https://multbom.com.br/politica-privacidade" target="_blank" rel="noopener">Política de privacidade</a></span></div>
   <div class="big">MultBom</div>

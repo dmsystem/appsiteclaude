@@ -18,10 +18,11 @@
   <div class="w">
     <div>
       <span class="tag l rv">Desde 2005 · São José do Rio Preto</span>
-      <h1 class="rv d1">Limpeza com <em>qualidade</em> que o cliente reconhece.</h1>
+      <h1 class="rv d1">Limpeza com <span class="hl">qualidade</span> que o cliente reconhece.</h1>
       <p class="lead rv d2">Fabricamos e distribuímos panos, tapetes, utilidades e produtos de limpeza com máquinas modernas e frota própria, levando a marca MultBom às prateleiras de SP, MG, MS e GO.</p>
+      <div class="slogan rv d2">Feito por quem entende. Usado por quem confia.</div>
       <div class="ctas rv d3">
-        <a class="btn btn-p" href="produtos.html">Explorar catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-y" href="produtos.html">Explorar catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-g" href="onde-comprar.html#revenda">Quero revender MultBom</a>
       </div>
       <div class="stats rv d3">
@@ -112,6 +113,25 @@
   </div>
 </section>
 
+<section class="sec" style="padding-top:0">
+  <div class="w ig">
+    <div>
+      <span class="tag rv">Redes sociais</span>
+      <h2 class="rv d1">A MultBom no seu <span class="gt">feed</span>.</h2>
+      <p class="lead rv d2" style="margin-top:16px">Dicas de limpeza, lançamentos e bastidores com o bom humor que já virou marca registrada. São quase 500 publicações para quem ama casa limpa.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px" class="rv d3"><a class="btn btn-d" href="https://www.instagram.com/multbom" target="_blank" rel="noopener">Seguir @multbom</a><a class="btn btn-o" href="https://www.youtube.com/@Multbom" target="_blank" rel="noopener">Canal no YouTube</a></div>
+      <div class="grp rv"><div><b>Grupo de ofertas no WhatsApp</b><span>Receba novidades e condições especiais em primeira mão.</span></div><a class="btn btn-d" id="grpLink" target="_blank" rel="noopener">Entrar no grupo</a></div>
+    </div>
+    <div class="ig-card rv d1">
+      <div class="ig-top"><div class="ig-av"><span><img src="https://multbom.com.br/img/layout/logo.png" alt="MultBom"></span></div>
+        <div class="ig-n"><b>@multbom</b><div class="ig-st"><span><strong>490</strong> posts</span><span><strong>1.254</strong> seguidores</span></div></div></div>
+      <p class="ig-bio"><b>Feito por quem entende. Usado por quem confia.</b><br>Desde 2005 entregando soluções em limpeza.<br>📍 São José do Rio Preto – SP</p>
+      <div class="ig-hl" id="ighl"></div>
+      <div class="ig-grid" id="igg"></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec">
   <div class="w">
     <div class="sec-h"><div><span class="tag rv">Blog</span><h2 class="rv d1">Dicas e novidades</h2></div><a class="btn btn-o rv" href="blog.html">Ver todos os posts</a></div>
@@ -140,6 +160,12 @@ document.getElementById("rn").onclick=()=>rail.scrollBy({left:rail.clientWidth*.
 document.getElementById("amb").innerHTML=MB.ambientes.map(([a,e])=>`<a href="produtos.html?ambiente=${encodeURIComponent(a)}"><span>${e}</span>${a}</a>`).join("");
 const fb=MB.marcas[0].img;
 document.getElementById("posts").innerHTML=MB.posts.slice(0,3).map((p,i)=>`<a class="post rv ${i?"":"big"}" href="${p.u}" target="_blank" rel="noopener"><div class="im"><img src="${p.img||fb}" alt="" loading="lazy" onerror="this.src='${fb}'"></div><div class="bd"><span class="dt">${p.tg} · ${p.d}</span><h3>${MB.esc(p.t)}</h3><p>${MB.esc(p.e)}</p><span class="more">Ler artigo ${ic.arrow}</span></div></a>`).join("");
+document.getElementById("grpLink").href=MB.grupo;
+const hl=[["🧽","Limpeza Chão","produtos.html?q=pano%20de%20chao"],["🚗","Limpeza Carros","produtos.html?ambiente=Carro"],["✨","Linha Microfibra","produtos.html?q=microfibra"],["📍","Onde estamos","onde-comprar.html"],["🏠","Tapetes","produtos.html?categoria=Tapetes%20e%20Passadeiras"],["🤝","Parcerias","onde-comprar.html#revenda"]];
+document.getElementById("ighl").innerHTML=hl.map(([e,t,u])=>`<a href="${u}"><i>${e}</i>${t}</a>`).join("");
+const qs=['Pano que desfia na primeira lavada <em>não é desconto</em>','Seu pano não está velho, está pedindo <em>demissão</em>','Feito por quem entende. <em>Usado por quem confia.</em>'];
+const ip=pick([86,67,108,82,104,124]);const ig="https://www.instagram.com/multbom";
+document.getElementById("igg").innerHTML=[ip[0],qs[0],ip[1],ip[2],qs[1],ip[3]].map(x=>typeof x==="string"?`<a class="q" href="${ig}" target="_blank" rel="noopener"><span>${x}</span></a>`:`<a href="${ig}" target="_blank" rel="noopener"><img src="${x.img}" alt="" loading="lazy" onerror="mbImgErr(this)"></a>`).join("");
 MB.reveal();})();
 </script>
 </body>
