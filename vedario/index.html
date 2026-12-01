@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vedario Vedações Hidráulicas</title>
+<meta name="description" content="Veda Rio: vedações, bombas hidráulicas, tomadas de força, kits para caminhões e reparos em São José do Rio Preto. Mais de 24 anos no mercado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina séria e confiável, direta como um balcão de peças, com energia de agro e estrada.
+   IDEA: a fachada laranja e grafite da loja na Marginal, com o "V" da placa e os hexágonos das peças da marca.
+   PICTURE: foto real da fachada recortada em painel, com selos flutuantes de anos, nota e horário; anéis O-ring desenhados em SVG.
+   COLOUR and TYPE: laranja Vedario #F26B1D dominante, grafite #232326 de apoio, branco; Montserrat 800 itálico dos banners + Barlow.
+   LAYOUT: faixas cheias de ponta a ponta; topo grafite com título largo e foto em painel; grade de linhas de produto; setores; fundador; avaliações; contato. */
+:root{color-scheme:light dark;
+  --or:#F26B1D;--or2:#ff8a3d;--gr:#232326;--gr2:#2f2f33;
+  --bg:light-dark(#ffffff,#141416);--bg2:light-dark(#f4f2ef,#1c1c1f);--ink:light-dark(#1d1d1f,#f2f0ec);--mute:light-dark(#5d5d63,#a9a7a3);
+  --line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.09));--card:light-dark(#fff,#202023);
+  --ease-out:cubic-bezier(.23,1,.32,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.lead{color:var(--mute);max-width:60ch;margin-top:14px}
+.it{font-style:italic}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Barlow,sans-serif;text-decoration:none;border:0;cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.btn-or{background:var(--or);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 20px -8px rgba(242,107,29,.7)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset}
+@media(hover:hover){.btn-or:hover{background:#e25f12}.btn-ghost:hover{background:rgba(255,255,255,.14)}}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(35,35,38,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:calc(1240px + 10vw)}
+.logo{display:flex;align-items:center;gap:2px;text-decoration:none;color:#fff;font:800 24px Montserrat,sans-serif;letter-spacing:-.01em}
+.logo svg{width:40px;height:30px;margin-right:-6px}
+.logo b{color:var(--or);font-weight:800}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:#d9d7d3;text-decoration:none;font-weight:500;padding:10px 12px;border-radius:10px;transition:color 150ms ease,background-color 150ms ease}
+@media(hover:hover){.nav a:hover{color:#fff;background:rgba(255,255,255,.07)}}
+.top .btn{min-height:44px;padding:0 18px}
+@media(max-width:900px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* Hero */
+.hero{background:var(--gr);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 40%;height:120%;background:radial-gradient(closest-side,rgba(242,107,29,.35),transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:end}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#ffb27f;margin-bottom:20px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+.hero h1{font-size:clamp(40px,6.2vw,76px);font-weight:800;line-height:1}
+.hero h1 em{font-style:italic;color:var(--or)}
+.hero .lead{color:#c9c6c1;font-size:19px;margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin:44px 0 clamp(40px,6vw,80px);padding-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+.facts div{font-size:14px;color:#a9a6a1}
+.facts b{display:block;font:800 30px Montserrat,sans-serif;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.shot{position:relative;align-self:stretch;min-height:420px}
+.shot .frame{position:absolute;inset:0 0 0 0;border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:30% 40%}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);color:#1d1d1f;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.25;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.04)}
+.chip b{font:800 18px Montserrat,sans-serif;display:block}
+.chip .st{color:#f5a623;letter-spacing:1px}
+.c1{left:-22px;top:18%}.c2{right:16px;top:-18px}.c3{left:18px;bottom:22px}
+.ring{position:absolute;right:-50px;bottom:-60px;width:220px;opacity:.9;pointer-events:none}
+/* entrada do topo: única animação de página */
+.rise{opacity:0;transform:translateY(14px);filter:blur(4px);animation:rise 700ms var(--ease-out) forwards;animation-delay:calc(var(--i,0)*70ms + 80ms)}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.shot{min-height:340px;margin:0 -2px}.c1{left:12px}.ring{display:none}.facts{margin-bottom:8px}}
+
+/* Faixa loja online */
+.strip{background:var(--or);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:22px max(5vw,18px);max-width:calc(1240px + 10vw)}
+.strip div{display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.3}
+.strip b{display:block;font-weight:600;font-size:16px}
+.strip svg{width:28px;height:28px;flex:none}
+@media(max-width:900px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.strip .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Produtos */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;background:var(--card);border-radius:22px;padding:26px 24px 24px;text-decoration:none;display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04);transition:transform 220ms var(--ease-out),box-shadow 220ms ease}
+@media(hover:hover){a.card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line),0 18px 40px -20px rgba(0,0,0,.25)}}
+a.card:active{transform:scale(.98)}
+.card .ic{width:52px;height:52px;border-radius:14px;background:light-dark(#fff1e8,#3a2518);display:grid;place-items:center;margin-bottom:6px}
+.card .ic svg{width:30px;height:30px;stroke:var(--or);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--mute);font-size:15.5px}
+.card .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--or);font-size:15px}
+.card.big{background:var(--gr);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pc{padding:0;overflow:hidden;gap:0}
+.pc .ph{aspect-ratio:4/3;overflow:hidden;background:#1b1b1d}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--ease-out)}
+@media(hover:hover){a.pc:hover .ph img{transform:scale(1.04)}}
+.pc .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.about .wrap.gal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-auto-rows:clamp(260px,32vw,420px);gap:16px;margin-top:clamp(40px,6vw,72px);align-items:stretch}
+.gal figure{margin:0;border-radius:24px;overflow:hidden;position:relative;background:var(--bg2)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);color:#1d1d1f;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+@media(max-width:760px){.about .wrap.gal{grid-template-columns:minmax(0,1fr);grid-auto-rows:300px}}
+.card.big p{color:#c9c6c1}
+
+/* Setores */
+.sect{background:var(--bg2)}
+.sectors{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.agro{position:relative;border-radius:26px;overflow:hidden;background:#1b1b1d;color:#fff;min-height:430px;display:flex;align-items:flex-end}
+.agro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.agro::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,22,.95) 0%,rgba(20,20,22,.6) 38%,rgba(20,20,22,0) 70%)}
+.agro .tx{position:relative;z-index:1;padding:30px}
+.agro h3{font-size:28px}
+.agro p{color:#d6d3ce;margin-top:8px;max-width:46ch}
+.side{display:grid;gap:16px}
+.mini{background:var(--card);border-radius:26px;padding:28px;box-shadow:0 0 0 1px var(--line);display:flex;gap:18px;align-items:flex-start}
+.mini svg{width:46px;height:46px;flex:none;stroke:var(--or);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mini p{color:var(--mute);margin-top:6px;font-size:15.5px}
+@media(max-width:860px){.sectors{grid-template-columns:minmax(0,1fr)}.agro{min-height:360px}}
+
+/* Fundador */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:center}
+.portrait{position:relative;max-width:420px}
+.portrait .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.portrait .tag{position:absolute;left:-14px;bottom:28px;background:var(--or);color:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 14px 30px -12px rgba(242,107,29,.8)}
+.portrait .tag b{display:block;font:800 20px Montserrat,sans-serif}
+.portrait .hex{position:absolute;right:-26px;top:-26px;width:92px}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.timeline div{border-radius:18px;background:var(--bg2);padding:18px}
+.timeline b{display:block;font:800 26px Montserrat,sans-serif;color:var(--or)}
+.timeline span{font-size:15px;color:var(--mute)}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}.portrait{margin:0 auto 10px;width:min(100%,380px)}.portrait .tag{left:12px}.portrait .hex{right:-6px}}
+@media(max-width:520px){.timeline{grid-template-columns:minmax(0,1fr)}}
+
+/* Avaliações */
+.rev{background:var(--gr);color:#fff}
+.rev .lead{color:#c9c6c1}
+.score{display:flex;align-items:center;gap:16px}
+.score b{font:800 64px Montserrat,sans-serif;letter-spacing:-.03em;line-height:1}
+.score .st{color:#f5a623;font-size:22px;letter-spacing:2px}
+.score small{display:block;color:#a9a6a1;font-size:14px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.q{flex:0 0 min(340px,84%);scroll-snap-align:start;background:var(--gr2);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.q .st{color:#f5a623;letter-spacing:2px}
+.q p{font-size:17px;color:#ece9e4}
+.q footer{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:#a9a6a1}
+.q .av{width:36px;height:36px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.q footer b{color:#fff;font-weight:600;display:block}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--ease-out),background-color 150ms ease}
+.arrows button:active{transform:scale(.94)}
+@media(hover:hover){.arrows button:hover{background:rgba(255,255,255,.16)}}
+.arrows svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.note{font-size:13px;color:#8f8c87;margin-top:8px}
+
+/* Contato */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.info{display:grid;gap:12px;margin-top:28px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--bg2);text-decoration:none;transition:background-color 150ms ease}
+@media(hover:hover){a.row:hover{background:light-dark(#ece9e4,#26262a)}}
+.row svg{width:24px;height:24px;flex:none;stroke:var(--or);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.row small{display:block;color:var(--mute);font-size:14px}
+.row b{font-weight:600;white-space:nowrap}
+.row span.addr{font-weight:600}
+form{align-self:start;background:var(--card);border-radius:26px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(0,0,0,.35);display:grid;gap:14px;align-content:start}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea,select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg2);border:0;border-radius:14px;padding:13px 14px;min-height:48px;box-shadow:0 0 0 1px var(--line) inset;width:100%}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.ok{display:none;font-size:15px;color:var(--mute)}
+.ok.on{display:block}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Rodapé */
+.foot{background:#19191b;color:#a9a6a1;font-size:15px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px;padding:56px max(5vw,18px) 28px;max-width:calc(1240px + 10vw)}
+.foot h4{color:#fff;margin:0 0 10px;font:600 15px Barlow,sans-serif}
+.foot a{display:block;text-decoration:none;padding:4px 0;color:#c9c6c1}
+@media(hover:hover){.foot a:hover{color:#fff}}
+.foot .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding-top:20px;font-size:13px;color:#7d7a76}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot .wrap>div:first-child{grid-column:1/-1}}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform 160ms var(--ease-out)}
+.wa:active{transform:scale(.94)}
+.wa svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="hex" viewBox="0 0 100 100"><path d="M50 4 90 27v46L50 96 10 73V27Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Vedario, início">
+      <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 3 17 27 38 3" fill="none" stroke="#bdbbb7" stroke-width="3"/><path d="M8 3 19 21 33 3" fill="none" stroke="#F26B1D" stroke-width="3.4"/></svg>
+      EDA<b>RIO</b>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#produtos">Produtos</a>
+      <a href="#setores">Setores</a>
+      <a href="#sobre">Quem somos</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-or" href="https://wa.me/5517991000309?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" fill="#fff"/></svg>Orçamento</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="kick rise" style="--i:0" id="aberto"><i></i>São José do Rio Preto, desde 2002</p>
+      <h1 class="rise" style="--i:1">Soluções hidráulicas que <em>movem o trabalho.</em></h1>
+      <p class="lead rise" style="--i:2">Vedações, bombas hidráulicas, tomadas de força, kits para caminhões e reparos. Tudo o que sua máquina precisa, com qualidade e confiança, para quem não pode parar.</p>
+      <div class="cta rise" style="--i:3">
+        <a class="btn btn-or" href="https://wa.me/5517991000309?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" fill="#fff"/></svg>Falar no WhatsApp</a>
+        <a class="btn btn-ghost" href="#produtos">Ver produtos</a>
+      </div>
+      <div class="facts rise" style="--i:4">
+        <div><b>+24</b>anos no mercado</div>
+        <div><b>4,2★</b>no Google</div>
+        <div><b>Pronta</b>entrega no balcão</div>
+      </div>
+    </div>
+    <div class="shot rise" style="--i:3">
+      <div class="frame"><img src="img/fachada.jpg" alt="Fachada laranja da loja Vedario, com a placa Comércio de Vedações e Componentes Hidráulicos" width="980" height="940"></div>
+      <div class="chip c2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F26B1D" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>8h às 18h</b>segunda a sexta</span></div>
+      <div class="chip c1"><span><span class="st">★★★★★</span><b>“Pessoal de confiança”</b>avaliação no Google</span></div>
+      <div class="chip c3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F26B1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b>Av. Marginal, 5361</b>fácil estacionamento</span></div>
+    </div>
+  </div>
+  <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" fill="none" stroke="#F26B1D" stroke-width="22" opacity=".9"/><circle cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="2" opacity=".25" stroke-dasharray="2 10"/></svg>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Peças de qualidade</b>marcas que o mercado confia</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>Pronta entrega</b>estoque para não te deixar parado</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span><b>Atendimento técnico</b>time que entende de hidráulica</span></div>
+    <div><svg viewBox="0 0 24 24" fill="#fff"><use href="#wa"/></svg><span><b>Orçamento no WhatsApp</b>resposta em poucos minutos</span></div>
+  </div>
+</div>
+
+<section class="band" id="produtos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Soluções hidráulicas completas</h2>
+        <p class="lead">Do anel de vedação à tomada de força: peças, manutenção e suporte técnico em um só balcão.</p>
+      </div>
+      <a class="btn btn-or" href="https://wa.me/5517991000309?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" fill="#fff"/></svg>Pedir orçamento</a>
+    </div>
+    <div class="pgrid" id="pcards"></div>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section class="band sect" id="setores">
+  <div class="wrap">
+    <div class="head"><div><h2>Para quem não pode parar</h2><p class="lead">Atendemos o campo, a estrada e a indústria, com peças para manter cada equipamento trabalhando.</p></div></div>
+    <div class="sectors">
+      <article class="agro">
+        <img src="img/colhedora.jpg" alt="Colhedoras de cana em operação" loading="lazy" width="708" height="490">
+        <div class="tx"><h3>Agro e linha canavieira</h3><p>Reparos hidráulicos, vedações e componentes para colhedoras, tratores e implementos. Também trabalhamos com tintas agrícolas.</p></div>
+      </article>
+      <div class="side">
+        <div class="mini"><svg viewBox="0 0 48 48"><path d="M4 14h24v18H4zM28 20h9l7 7v5H28"/><circle cx="12" cy="35" r="4"/><circle cx="36" cy="35" r="4"/><path d="M10 20h12M10 25h8"/></svg><div><h3>Caminhões</h3><p>Kits hidráulicos para caminhões, tomadas de força e bombas para basculantes e implementos rodoviários.</p></div></div>
+        <div class="mini"><svg viewBox="0 0 48 48"><path d="M6 42V20l10 6v-6l10 6v-6l10 6V8h6v34Z"/><path d="M14 34h4M24 34h4"/></svg><div><h3>Indústria</h3><p>Vedações industriais, anéis O-ring, óleo hidráulico 68 e ferramentas para manutenção.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="sobre">
+  <div class="wrap">
+    <div class="portrait">
+      <div class="ph"><img src="img/valerio.jpg" alt="Valério Gomes, fundador da Veda Rio" loading="lazy" width="265" height="405"></div>
+      <svg class="hex" viewBox="0 0 100 100" aria-hidden="true"><use href="#hex" fill="#F26B1D"/></svg>
+      <div class="tag"><b>Valério Gomes</b>Fundador</div>
+    </div>
+    <div>
+      <h2>Mais de 20 anos fazendo acontecer</h2>
+      <p class="lead">A Veda Rio nasceu em São José do Rio Preto para resolver um problema simples: máquina parada é prejuízo. Desde então, a loja na Avenida Marginal virou referência em vedações e componentes hidráulicos na região, com um time que conhece as peças e se dedica a encontrar a solução certa para cada cliente.</p>
+      <p class="lead">São 24 anos fazendo parte da história de clientes, parceiros e colaboradores, sempre com qualidade, compromisso e confiança.</p>
+      <div class="timeline">
+        <div><b>2002</b><span>início da Veda Rio em Rio Preto</span></div>
+        <div><b>24 anos</b><span>completados em setembro de 2026</span></div>
+        <div><b>CRA</b><span>nova parceria em peças de reparação</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap gal">
+    <figure><img src="img/equipe.jpg" alt="Equipe da Veda Rio reunida dentro da loja" loading="lazy" width="600" height="495"><figcaption>Uma equipe pronta para te atender</figcaption></figure>
+    <figure><img src="img/loja.jpg" alt="Prateleiras da loja com lubrificantes, sprays e graxas" loading="lazy" width="600" height="395"><figcaption>Tudo em um só lugar</figcaption></figure>
+  </div>
+</section>
+
+<section class="band rev" id="avaliacoes">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Quem compra, recomenda</h2>
+        <div class="score" style="margin-top:20px"><b>4,2</b><div><span class="st">★★★★☆</span><small>21 avaliações no Google Maps</small></div></div>
+      </div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Avaliação anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Próxima avaliação"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Avaliações de clientes"></div>
+    <p class="note">Trechos de avaliações públicas de clientes no Google Maps.</p>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Venha até a loja ou peça seu orçamento</h2>
+      <p class="lead">Atendimento de segunda a sexta, das 8h às 18h. Tem estacionamento na frente.</p>
+      <div class="info">
+        <a class="row" href="https://www.google.com/maps/place/VedaRio/@-20.8225321,-49.3571389,17z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span><small>Endereço</small><span class="addr">Av. Marginal Lineu Alcântara Gil, 5361 A, Jardim dos Gomes, São José do Rio Preto, SP, 15076-090</span></span></a>
+        <a class="row" href="https://wa.me/5517991000309" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7Z"/></svg><span><small>WhatsApp</small><b>(17) 99100-0309</b></span></a>
+        <a class="row" href="tel:+551731229930"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Telefone</small><b>(17) 3122-9930</b></span></a>
+        <a class="row" href="mailto:vedario@vedario.com.br"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>E-mail</small><b>vedario@vedario.com.br</b></span></a>
+        <a class="row" href="https://www.instagram.com/vedario.rp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><span><small>Instagram</small><b>@vedario.rp</b></span></a>
+      </div>
+    </div>
+    <form id="orc" novalidate>
+      <h3 style="font-size:24px">Orçamento rápido pelo WhatsApp</h3>
+      <p style="color:var(--mute);font-size:15.5px">Preencha e a mensagem já sai pronta para a nossa equipe.</p>
+      <div class="two">
+        <label>Seu nome<input id="f-nome" name="nome" autocomplete="name" required></label>
+        <label>Cidade<input id="f-cid" name="cidade" autocomplete="address-level2"></label>
+      </div>
+      <label>O que você precisa?
+        <select id="f-tipo" name="tipo">
+          <option>Anéis de vedação / O-ring</option><option>Kit de vedação</option><option>Bomba hidráulica</option><option>Tomada de força</option><option>Kit hidráulico para caminhão</option><option>Reparo / manutenção</option><option>Óleo hidráulico 68</option><option>Tintas agrícolas</option><option>Outro</option>
+        </select>
+      </label>
+      <label>Detalhes da peça ou da máquina<textarea id="f-msg" name="msg" placeholder="Ex.: reparo de cilindro, medida do anel, modelo do equipamento"></textarea></label>
+      <button class="btn btn-or" type="submit" style="justify-self:start"><svg aria-hidden="true"><use href="#wa" fill="#fff"/></svg>Enviar pelo WhatsApp</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#inicio" style="padding:0"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 3 17 27 38 3" fill="none" stroke="#bdbbb7" stroke-width="3"/><path d="M8 3 19 21 33 3" fill="none" stroke="#F26B1D" stroke-width="3.4"/></svg>EDA<b>RIO</b></a>
+      <p style="margin-top:12px;max-width:36ch">Vedações e componentes hidráulicos em São José do Rio Preto há mais de 24 anos.</p>
+    </div>
+    <div><h4>Produtos</h4><a href="#produtos">Bombas hidráulicas</a><a href="#produtos">Tomadas de força</a><a href="#produtos">Reparos</a><a href="#produtos">Anéis de vedação</a></div>
+    <div><h4>A Veda Rio</h4><a href="#setores">Setores</a><a href="#sobre">Quem somos</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></div>
+    <div><h4>Contato</h4><a href="https://wa.me/5517991000309" target="_blank" rel="noopener">(17) 99100-0309</a><a href="tel:+551731229930">(17) 3122-9930</a><a href="https://www.instagram.com/vedario.rp/" target="_blank" rel="noopener">@vedario.rp</a></div>
+    <p class="legal">Veda Rio Comércio de Vedações e Componentes Hidráulicos · CNPJ 05.290.782/0001-64 · Av. Marginal Lineu Alcântara Gil, 5361 A, São José do Rio Preto, SP</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5517991000309?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+{
+const W='https://wa.me/5517991000309?text=';
+const ask=t=>W+encodeURIComponent('Olá! Gostaria de um orçamento de '+t.toLowerCase()+'.');
+const main=[
+  {t:'Bombas hidráulicas',d:'Bombas de engrenagem para tratores, colhedoras, caminhões e equipamentos industriais.',img:'bomba.jpg',a:'Bomba hidráulica de engrenagem sobre a bancada'},
+  {t:'Tomadas de força',d:'Tomadas de força para caixas de câmbio de caminhões, prontas para o seu implemento.',img:'tomada.jpg',a:'Tomada de força vermelha com engrenagem aparente'},
+  {t:'Reparos hidráulicos',d:'Jogos de reparo para cilindros, comandos e bombas. Troque antes do vazamento.',img:'reparos.jpg',a:'Reparo novo ao lado de um reparo desgastado'},
+  {t:'Anéis de vedação',d:'Anéis O-ring, juntas, retentores e gaxetas em milímetro e polegada.',img:'aneis.jpg',a:'Junta, anel de vedação e O-rings pretos'}
+];
+const cards=[
+  {t:'Kits de vedação',d:'Kits completos com juntas e anéis para cada equipamento.',big:1,i:'<rect x="5" y="6" width="22" height="20" rx="3"/><circle cx="12" cy="14" r="3"/><circle cx="20" cy="14" r="3"/><path d="M9 21h14"/>'},
+  {t:'Kits para caminhões',d:'Kits hidráulicos para basculantes e implementos, com menor custo por hora trabalhada.',i:'<path d="M3 10h15v12H3zM18 14h6l5 5v3H18"/><circle cx="8" cy="24" r="2.5"/><circle cx="23" cy="24" r="2.5"/>'},
+  {t:'Óleo hidráulico 68',d:'Óleo ISO 68 para sistemas hidráulicos de máquinas e equipamentos.',i:'<path d="M16 4s8 9 8 15a8 8 0 0 1-16 0c0-6 8-15 8-15Z"/><path d="M12 20a4 4 0 0 0 4 4"/>'},
+  {t:'Tintas e ferramentas',d:'Tintas agrícolas e ferramentas para manutenção na oficina e no campo.',i:'<path d="M6 26 18 14M15 7l4-3 9 9-3 4-4-1-4-4Z"/><path d="M4 22l6 6"/>'}
+];
+document.getElementById('pcards').innerHTML=main.map(c=>`<a class="card pc" href="${ask(c.t)}" target="_blank" rel="noopener"><div class="ph"><img src="img/${c.img}" alt="${c.a}" loading="lazy"></div><div class="bd"><h3>${c.t}</h3><p>${c.d}</p><span class="go">Pedir orçamento →</span></div></a>`).join('');
+document.getElementById('cards').innerHTML=cards.map(c=>`<a class="card${c.big?' big':''}" href="${ask(c.t)}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true">${c.i}</svg></span><h3>${c.t}</h3><p>${c.d}</p><span class="go">Pedir orçamento →</span></a>`).join('');
+
+const reviews=[
+  ['Ana Paula B.','Ótimo atendimento, variedades de produtos, boa localização e fácil estacionamento.'],
+  ['Brenda G.','Tive um ótimo atendimento, pessoal de confiança e material de qualidade!'],
+  ['Carlos A.','Atendimento muito bom, atendente disposto a encontrar uma solução para seu problema.'],
+  ['Gomes e Gomes','Lá tem de tudo o que precisar de vedações, sempre fui bem atendido!'],
+  ['Rai C.','Empresa parceira, atendimento e produto de qualidade!'],
+  ['Jorge Luis B.','Pessoal nota mil, tem tudo de reparos hidráulicos e equipamentos na linha hidráulica e canavieira.'],
+  ['Barbara G.','Equipe educada, preço justo, ambiente agradável, tem lugar para estacionar na frente!'],
+  ['Raul A.','Espetacular, atendimento excelente. Parabéns a toda a equipe.']
+];
+const rail=document.getElementById('rail');
+rail.innerHTML=reviews.map(([n,t])=>`<article class="q"><span class="st" aria-label="5 estrelas">★★★★★</span><p>“${t}”</p><footer><span class="av">${n[0]}</span><span><b>${n}</b>Google Maps</span></footer></article>`).join('');
+const step=d=>{const c=rail.querySelector('.q');rail.scrollBy({left:d*((c?c.offsetWidth:320)+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+// aberto agora? (horário de Brasília)
+const k=document.getElementById('aberto');
+try{
+  const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+  const wd=p.find(x=>x.type==='weekday').value,h=+p.find(x=>x.type==='hour').value;
+  const open=!['Sat','Sun'].includes(wd)&&h>=8&&h<18;
+  k.lastChild.textContent=open?'Aberto agora · São José do Rio Preto':'Fechado agora · abrimos seg a sex, 8h';
+  if(!open)k.querySelector('i').style.cssText='background:#9a9893;box-shadow:0 0 0 4px rgba(154,152,147,.2)';
+}catch(e){}
+
+const f=document.getElementById('orc'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const nome=v('f-nome');
+  if(!nome){document.getElementById('f-nome').focus();ok.textContent='Informe seu nome para continuar.';ok.classList.add('on');return}
+  const txt=`Olá! Sou ${nome}${v('f-cid')?' de '+v('f-cid'):''}. Gostaria de um orçamento: ${v('f-tipo')}.${v('f-msg')?' '+v('f-msg'):''}`;
+  const url='https://wa.me/5517991000309?text='+encodeURIComponent(txt);
+  ok.innerHTML='';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='btn btn-or';a.textContent='Abrir conversa no WhatsApp';
+  ok.append('Mensagem pronta. ',a);ok.classList.add('on');
+  try{window.open(url,'_blank','noopener')}catch(_){}
+});
+}
+</script>
+</body>
+</html>
