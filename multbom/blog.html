@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blog | MultBom</title>
+<meta name="description" content="Dicas de limpeza, decoração e novidades da MultBom.">
+<meta name="theme-color" content="#0a1f44">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%231d5cff'/><stop offset='1' stop-color='%2314c8b4'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><text x='32' y='44' font-family='Arial' font-weight='900' font-size='34' fill='white' text-anchor='middle'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="blog">
+<main>
+<section class="phero"><div class="w"><div class="crumb"><a href="index.html">Início</a>/<span>Blog</span></div><h1>Dicas, decoração<br>e novidades.</h1><p>Conteúdo para deixar a casa mais limpa, bonita e prática, direto de quem entende do assunto.</p></div></section>
+<section class="sec"><div class="w">
+  <div class="chips" id="tags" style="margin-bottom:30px"></div>
+  <div class="posts" id="posts"></div>
+</div></section>
+</main>
+<script src="assets/produtos.js"></script>
+<script src="assets/app.js"></script>
+
+<script>
+(function(){const MB=window.MB,ic=window.MBic,fb=MB.marcas[0].img;let tg="";
+const tags=[...new Set(MB.posts.map(p=>p.tg))];const el=document.getElementById("tags");
+function run(){el.innerHTML=["Todos",...tags].map(t=>`<button class="${(t==="Todos"?"":t)===tg?"on":""}" data-t="${t==="Todos"?"":t}">${t}</button>`).join("");
+document.getElementById("posts").innerHTML=MB.posts.filter(p=>!tg||p.tg===tg).map((p,i)=>`<a class="post rv ${i||tg?"":"big"}" href="${p.u}" target="_blank" rel="noopener"><div class="im"><img src="${p.img||fb}" alt="" loading="lazy" onerror="this.src='${fb}'"></div><div class="bd"><span class="dt">${p.tg} · ${p.d}</span><h3>${MB.esc(p.t)}</h3><p>${MB.esc(p.e)}</p><span class="more">Ler artigo ${ic.arrow}</span></div></a>`).join("");MB.reveal()}
+el.onclick=e=>{const b=e.target.closest("button");if(b){tg=b.dataset.t;run()}};run();})();
+</script>
+</body>
+</html>

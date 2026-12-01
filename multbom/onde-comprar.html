@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Onde comprar | MultBom</title>
+<meta name="description" content="Encontre os produtos MultBom perto de você ou seja um revendedor.">
+<meta name="theme-color" content="#0a1f44">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%231d5cff'/><stop offset='1' stop-color='%2314c8b4'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><text x='32' y='44' font-family='Arial' font-weight='900' font-size='34' fill='white' text-anchor='middle'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="onde">
+<main>
+<section class="phero"><div class="w"><div class="crumb"><a href="index.html">Início</a>/<span>Onde comprar</span></div><h1>Encontre MultBom<br>perto de você.</h1><p>Presente em São Paulo, Minas Gerais, Mato Grosso do Sul e Goiás. Selecione seu estado e cidade e indicamos o ponto de venda mais próximo.</p></div></section>
+<section class="sec"><div class="w cgrid">
+  <form class="frm" id="pv" style="box-shadow:var(--sh)">
+    <h3>Onde comprar</h3>
+    <div class="fld"><label>Estado</label><select id="uf" required><option value="">Selecione um estado</option></select></div>
+    <div class="fld"><label>Cidade</label><input id="cid" list="cids" placeholder="Digite sua cidade" required><datalist id="cids"></datalist></div>
+    <button class="btn btn-p" type="submit">Buscar ponto de venda</button>
+    <div id="pvr"></div>
+  </form>
+  <div class="map"><iframe id="mapf" loading="lazy" title="Mapa MultBom"></iframe></div>
+</div></section>
+<section class="sec" style="padding-top:0" id="revenda"><div class="w"><div class="rev">
+  <div><span class="tag l">Seja um ponto de venda</span><h2 style="margin-top:14px">Revenda produtos<br>que giram rápido.</h2><p>Cadastre sua loja e receba o contato do nosso time comercial com condições especiais para começar.</p>
+  <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Mix com 5 marcas e mais de 90 itens</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Entrega com frota própria</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Suporte de exposição e materiais de PDV</li></ul></div>
+  <form class="frm" data-wa data-title="Cadastro de revendedor MultBom">
+    <h3>Cadastro de revendedor</h3>
+    <div class="fld"><label>Nome</label><input name="Nome" required></div>
+    <div class="row2"><div class="fld"><label>Empresa</label><input name="Empresa" required></div><div class="fld"><label>CNPJ</label><input name="CNPJ" required></div></div>
+    <div class="row2"><div class="fld"><label>Cidade / UF</label><input name="Cidade" required></div><div class="fld"><label>Telefone</label><input name="Telefone" type="tel" required></div></div>
+    <div class="fld"><label>Segmento</label><select name="Segmento"><option>Supermercado</option><option>Atacado / atacarejo</option><option>Loja de utilidades</option><option>Pet shop</option><option>Farmácia</option><option>Outro</option></select></div>
+    <button class="btn btn-p" type="submit">Quero revender</button>
+  </form>
+</div></div></section>
+</main>
+<script src="assets/produtos.js"></script>
+<script src="assets/app.js"></script>
+
+<script>
+(function(){const MB=window.MB;
+const UF=[["AC","Acre"],["AL","Alagoas"],["AP","Amapá"],["AM","Amazonas"],["BA","Bahia"],["CE","Ceará"],["DF","Distrito Federal"],["ES","Espírito Santo"],["GO","Goiás"],["MA","Maranhão"],["MT","Mato Grosso"],["MS","Mato Grosso do Sul"],["MG","Minas Gerais"],["PA","Pará"],["PB","Paraíba"],["PR","Paraná"],["PE","Pernambuco"],["PI","Piauí"],["RJ","Rio de Janeiro"],["RN","Rio Grande do Norte"],["RS","Rio Grande do Sul"],["RO","Rondônia"],["RR","Roraima"],["SC","Santa Catarina"],["SP","São Paulo"],["SE","Sergipe"],["TO","Tocantins"]];
+const at=["SP","MG","MS","GO"];
+const uf=document.getElementById("uf");uf.innerHTML+=UF.map(([s,n])=>`<option value="${s}">${n}${at.includes(s)?" ★":""}</option>`).join("");
+document.getElementById("mapf").src=MB.map;
+uf.onchange=async()=>{const dl=document.getElementById("cids");dl.innerHTML="";if(!uf.value)return;
+  try{const r=await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf.value}/municipios`);const j=await r.json();dl.innerHTML=j.map(c=>`<option value="${c.nome}">`).join("")}catch(e){}};
+document.getElementById("pv").onsubmit=e=>{e.preventDefault();const c=document.getElementById("cid").value,u=uf.value,ok=at.includes(u);
+  document.getElementById("mapf").src="https://www.google.com/maps?q="+encodeURIComponent(c+" - "+u)+"&output=embed";
+  document.getElementById("pvr").innerHTML=`<div style="margin-top:8px;padding:18px;border-radius:18px;background:var(--bg)"><b>${MB.esc(c)} – ${u}</b><p style="color:var(--mu);font-size:.92rem;margin:6px 0 14px">${ok?"Atendemos sua região! Fale com o comercial e indicamos a loja mais próxima com produtos MultBom.":"Ainda estamos chegando à sua região. Fale com a gente: você pode ser o primeiro ponto de venda MultBom na cidade!"}</p><a class="btn btn-w btn-sm" target="_blank" rel="noopener" href="${MB.wa(`Olá! Onde encontro produtos MultBom em ${c} – ${u}?`)}">Falar no WhatsApp</a></div>`};
+})();
+</script>
+</body>
+</html>
