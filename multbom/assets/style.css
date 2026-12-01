@@ -537,3 +537,7 @@ mark{background:var(--sun);color:var(--navy);padding:0 .14em;border-radius:.1em;
 .phero h1{text-shadow:0 6px 30px rgba(0,25,80,.35)}
 .phero p{color:#dce9ff}
 .crumb{color:#bcd3f5}
+.hero2 h1 mark{padding:0 .08em;line-height:1.02}
+.orb img,.deck .card img{mix-blend-mode:multiply}
+.deck .b1{left:-4%;bottom:-2%}
+.deck .card span{background:#fff}
