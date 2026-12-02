@@ -213,7 +213,63 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 .word>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
 .ready .word>span{transform:none}
 
+
+/* ---------- movimento (GSAP) ---------- */
+.btn:active{transform:scale(.97);transition-duration:.12s}
+.prog{position:fixed;left:0;top:0;right:0;height:3px;z-index:210;background:linear-gradient(90deg,var(--terra2),var(--terra),var(--wine));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+html.gs{scroll-behavior:auto}
+.gs .h2.rv,.gs .quote.rv{opacity:1;transform:none}
+.gs .seal.rv,.gs .kid .duo .rv{transform:none;transition:opacity 1s var(--ease)}
+.gs .seal.rv:not(.on),.gs .kid .duo .rv:not(.on){opacity:0}
+.gs .cd{transition:none;will-change:transform}
+.gs .cd:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s ease}
+@media (hover:hover) and (pointer:fine){.gs .cd:hover:after{opacity:1}}
+.kid .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);right:-140px;top:-160px;pointer-events:none;mix-blend-mode:soft-light}
+.steps{position:relative}
+.steps .line{position:absolute;left:-40px;top:24px;bottom:24px;width:2px;background:var(--ln);border-radius:2px;overflow:hidden}
+.steps .line i{position:absolute;inset:0;background:var(--terra);transform-origin:50% 0;transform:scaleY(0)}
+.st .k{transition:transform .5s var(--ease),color .5s var(--ease)}
+.st.act{background:#fff;border-color:rgba(168,85,60,.35);box-shadow:0 30px 60px -30px rgba(60,30,20,.25)}
+.st.act .k{transform:scale(1.12) translateX(4px)}
+.gs-h .gal{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0}
+.gs-h .rail{overflow:visible;width:max-content;scroll-snap-type:none;cursor:default;margin-top:40px}
+.gs-h .rail figure{width:min(24vw,38vh)}
+.gs-h .hint{font-size:0}.gs-h .hint:after{content:"Continue rolando para passear pelo espaço ↓";font-size:.88rem}
+
+/* ---------- seção 3D ---------- */
+.x3d{padding:0;background:radial-gradient(120% 90% at 75% 40%,#3d4a42 0%,var(--forest) 45%,#1d2420 100%);color:var(--cream);border-radius:48px;margin:0 2vw;overflow:hidden}
+.x3d-pin{min-height:100vh;display:flex;align-items:center;padding:90px 0}
+.x3d .g{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.x3d .eyebrow{color:#f2c4ad}
+.x3d .h2 em{color:#f2c4ad}
+.x3d .sub{color:rgba(246,239,231,.7)}
+.x3d .list{display:flex;gap:26px;margin-top:34px;position:relative}
+.x3d .bar{flex:0 0 2px;background:rgba(255,255,255,.14);border-radius:2px;position:relative;overflow:hidden;display:none}
+.x3d .bar i{position:absolute;inset:0;background:#f2c4ad;transform-origin:50% 0;transform:scaleY(0)}
+.x3d ol{list-style:none;display:grid;gap:22px}
+.stp b{display:flex;align-items:baseline;gap:14px;font-family:Fraunces,serif;font-weight:400;font-size:1.5rem;line-height:1.15}
+.stp b span{font-size:.8rem;font-family:Inter,sans-serif;letter-spacing:.2em;color:#f2c4ad}
+.stp p{color:rgba(246,239,231,.72);font-size:.98rem;margin-top:6px;max-width:440px}
+.stage{position:relative;height:min(78vh,680px);touch-action:pan-y;cursor:grab;border-radius:32px}
+.stage.drag{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.stage:not(.live):before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(242,196,173,.35),transparent 65%)}
+.stage .hintd{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,239,231,.55);white-space:nowrap;pointer-events:none}
+.gs:not(.gs-static) .x3d .bar{display:block}
+.gs:not(.gs-static) .stp{opacity:.32;transition:opacity .5s var(--ease)}
+.gs:not(.gs-static) .stp p{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .4s ease}
+.gs:not(.gs-static) .stp.on{opacity:1}
+.gs:not(.gs-static) .stp.on p{max-height:140px;opacity:1}
+
 @media (max-width:980px){
+  .x3d .g{grid-template-columns:1fr;gap:0}
+  .x3d-pin{padding:74px 0 96px}
+  .stage{height:38vh;order:-1}
+  .x3d .h2{font-size:clamp(1.9rem,7vw,2.6rem)}
+  .x3d .sub{display:none}
+  .x3d .list{margin-top:20px}
+  .steps .line{display:none}
+  .x3d{border-radius:32px}
   .links{display:none}
   .hero .g,.man .g,.kid .box,.jn .g,.fq .g,.ct .g{grid-template-columns:1fr}
   .col{height:520px}
@@ -247,11 +303,12 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   .mbar .w{background:#25d366;color:#fff}
   .mbar svg{width:18px;height:18px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.word>span{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.prog{display:none}.rv{opacity:1;transform:none}.word>span{transform:none}}
 </style>
 </head>
 <body>
 <div class="grain"></div>
+<div class="prog" aria-hidden="true"></div>
 <div class="pv">Prévia criada pela <b>ImpulzAI Tecnologia</b> para a Clínica Cler. Este ainda não é o site oficial da clínica.</div>
 
 <nav id="nav"><div class="wrap in">
@@ -301,6 +358,23 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   </div>
 </div></section>
 
+<section class="x3d" id="sorriso"><div class="x3d-pin"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Tecnologia e cuidado</span>
+    <h2 class="h2">Seu sorriso,<br><em>do diagnóstico ao implante</em>.</h2>
+    <p class="sub">Role a página e acompanhe o que acontece em cada etapa do tratamento.</p>
+    <div class="list">
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <ol>
+        <li class="stp on"><b><span>01</span>Diagnóstico completo</b><p>Antes de qualquer tratamento, avaliamos cada detalhe do dente e da gengiva, com exames de imagem quando necessário.</p></li>
+        <li class="stp"><b><span>02</span>Clareamento</b><p>De consultório ou caseiro, para devolver o tom natural do seu sorriso com acompanhamento profissional.</p></li>
+        <li class="stp"><b><span>03</span>Implantes</b><p>Quando um dente se perde, o implante de titânio devolve firmeza para mastigar e sorrir com segurança.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="stage" id="tooth3d" role="img" aria-label="Dente em 3D que muda conforme a rolagem: escaneamento, clareamento e implante"><span class="hintd">Arraste para girar</span></div>
+</div></div></section>
+
 <section class="tr" id="tratamentos"><div class="wrap">
   <div class="hd">
     <div><span class="eyebrow rv">Tratamentos</span><h2 class="h2 rv d1">Tudo o que seu sorriso<br>precisa, <em>em um só lugar</em>.</h2></div>
@@ -318,6 +392,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 
 <section class="kid" id="infantil"><div class="wrap">
   <div class="box">
+    <div class="glow" aria-hidden="true"></div>
     <div style="position:relative;z-index:1">
       <span class="eyebrow rv">Cler Kids</span>
       <h2 class="h2 rv d1">Ir ao dentista pode ser <em>leve</em> para o seu filho.</h2>
@@ -341,6 +416,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
     <div class="ph rv d3"><img src="fotos/equipe-procedimento.jpg" alt="Equipe preparando atendimento" data-par="-0.05"></div>
   </div>
   <div class="steps">
+    <div class="line" aria-hidden="true"><i></i></div>
     <div class="st rv"><span class="k">01</span><div><h4>Você chama no WhatsApp</h4><p>Conta o que está sentindo ou o que deseja melhorar e escolhe o melhor horário.</p></div></div>
     <div class="st rv"><span class="k">02</span><div><h4>Avaliação e diagnóstico</h4><p>Antes de qualquer tratamento, fazemos uma avaliação completa e, se preciso, exames de imagem.</p></div></div>
     <div class="st rv"><span class="k">03</span><div><h4>Plano personalizado</h4><p>Explicamos as opções com clareza, para você decidir com segurança.</p></div></div>
@@ -422,6 +498,10 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   <a class="w" href="https://wa.me/5517991153769?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Agendar</a>
 </div>
 
+<script src="assets/gsap.min.js" defer></script>
+<script src="assets/ScrollTrigger.min.js" defer></script>
+<script src="assets/SplitText.min.js" defer></script>
+<script src="assets/motion.js" defer></script>
 <script>
 // título palavra por palavra
 document.querySelectorAll('.split').forEach(h=>{
