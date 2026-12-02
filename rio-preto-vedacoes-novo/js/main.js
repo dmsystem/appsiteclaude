@@ -8,8 +8,8 @@
 
   /* ---------- Equipe ---------- */
   const team = {
-    tele: [['Andréa','Gerente comercial','andrea'],['Neto','Vendedor','neto'],['David','Vendedor','david'],['Norair','Vendedor','norair'],['Vinícius','Vendedor','vinicius'],['Fernando','Vendedor','fernando'],['Bruno','Vendedor','bruno']],
-    balcao: [['Felipe','Supervisor de vendas','felipe'],['Eduardo','Vendedor','eduardo'],['Gabriel','Vendedor','gabriel'],['Rony','Vendedor','rony'],['Victor','Vendedor','victor'],['Duran','Vendedor','duram'],['Thiago','Vendedor','']],
+    tele: [['Andréa','Gerente comercial','andrea'],['Neto','Vendedor','neto'],['David','Vendedor','david'],['Norair','Vendedor','norair'],['Fernando','Vendedor','fernando'],['Bruno','Vendedor','bruno'],['Duran','Vendedor','duram']],
+    balcao: [['Felipe','Supervisor de vendas','felipe'],['Eduardo','Vendedor','eduardo'],['Gabriel','Vendedor','gabriel'],['Rony','Vendedor','rony'],['Victor','Vendedor','victor'],['Thiago','Vendedor','']],
     outros: [['Kelly','Financeiro','kelly'],['Décio','Tecnologia da informação','decio'],['Cristiane','Faturamento','cristiane'],['Lucas','Faturamento','lucas']]
   };
   for (const [k, list] of Object.entries(team)) {
