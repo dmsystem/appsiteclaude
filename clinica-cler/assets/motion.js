@@ -9,6 +9,7 @@
   ST.config({ignoreMobileResize:true});
   const root = document.documentElement;
   root.classList.add('gs');
+  window.__gsPar = true; /* daqui em diante o parallax das fotos fica com o GSAP, sem ler layout a cada rolagem */
 
   const T = window.TOOTH = window.TOOTH || {scan:0, white:0, implant:0, spin:0};
   const $$ = s => g.utils.toArray(s);
@@ -63,13 +64,15 @@
     /* FAIXA: loop infinito que acelera e inverte com a velocidade da rolagem */
     const track = document.querySelector('.mq .t');
     if(track){
+      const skew = g.quickTo('.mq', 'skewX', {duration:.5, ease:'power3.out'});
       const loop = g.to(track, {xPercent:-50, duration:38, ease:'none', repeat:-1});
       ST.create({trigger:'.mq', start:'top bottom', end:'bottom top', onUpdate: self => {
         const v = self.getVelocity(), dir = self.direction;
         g.to(loop, {timeScale: dir * Math.min(6, 1 + Math.abs(v) / 260), duration:.25, overwrite:true,
           onComplete: () => g.to(loop, {timeScale: dir, duration:1.2, ease:'power2.out'})});
-        g.to('.mq', {skewX: g.utils.clamp(-6, 6, v / -300), duration:.4, overwrite:'auto', ease:'power3.out'});
-      }, onLeave: () => g.to('.mq', {skewX:0, duration:.6}), onLeaveBack: () => g.to('.mq', {skewX:0, duration:.6})});
+        skew(g.utils.clamp(-6, 6, v / -300));
+      }, onLeave: () => skew(0), onLeaveBack: () => skew(0)});
+      ST.addEventListener('scrollEnd', () => skew(0));
     }
 
     /* TÍTULOS: palavras sobem de dentro de uma máscara */
@@ -93,8 +96,14 @@
       }
     }
 
-    /* MANIFESTO: foto abre de dentro de um arco */
-    g.fromTo('.man .ph', {clipPath:'inset(18% 14% 0% 14% round 220px 220px 28px 28px)'}, {clipPath:'inset(0% 0% 0% 0% round 28px 28px 28px 28px)', ease:'none',
+    /* PARALLAX das fotos: calculado uma vez pelo ScrollTrigger, só transform */
+    $$('[data-par]').forEach(im => {
+      const k = parseFloat(im.dataset.par) * 100;
+      g.fromTo(im, {yPercent:-k, scale:1.12}, {yPercent:k, scale:1.12, ease:'none', scrollTrigger:{trigger:im.parentElement, start:'top bottom', end:'bottom top', scrub:true}});
+    });
+
+    /* MANIFESTO: foto abre de dentro de um arco (clip-path só no computador; no celular repinta demais) */
+    if(desk) g.fromTo('.man .ph', {clipPath:'inset(18% 14% 0% 14% round 220px 220px 28px 28px)'}, {clipPath:'inset(0% 0% 0% 0% round 28px 28px 28px 28px)', ease:'none',
       scrollTrigger:{trigger:'.man .ph', start:'top 92%', end:'top 35%', scrub:.6}});
 
     /* 3D: seção fixada; a rolagem conduz escaneamento -> clareamento -> implante */
@@ -170,7 +179,7 @@
     }
 
     /* CTA FINAL: abre como uma cortina e a foto desacelera */
-    g.fromTo('.fin .box', {clipPath:'inset(14% 9% 14% 9% round 140px)'}, {clipPath:'inset(0% 0% 0% 0% round 48px)', ease:'none',
+    if(desk) g.fromTo('.fin .box', {clipPath:'inset(14% 9% 14% 9% round 140px)'}, {clipPath:'inset(0% 0% 0% 0% round 48px)', ease:'none',
       scrollTrigger:{trigger:'.fin .box', start:'top 96%', end:'top 40%', scrub:.6}});
 
     /* BOTÕES MAGNÉTICOS (só com mouse) */

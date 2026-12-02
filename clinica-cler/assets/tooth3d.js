@@ -11,9 +11,11 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer;
   try{
-    renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
+    renderer = new THREE.WebGLRenderer({antialias:(devicePixelRatio || 1) < 1.5, alpha:true, powerPreference:'high-performance'});
   }catch(e){ return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const maxDpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 1.75);
+  let dpr = maxDpr;
+  renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -44,7 +46,7 @@
   /* ---------- coroa: perfil girado + deformação para cúspides ---------- */
   const crownProfile = [[0.001,-0.30],[0.30,-0.28],[0.40,-0.18],[0.45,-0.04],[0.53,0.12],[0.60,0.32],[0.62,0.50],
     [0.60,0.65],[0.53,0.77],[0.42,0.83],[0.28,0.80],[0.14,0.74],[0.001,0.72]].map(p => new THREE.Vector2(p[0], p[1]));
-  const crownG = new THREE.LatheGeometry(crownProfile, 160);
+  const crownG = new THREE.LatheGeometry(crownProfile, 112);
   {
     const pos = crownG.attributes.position, v = new THREE.Vector3();
     const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -64,8 +66,7 @@
     }
     crownG.computeVertexNormals();
   }
-  const enamel = new THREE.MeshPhysicalMaterial({color:0xe7d4a6, roughness:.22, metalness:0, clearcoat:1, clearcoatRoughness:.12,
-    sheen:.6, sheenColor:new THREE.Color(0xfff3e8), sheenRoughness:.4});
+  const enamel = new THREE.MeshPhysicalMaterial({color:0xe7d4a6, roughness:.22, metalness:0, clearcoat:1, clearcoatRoughness:.12});
   const crown = new THREE.Mesh(crownG, enamel);
 
   /* grade de escaneamento sobre a coroa */
@@ -95,13 +96,13 @@
       return out.set(Math.cos(th) * r, y, Math.sin(th) * r);
     }
   }
-  const thread = new THREE.Mesh(new THREE.TubeGeometry(new Helix(), 900, 0.026, 6, false), ti);
+  const thread = new THREE.Mesh(new THREE.TubeGeometry(new Helix(), 520, 0.026, 6, false), ti);
   const abut = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.18, 0.24, 48), ti); abut.position.y = -0.1;
   implant.add(core, tip, thread, abut);
 
   /* ---------- anel de escaneamento ---------- */
   const ringMat = new THREE.MeshBasicMaterial({color:0xffd9c6, transparent:true, opacity:0, depthWrite:false});
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.008, 8, 180), ringMat); ring.rotation.x = Math.PI / 2;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.008, 6, 120), ringMat); ring.rotation.x = Math.PI / 2;
   const glowC = document.createElement('canvas'); glowC.width = glowC.height = 128;
   { const g = glowC.getContext('2d'), rg = g.createRadialGradient(64,64,10,64,64,64);
     rg.addColorStop(0,'rgba(242,196,173,0)'); rg.addColorStop(.72,'rgba(242,196,173,.35)'); rg.addColorStop(1,'rgba(242,196,173,0)');
@@ -188,12 +189,14 @@
     scanner.position.y = 0.98 - S.scan * 2.4;
     ringMat.opacity = sOn; discMat.opacity = sOn * .9;
     wire.material.opacity = sOn * .28;
+    wire.visible = scanner.visible = sOn > .002;
 
     /* clareamento: amarelado -> branco, brilhos piscando */
     enamel.color.copy(yellow).lerp(white, S.white);
     rootMat.color.copy(rootY).lerp(white, S.white * .35);
     const wOn = Math.sin(Math.min(1, S.white) * Math.PI) * .9 + (S.white > .99 ? .25 : 0);
     sparkMat.opacity = wOn * (1 - S.implant);
+    sparks.visible = sparkMat.opacity > .002;
     const arr = sparkGeo.attributes.position.array;
     for(let i = 0; i < N; i++) arr[i * 3 + 1] += Math.sin(time * 2 + seeds[i]) * .0009;
     sparkGeo.attributes.position.needsUpdate = true;
@@ -211,7 +214,15 @@
     crownGrp.position.y = Math.sin(im * Math.PI) * .36 + im * .06;
 
     renderer.render(scene, camera);
+    /* resolução adaptativa: se os quadros passarem de ~24 ms, reduz a densidade de pixels (e volta a subir se sobrar folga) */
+    acc += dt; n++;
+    if(n >= 40){
+      const avg = acc / n; acc = 0; n = 0;
+      const next = avg > .024 ? Math.max(.75, dpr - .25) : (avg < .0135 ? Math.min(maxDpr, dpr + .25) : dpr);
+      if(next !== dpr){ dpr = next; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); }
+    }
   }
+  let acc = 0, n = 0;
   requestAnimationFrame(frame);
   host.classList.add('live');
 })();
