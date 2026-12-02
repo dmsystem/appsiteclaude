@@ -371,3 +371,4 @@ html:not(.js-anim) .loader{display:none}
 @media(max-width:620px){.cat-ic{width:84px;height:84px}}
 .hs-ic .d{stroke-width:4.5}
 .stage .tag{background:rgba(10,31,61,.92)}
+.person .avatar{width:64px;height:64px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font:700 26px/1 Sora,sans-serif;color:#fff;background:linear-gradient(135deg,var(--b1),var(--b3));box-shadow:0 0 0 3px var(--navy-2),0 0 0 5px var(--b2)}

@@ -9,13 +9,13 @@
   /* ---------- Equipe ---------- */
   const team = {
     tele: [['Andréa','Gerente comercial','andrea'],['Neto','Vendedor','neto'],['David','Vendedor','david'],['Norair','Vendedor','norair'],['Vinícius','Vendedor','vinicius'],['Fernando','Vendedor','fernando'],['Bruno','Vendedor','bruno']],
-    balcao: [['Felipe','Supervisor de vendas','felipe'],['Eduardo','Vendedor','eduardo'],['Gabriel','Vendedor','gabriel'],['Rony','Vendedor','rony'],['Victor','Vendedor','victor'],['Duram','Vendedor','duram']],
+    balcao: [['Felipe','Supervisor de vendas','felipe'],['Eduardo','Vendedor','eduardo'],['Gabriel','Vendedor','gabriel'],['Rony','Vendedor','rony'],['Victor','Vendedor','victor'],['Duran','Vendedor','duram'],['Thiago','Vendedor','']],
     outros: [['Kelly','Financeiro','kelly'],['Décio','Tecnologia da informação','decio'],['Cristiane','Faturamento','cristiane'],['Lucas','Faturamento','lucas']]
   };
   for (const [k, list] of Object.entries(team)) {
     $('#team-' + k).innerHTML = list.map(([n, r, f]) => `
       <article class="person">
-        <div class="who"><img src="img/team-${f}.jpg" alt="Foto de ${esc(n)}" width="64" height="64" loading="lazy"><div><h4>${esc(n)}</h4><small>${esc(r)}</small></div></div>
+        <div class="who">${f ? `<img src="img/team-${f}.jpg" alt="Foto de ${esc(n)}" width="64" height="64" loading="lazy">` : `<span class="avatar" aria-hidden="true">${esc(n[0])}</span>`}<div><h4>${esc(n)}</h4><small>${esc(r)}</small></div></div>
         <a class="btn wa" href="${waLink(`Olá ${n}! Vim pelo site da Rio Preto Vedações.`)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
       </article>`).join('');
   }
