@@ -6,7 +6,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 try {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.35;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -34,7 +34,7 @@ try {
   const rubberDark = new THREE.MeshPhysicalMaterial({ color: 0x0d1a2c, metalness: 0.1, roughness: 0.55, clearcoat: 0.3 });
 
   // O-ring cromado (o "o" do logo)
-  const big = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.34, 96, 220), chrome);
+  const big = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.34, 64, 160), chrome);
   big.rotation.set(0.5, -0.35, 0);
   root.add(big);
 
