@@ -46,17 +46,9 @@
       return () => root.classList.remove('gs-static');
     }
 
-    /* HERO: a colagem inclina com o mouse e se afasta ao rolar */
+    /* HERO: a colagem se afasta ao rolar (sem inclinação: tasteskill pede hover calmo) */
     const col = document.querySelector('.hero .col');
     if(col){
-      g.set(col, {transformPerspective:1100});
-      if(desk && fine){
-        const rx = g.quickTo(col, 'rotationX', {duration:.8, ease:'power3.out'});
-        const ry = g.quickTo(col, 'rotationY', {duration:.8, ease:'power3.out'});
-        const hero = document.querySelector('.hero');
-        hero.addEventListener('pointermove', e => { rx((e.clientY / innerHeight - .5) * -6); ry((e.clientX / innerWidth - .5) * 8); });
-        hero.addEventListener('pointerleave', () => { rx(0); ry(0); });
-      }
       g.to(col, {yPercent:-8, scale:.94, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
       g.to('.seal', {rotation:200, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.6}});
     }
@@ -110,7 +102,20 @@
     const steps = $$('.x3d .stp');
     const bar = document.querySelector('.x3d .bar i');
     let cur = -1;
-    const setStep = n => { if(n === cur) return; cur = n; steps.forEach((li, i) => li.classList.toggle('on', i === n)); };
+    /* status sobre o dente: o texto troca com blur (text swap), brilha enquanto trabalha e ganha um check no fim */
+    const status = document.getElementById('tstatus'), stx = status && status.querySelector('.tx');
+    const labels = ['Escaneando o dente', 'Clareando o esmalte', 'Implante encaixado'];
+    let swapT;
+    const swap = n => {
+      if(!stx) return;
+      clearTimeout(swapT);
+      stx.classList.add('out');
+      swapT = setTimeout(() => {
+        stx.textContent = labels[n]; status.classList.toggle('done', n === 2);
+        stx.classList.remove('out'); stx.classList.add('in'); void stx.offsetWidth; stx.classList.remove('in');
+      }, 150);
+    };
+    const setStep = n => { if(n === cur) return; const first = cur < 0; cur = n; steps.forEach((li, i) => li.classList.toggle('on', i === n)); if(n >= 0 && !first) swap(n); };
     setStep(0);
     if(document.getElementById('sorriso')){
       const tl = g.timeline({defaults:{ease:'power2.inOut'}, scrollTrigger:{
@@ -132,17 +137,12 @@
     g.set(cards, {transformPerspective:1000, autoAlpha:0});
     ST.batch(cards, {start:'top 92%', once:true, onEnter: b => g.fromTo(b,
       {y:80, rotationX:-22, autoAlpha:0}, {y:0, rotationX:0, autoAlpha:1, duration:1.1, ease:'power3.out', stagger:.1})});
-    /* cartão acompanha o mouse: leve inclinação e uma luz que segue o cursor */
+    /* hover do cartão (tasteskill): sobe 3px; o brilho que atravessa fica no CSS */
     if(desk && fine){
       cards.forEach(c => {
-        const rx = g.quickTo(c, 'rotationX', {duration:.5, ease:'power3.out'}), ry = g.quickTo(c, 'rotationY', {duration:.5, ease:'power3.out'});
-        const ty = g.quickTo(c, 'y', {duration:.5, ease:'power3.out'});
-        c.addEventListener('pointermove', e => {
-          const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-          rx((py - .5) * -7); ry((px - .5) * 9); ty(-6);
-          c.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); c.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-        });
-        c.addEventListener('pointerleave', () => { rx(0); ry(0); ty(0); });
+        const ty = g.quickTo(c, 'y', {duration:.35, ease:'power3.out'});
+        c.addEventListener('pointerenter', () => ty(-3));
+        c.addEventListener('pointerleave', () => ty(0));
       });
     }
 
@@ -182,13 +182,15 @@
     if(desk) g.fromTo('.fin .box', {clipPath:'inset(14% 9% 14% 9% round 140px)'}, {clipPath:'inset(0% 0% 0% 0% round 48px)', ease:'none',
       scrollTrigger:{trigger:'.fin .box', start:'top 96%', end:'top 40%', scrub:.6}});
 
-    /* BOTÕES MAGNÉTICOS (só com mouse) */
-    if(desk && fine){
-      $$('.hero .btn, .fin .btn, nav .btn, .kid .btn').forEach(b => {
-        const qx = g.quickTo(b, 'x', {duration:.4, ease:'power3.out'}), qy = g.quickTo(b, 'y', {duration:.4, ease:'power3.out'});
-        b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .25); qy((e.clientY - r.top - r.height / 2) * .35); });
-        b.addEventListener('pointerleave', () => { qx(0); qy(0); });
-      });
+    /* SELO (CircularText do React Bits): gira sempre e acelera quando o mouse passa por cima */
+    const ring = document.querySelector('.seal svg');
+    if(ring){
+      const spin = g.to(ring, {rotation:360, duration:22, ease:'none', repeat:-1, transformOrigin:'50% 50%'});
+      const seal = document.querySelector('.seal');
+      if(fine){
+        seal.addEventListener('pointerenter', () => { g.to(spin, {timeScale:5, duration:.6, ease:'power2.out'}); g.to(seal, {scale:1.06, duration:.4, ease:'power3.out'}); });
+        seal.addEventListener('pointerleave', () => { g.to(spin, {timeScale:1, duration:1.2, ease:'power2.out'}); g.to(seal, {scale:1, duration:.5, ease:'power3.out'}); });
+      }
     }
 
     return () => { root.classList.remove('gs-h'); splits.forEach(s => s.revert()); cards.forEach(c => c.classList.add('rv', 'on')); setStep(-1); };
@@ -196,24 +198,36 @@
   ST.refresh();
   });
 
-  /* DÚVIDAS: abrir e fechar com altura animada (curto, ease-out, interrompível) */
   const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $$('.fq details').forEach(d => {
-    const s = d.querySelector('summary'), p = d.querySelector('p');
-    s.addEventListener('click', e => {
-      if(red) return;
-      e.preventDefault();
-      if(d.open && !d.classList.contains('closing')){
-        d.classList.add('closing');
-        g.to(p, {height:0, autoAlpha:0, marginTop:0, duration:.28, ease:'power3.out', overwrite:true, onComplete:() => { d.open = false; d.classList.remove('closing'); g.set(p, {clearProps:'all'}); }});
-      }else{
-        const mid = d.classList.contains('closing');
-        d.classList.remove('closing'); d.open = true;
-        if(!mid) g.set(p, {height:0, autoAlpha:0, marginTop:0});
-        g.to(p, {height:'auto', autoAlpha:1, marginTop:14, duration:.36, ease:'power3.out', overwrite:true, onComplete:() => g.set(p, {clearProps:'all'})});
-      }
+
+  /* FAÍSCAS ao tocar nos botões (ClickSpark do React Bits): um canvas só, desenha só enquanto há faíscas */
+  if(!red){
+    const cv = document.createElement('canvas'); cv.className = 'spark'; cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    const cx = cv.getContext('2d'); let sparks = [], running = false, dpr = 1;
+    const fit = () => { dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+    fit(); addEventListener('resize', fit);
+    const draw = now => {
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
+      sparks = sparks.filter(sp => {
+        const t = (now - sp.t0) / 420; if(t >= 1) return false;
+        const e = 1 - Math.pow(1 - t, 3), d = 6 + e * 26, len = 10 * (1 - e);
+        cx.strokeStyle = sp.c; cx.lineWidth = 2; cx.lineCap = 'round'; cx.globalAlpha = 1 - t;
+        cx.beginPath(); cx.moveTo(sp.x + Math.cos(sp.a) * d, sp.y + Math.sin(sp.a) * d);
+        cx.lineTo(sp.x + Math.cos(sp.a) * (d + len), sp.y + Math.sin(sp.a) * (d + len)); cx.stroke();
+        return true;
+      });
+      cx.globalAlpha = 1;
+      if(sparks.length) requestAnimationFrame(draw); else { running = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
+    };
+    document.addEventListener('pointerdown', e => {
+      const b = e.target.closest('.btn, .wa, .mbar a, .acc-h'); if(!b) return;
+      const c = b.closest('.x3d, .tm, .fin, .mq') || b.classList.contains('b1') ? '#f2c4ad' : '#c97a5a';
+      const t0 = performance.now();
+      for(let i = 0; i < 8; i++) sparks.push({x:e.clientX, y:e.clientY, a:i / 8 * Math.PI * 2, t0, c});
+      if(!running){ running = true; requestAnimationFrame(draw); }
     });
-  });
+  }
 
   /* âncoras: rolagem suave feita em JS (o scroll-behavior do CSS atrapalha o ScrollTrigger) */
   document.addEventListener('click', e => {

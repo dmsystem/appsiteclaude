@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Clínica Cler Odontologia | Dentista em São José do Rio Preto</title>
@@ -166,12 +167,21 @@ section{padding:120px 0}
 
 /* faq */
 .fq .g{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
-details{border-bottom:1px solid var(--ln);padding:26px 0}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:Fraunces,serif;font-size:1.35rem;font-weight:400}
-summary::-webkit-details-marker{display:none}
-summary i{font-style:normal;width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;transition:.4s var(--ease)}
-details[open] summary i{transform:rotate(45deg);background:var(--ink);color:var(--cream)}
-details p{color:var(--mu);margin-top:14px;max-width:620px}
+/* acordeão: grid-rows 0fr -> 1fr, texto entra desfocado; ícone + troca por − com blur e escala */
+.acc{border-bottom:1px solid var(--ln);padding:26px 0}
+.acc-h{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:Fraunces,serif;font-size:1.35rem;font-weight:400;text-align:left}
+.acc-h:focus-visible{outline:2px solid var(--terra);outline-offset:6px;border-radius:8px}
+.acc-h .acc-i{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--ln);display:inline-grid;place-items:center;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.acc-h .acc-i{display:grid!important;grid-template:1fr/1fr}
+.acc-h .acc-i svg{grid-area:1/1;place-self:center;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:opacity .25s ease-in-out,filter .25s ease-in-out,transform .25s ease-in-out}
+.acc-h .acc-i .b,.acc[data-open="true"] .acc-h .acc-i .a{opacity:0;filter:blur(2px);transform:scale(.25)}
+.acc[data-open="true"] .acc-h .acc-i .b{opacity:1;filter:blur(0);transform:scale(1)}
+.acc[data-open="true"] .acc-h .acc-i{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.acc-p{display:grid;grid-template-rows:1fr;transition:grid-template-rows .25s cubic-bezier(.22,1,.36,1)}
+.acc-p>div{overflow:hidden;transition:opacity .25s cubic-bezier(.22,1,.36,1),filter .25s cubic-bezier(.22,1,.36,1)}
+.acc-p p{color:var(--mu);padding-top:14px;max-width:620px}
+.js .acc:not([data-open="true"]) .acc-p{grid-template-rows:0fr}
+.js .acc:not([data-open="true"]) .acc-p>div{opacity:0;filter:blur(2px)}
 
 /* final */
 .fin{padding:0 0 120px}
@@ -209,9 +219,9 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.on{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-.word{display:inline-block;overflow:hidden;vertical-align:top}
-.word>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
-.ready .word>span{transform:none}
+.word{display:inline-block;vertical-align:top}
+.word>span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.35em);transition:opacity .9s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.ready .word>span{opacity:1;filter:blur(0);transform:none}
 
 
 /* ---------- movimento (GSAP) ---------- */
@@ -262,6 +272,59 @@ html.gs{scroll-behavior:auto}
 .gs:not(.gs-static) .stp.on{opacity:1}
 .gs:not(.gs-static) .stp.on p{max-height:140px;opacity:1}
 
+/* ---------- rodada 3: tasteskill + transitions.dev + React Bits ---------- */
+/* entrada do topo: textos sobem desfocados; fotos "revelam" como filme (picture-develops) */
+.hero .rv{filter:blur(6px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1)}
+.hero .rv.on{filter:none}
+.hero .ph.rv,.kid .duo .rv{filter:sepia(.55) saturate(.35) brightness(1.3) contrast(.85) blur(3px)}
+.hero .ph.rv.on,.kid .duo .rv.on{filter:none}
+.hero .ph.rv{transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1.8s cubic-bezier(.22,1,.36,1)}
+.gs .seal.rv,.gs .kid .duo .rv{transition:opacity 1s var(--ease),filter 1.8s cubic-bezier(.22,1,.36,1)}
+.seal{cursor:default}
+.gs .seal svg{animation:none}
+
+/* hover (tasteskill): cartão sobe 2–3px, foto aproxima 1.03 dentro da moldura, brilho atravessa (GlareHover) */
+.cd.im img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover) and (pointer:fine){
+  .cd.im:hover img:not([data-par]){transform:scale(1.03)}
+  .gs .cd:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:1;background:linear-gradient(-45deg,transparent 58%,rgba(255,255,255,.32) 66%,transparent 74%);background-size:260% 260%;background-position:100% 100%;transition:background-position .9s cubic-bezier(.22,1,.36,1)}
+  .gs .cd:hover:after{background-position:0 0}
+  .btn:hover{transform:translateY(-1px)}
+}
+
+/* "saiba mais": a seta desliza e as hastes abrem (transitions.dev 24) */
+.lm{display:inline-flex;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.lm svg{width:16px!important;height:16px!important}
+.lm path{transform-box:view-box;transform-origin:10px 8px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.btn:hover .lm{transform:translateX(3px)}
+.btn:hover .lm .t{transform:rotate(9deg)}.btn:hover .lm .u{transform:rotate(-9deg)}
+
+/* texto com brilho (ShinyText / shimmer) */
+.shine{background:linear-gradient(100deg,currentColor 40%,#fff 50%,currentColor 60%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.6s linear infinite}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+
+/* status do dente 3D: troca de texto com blur (text swap), brilho enquanto trabalha, check desenhado no fim */
+.status{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(22,28,25,.62);border:1px solid rgba(255,255,255,.14);font-size:.82rem;letter-spacing:.04em;color:#f6efe7;white-space:nowrap;pointer-events:none;z-index:2}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#f2c4ad;box-shadow:0 0 0 0 rgba(242,196,173,.6);animation:ping 1.6s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(242,196,173,0)}}
+.status .ck{width:16px;height:16px;display:none}
+.status .ck path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s cubic-bezier(.22,1,.36,1) .1s}
+.status.done .dot{display:none}.status.done .ck{display:block}.status.done .ck path{stroke-dashoffset:0}
+.status .tx{display:inline-block;transition:opacity .15s ease-in-out,filter .15s ease-in-out,transform .15s ease-in-out}
+.status .tx.out{opacity:0;filter:blur(2px);transform:translateY(-4px)}
+.status .tx.in{opacity:0;filter:blur(2px);transform:translateY(4px);transition:none}
+.status:not(.done) .tx{background:linear-gradient(100deg,#f6efe7 40%,#ffd9c6 50%,#f6efe7 60%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.2s linear infinite}
+.status{display:none}.gs .status{display:inline-flex}.gs-static .status{display:none}
+
+/* aviso ao abrir o WhatsApp (toast do transitions.dev) */
+.toast{position:fixed;left:50%;bottom:28px;z-index:220;display:flex;align-items:center;gap:12px;padding:14px 20px 14px 14px;border-radius:18px;background:var(--ink);color:var(--cream);font-size:.92rem;box-shadow:0 20px 50px -18px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translate(-50%,16px) scale(.97);filter:blur(2px);transition:opacity .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1),filter .25s cubic-bezier(.22,1,.36,1)}
+.toast.open{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0);transition-duration:.35s}
+.toast b{width:30px;height:30px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+.toast b svg{width:16px;height:16px}
+
+/* faíscas ao tocar nos botões (ClickSpark) */
+.spark{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:230}
+
 @media (max-width:980px){
   .x3d .g{grid-template-columns:1fr;gap:0}
   .x3d-pin{padding:74px 0 96px}
@@ -284,6 +347,8 @@ html.gs{scroll-behavior:auto}
   .man .g{gap:44px}
 }
 @media (max-width:600px){
+  .toast{bottom:88px;max-width:calc(100vw - 32px)}
+  .status{font-size:.74rem;top:6px}
   section{padding:84px 0}
   nav .in{height:66px}
   nav .btn{display:none}
@@ -304,7 +369,7 @@ html.gs{scroll-behavior:auto}
   .mbar .w{background:#25d366;color:#fff}
   .mbar svg{width:18px;height:18px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.prog{display:none}.rv{opacity:1;transform:none}.word>span{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.prog{display:none}.rv{opacity:1;transform:none;filter:none!important}.word>span{transform:none;opacity:1;filter:none}.shine,.status .tx{animation:none!important}}
 </style>
 </head>
 <body>
@@ -325,7 +390,7 @@ html.gs{scroll-behavior:auto}
     <p class="lead rv d1">Odontologia clínica, estética e infantil com diagnóstico completo e um plano feito para você. Um ambiente pensado para você e sua família se sentirem acolhidos em cada etapa.</p>
     <div class="cta rv d2">
       <a class="btn bt" href="https://wa.me/5517991153769?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Agendar pelo WhatsApp</a>
-      <a class="btn b2" href="#tratamentos">Ver tratamentos</a>
+      <a class="btn b2" href="#tratamentos">Ver tratamentos<span class="lm" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="t" d="M6 4l4 4"/><path class="u" d="M6 12l4-4"/></svg></span></a>
     </div>
     <div class="chips rv d3"><span class="chip">Odontopediatria</span><span class="chip">Clareamento</span><span class="chip">Implantes</span><span class="chip">Prótese</span><span class="chip">Botox</span></div>
   </div>
@@ -373,7 +438,7 @@ html.gs{scroll-behavior:auto}
       </ol>
     </div>
   </div>
-  <div class="stage" id="tooth3d" role="img" aria-label="Dente em 3D que muda conforme a rolagem: escaneamento, clareamento e implante"><span class="hintd">Arraste para girar</span></div>
+  <div class="stage" id="tooth3d" role="img" aria-label="Dente em 3D que muda conforme a rolagem: escaneamento, clareamento e implante"><span class="hintd">Arraste para girar</span><div class="status" id="tstatus" aria-live="polite"><span class="dot"></span><svg class="ck" viewBox="0 0 16 16" fill="none" stroke="#f2c4ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 5"/></svg><span class="tx">Escaneando o dente</span></div></div>
 </div></div></section>
 
 <section class="tr" id="tratamentos"><div class="wrap">
@@ -455,22 +520,22 @@ html.gs{scroll-behavior:auto}
 <section class="fq" id="duvidas"><div class="wrap g">
   <div><span class="eyebrow rv">Dúvidas</span><h2 class="h2 rv d1">Perguntas <em>frequentes</em></h2><p class="sub rv d2">Não achou sua resposta? Chama a gente no WhatsApp.</p></div>
   <div class="rv d1">
-    <details open><summary>Como faço para agendar?<i>+</i></summary><p>É só tocar em qualquer botão de WhatsApp desta página. A equipe responde e encontra o melhor horário para você.</p></details>
-    <details><summary>A primeira consulta é uma avaliação?<i>+</i></summary><p>Sim. Antes de qualquer tratamento fazemos um diagnóstico completo e explicamos as opções com clareza.</p></details>
-    <details><summary>Vocês atendem crianças?<i>+</i></summary><p>Sim. A Cler tem atendimento infantil, com um cuidado especial para a criança se sentir segura desde a primeira visita.</p></details>
-    <details><summary>Qual clareamento é melhor para mim?<i>+</i></summary><p>Depende de cada caso. O de consultório e o caseiro funcionam de formas diferentes, e a avaliação mostra qual faz mais sentido para você.</p></details>
-    <details><summary>Faz tempo que não vou ao dentista. Tudo bem?<i>+</i></summary><p>Tudo bem. Aqui não existe julgamento. O mais importante é começar, e a gente te acompanha em cada passo.</p></details>
+    <div class="acc" data-open="true"><button class="acc-h" id="q1" aria-expanded="true" aria-controls="r1">Como faço para agendar?<span class="acc-i" aria-hidden="true"><svg class="a" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg><svg class="b" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span></button><div class="acc-p" id="r1" role="region" aria-labelledby="q1"><div><p>É só tocar em qualquer botão de WhatsApp desta página. A equipe responde e encontra o melhor horário para você.</p></div></div></div>
+    <div class="acc" data-open="false"><button class="acc-h" id="q2" aria-expanded="false" aria-controls="r2">A primeira consulta é uma avaliação?<span class="acc-i" aria-hidden="true"><svg class="a" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg><svg class="b" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span></button><div class="acc-p" id="r2" role="region" aria-labelledby="q2"><div><p>Sim. Antes de qualquer tratamento fazemos um diagnóstico completo e explicamos as opções com clareza.</p></div></div></div>
+    <div class="acc" data-open="false"><button class="acc-h" id="q3" aria-expanded="false" aria-controls="r3">Vocês atendem crianças?<span class="acc-i" aria-hidden="true"><svg class="a" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg><svg class="b" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span></button><div class="acc-p" id="r3" role="region" aria-labelledby="q3"><div><p>Sim. A Cler tem atendimento infantil, com um cuidado especial para a criança se sentir segura desde a primeira visita.</p></div></div></div>
+    <div class="acc" data-open="false"><button class="acc-h" id="q4" aria-expanded="false" aria-controls="r4">Qual clareamento é melhor para mim?<span class="acc-i" aria-hidden="true"><svg class="a" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg><svg class="b" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span></button><div class="acc-p" id="r4" role="region" aria-labelledby="q4"><div><p>Depende de cada caso. O de consultório e o caseiro funcionam de formas diferentes, e a avaliação mostra qual faz mais sentido para você.</p></div></div></div>
+    <div class="acc" data-open="false"><button class="acc-h" id="q5" aria-expanded="false" aria-controls="r5">Faz tempo que não vou ao dentista. Tudo bem?<span class="acc-i" aria-hidden="true"><svg class="a" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg><svg class="b" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span></button><div class="acc-p" id="r5" role="region" aria-labelledby="q5"><div><p>Tudo bem. Aqui não existe julgamento. O mais importante é começar, e a gente te acompanha em cada passo.</p></div></div></div>
   </div>
 </div></section>
 
 <div class="fin"><div class="wrap"><div class="box">
   <img src="fotos/atendimento1.jpg" alt="" data-par="-0.06">
-  <span class="eyebrow rv" style="color:#f6c9b2;justify-content:center">Agenda aberta</span>
+  <span class="eyebrow rv" style="color:#f6c9b2;justify-content:center"><span class="shine">Agenda aberta</span></span>
   <h2 class="h2 rv d1">Seu próximo sorriso<br>começa com <em>uma mensagem</em>.</h2>
   <p class="rv d2">Agende sua avaliação e conheça a Clínica Cler.</p>
   <div class="cta rv d3">
     <a class="btn bt" href="https://wa.me/5517991153769?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
-    <a class="btn b2" href="https://www.instagram.com/clinica.cler/" target="_blank" rel="noopener">Ver o Instagram</a>
+    <a class="btn b2" href="https://www.instagram.com/clinica.cler/" target="_blank" rel="noopener">Ver o Instagram<span class="lm" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="t" d="M6 4l4 4"/><path class="u" d="M6 12l4-4"/></svg></span></a>
   </div>
 </div></div></div>
 
@@ -503,7 +568,12 @@ html.gs{scroll-behavior:auto}
 <script src="assets/ScrollTrigger.min.js" defer></script>
 <script src="assets/SplitText.min.js" defer></script>
 <script src="assets/motion.js" defer></script>
+<div class="toast" id="toast" role="status" aria-live="polite"><b><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></b><span>Abrindo o WhatsApp da Clínica Cler…</span></div>
 <script>
+// acordeão das dúvidas
+document.querySelectorAll('.acc-h').forEach(b=>b.addEventListener('click',()=>{const a=b.parentElement,o=a.dataset.open==='true';a.dataset.open=String(!o);b.setAttribute('aria-expanded',String(!o))}));
+// aviso ao abrir o WhatsApp
+{const t=document.getElementById('toast');let k;document.addEventListener('click',e=>{if(!e.target.closest('a[href*="wa.me"]'))return;t.classList.add('open');clearTimeout(k);k=setTimeout(()=>t.classList.remove('open'),2600)})}
 // título palavra por palavra
 document.querySelectorAll('.split').forEach(h=>{
   const walk=n=>{[...n.childNodes].forEach(c=>{
