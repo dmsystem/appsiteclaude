@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lopes Odontologia | Dra. Flávia Lopes · Implantes em São José do Rio Preto</title>
+<meta name="description" content="Lopes Odontologia, da Dra. Flávia Lopes: implantes, protocolo, lentes de contato, clareamento, ortodontia e clínica geral no São Judas, em São José do Rio Preto. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#f6f4f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"/assets/vendor/three.module.min.js"}}</script>
+<style>
+:root{
+  --ink:#0d1b33;--navy:#132a52;--blue:#2f6fd6;--blue2:#8fb5f0;--sky:#e6eefb;--bone:#f6f4f0;--paper:#fffdfa;
+  --mu:#596379;--ln:rgba(13,27,51,.12);--r:26px;--ease:cubic-bezier(.22,1,.36,1);
+  --ac:#2f6fd6;--ac2:#bcd3f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bone);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1220px,91vw);margin:0 auto}
+.serif,h1,.h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+em{font-style:italic}
+
+/* faixa de prévia */
+.pv{background:var(--ink);color:#d9e3f5;font-size:.78rem;text-align:center;padding:8px 14px}
+.pv b{color:#fff}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease),transform .5s var(--ease)}
+nav.s{background:rgba(246,244,240,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--ln)}
+nav.hid{transform:translateY(-100%)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.9rem;letter-spacing:.06em;color:var(--blue);display:flex;align-items:center}
+.logo b svg{width:.72em;height:.8em;margin:0 .02em;transform:translateY(-.02em)}
+.logo span{font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;color:var(--ink);margin-top:3px;padding-left:2px}
+.links{display:flex;gap:32px;font-size:.92rem;color:var(--mu)}
+.links a{position:relative;padding:4px 0}
+.links a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}
+.links a:hover{color:var(--ink)}.links a:hover:after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font-weight:600;font-size:.95rem;transition:background .3s var(--ease),transform .3s var(--ease),color .3s var(--ease);white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:0 0 18px}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--ink);color:#fff}
+.b1:hover{background:var(--blue)}
+.bb{background:var(--blue);color:#fff;box-shadow:0 18px 40px -18px rgba(47,111,214,.9)}
+.bb:hover{background:var(--navy)}
+.bg{border:1px solid var(--ln);background:rgba(255,255,255,.5)}
+.bg:hover{background:#fff}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}}
+
+/* hero */
+.hero{padding:34px 0 80px;position:relative}
+.hero .g{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.kick:before{content:"";width:26px;height:1px;background:currentColor}
+h1{font-size:clamp(3.1rem,7.2vw,6.4rem);line-height:.94;letter-spacing:-.025em;margin:22px 0 26px}
+h1 em{color:var(--blue)}
+.lead{font-size:1.12rem;color:var(--mu);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;padding-top:26px;border-top:1px solid var(--ln);max-width:540px}
+.facts div b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:2.3rem;line-height:1;color:var(--ink)}
+.facts div span{font-size:.84rem;color:var(--mu)}
+.port{position:relative;justify-self:end;width:min(100%,470px)}
+.port .fr{border-radius:240px 240px var(--r) var(--r);overflow:hidden;aspect-ratio:4/4.9;background:var(--sky);box-shadow:0 50px 90px -40px rgba(13,27,51,.55)}
+.port .fr img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.card{position:absolute;left:-54px;bottom:34px;background:rgba(255,253,250,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:16px 20px;box-shadow:0 24px 50px -24px rgba(13,27,51,.45);display:flex;gap:14px;align-items:center}
+.card .ic{width:42px;height:42px;border-radius:14px;background:var(--blue);display:grid;place-items:center;color:#fff;flex:0 0 42px}
+.card .ic svg{width:22px;height:22px}
+.card b{display:block;font-size:.98rem}
+.card span{font-size:.8rem;color:var(--mu)}
+.tag{position:absolute;right:-14px;top:46px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:.8rem;font-weight:600;box-shadow:0 16px 30px -14px rgba(13,27,51,.6)}
+.tag i{font-style:normal;color:var(--blue2)}
+
+/* faixa de tratamentos */
+.strip{background:var(--blue);color:#fff;overflow:hidden;padding:22px 0}
+.strip .t{display:flex;width:max-content;animation:mq 42s linear infinite}
+.strip span{font-family:"Instrument Serif",serif;font-size:1.9rem;display:flex;align-items:center;gap:40px;padding-right:40px;white-space:nowrap}
+.strip span:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue2)}
+.strip em{color:#dbe7fb}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:120px 0}
+.h2{font-size:clamp(2.4rem,4.8vw,4.2rem);line-height:1;letter-spacing:-.02em;margin:18px 0 20px}
+.h2 em{color:var(--blue)}
+.sub{color:var(--mu);font-size:1.06rem;max-width:560px}
+
+/* Dra. Flávia: trajetória */
+.bio .g{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
+.bio .say{font-family:"Instrument Serif",serif;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.2;margin-top:24px}
+.bio .say em{color:var(--blue)}
+.bio .who{margin-top:26px;font-size:.9rem;color:var(--mu)}
+.bio .who b{color:var(--ink)}
+.tl{list-style:none;position:relative;display:grid;gap:0}
+.tl:before{content:"";position:absolute;left:94px;top:10px;bottom:10px;width:1px;background:var(--ln)}
+.tl .fill{position:absolute;left:94px;top:10px;bottom:10px;width:1px;background:var(--blue);transform-origin:50% 0;transform:scaleY(0)}
+.tl .li{display:grid;grid-template-columns:78px 1fr;gap:34px;padding:22px 0;position:relative}
+.tl .li:before{content:"";position:absolute;left:89px;top:33px;width:11px;height:11px;border-radius:50%;background:var(--bone);border:1px solid var(--blue)}
+.tl .li.on:before{background:var(--blue)}
+.tl .y{font-family:"Instrument Serif",serif;font-size:1.7rem;line-height:1.2;color:var(--blue)}
+.tl h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.6rem;line-height:1.15;margin-bottom:6px}
+.tl p{color:var(--mu);font-size:.98rem;max-width:480px}
+
+/* implantes (3D) */
+.imp{background:var(--ink);color:#eef3fc;border-radius:44px;margin:0 2vw;overflow:hidden;position:relative}
+.imp:before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;right:-300px;top:-260px;background:radial-gradient(circle,rgba(47,111,214,.38),transparent 62%);pointer-events:none}
+.imp .g{display:grid;grid-template-columns:1fr 1fr;gap:60px;position:relative}
+.imp .kick{color:var(--blue2)}
+.imp .h2 em{color:var(--blue2)}
+.imp .sub{color:rgba(238,243,252,.7)}
+.side{position:sticky;top:110px;align-self:start}
+.stage{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;margin-top:10px}
+.stage:before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(143,181,240,.45),transparent 66%);filter:blur(30px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.stage .hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,243,252,.5);white-space:nowrap}
+.stage.no3d{display:none}
+.steps{display:grid;gap:22px;padding-top:40px}
+.step{border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:34px;background:rgba(255,255,255,.03);transition:background .5s var(--ease),border-color .5s var(--ease)}
+.step.on{background:rgba(255,255,255,.07);border-color:rgba(143,181,240,.45)}
+.step .n{font-size:.74rem;letter-spacing:.22em;color:var(--blue2);font-weight:700}
+.step h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:2rem;line-height:1.1;margin:10px 0 10px}
+.step p{color:rgba(238,243,252,.72);max-width:480px}
+.step .ph{margin-top:24px;border-radius:20px;overflow:hidden;aspect-ratio:16/12}
+.step .ph img{width:100%;height:100%;object-fit:cover}
+
+/* tratamentos: índice */
+.tr .hd{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:50px}
+.idx{border-top:1px solid var(--ln)}
+.row{display:grid;grid-template-columns:70px 1.1fr 1.4fr 150px;gap:24px;align-items:center;padding:28px 6px;border-bottom:1px solid var(--ln);position:relative;transition:padding .45s var(--ease)}
+.row:before{content:"";position:absolute;inset:0;background:var(--paper);transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s var(--ease);z-index:-1;border-radius:18px}
+.row .k{font-size:.8rem;letter-spacing:.18em;color:var(--mu)}
+.row h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1.05}
+.row p{color:var(--mu);font-size:.97rem}
+.row .go{justify-self:end;display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:var(--blue);opacity:.0;transform:translateX(-8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.row .go svg{width:16px;height:16px}
+.idx{position:relative;isolation:isolate}
+@media (hover:hover) and (pointer:fine){
+  .row:hover{padding-left:22px;padding-right:22px}
+  .row:hover:before{transform:scaleY(1)}
+  .row:hover h3{color:var(--blue)}
+  .row:hover .go{opacity:1;transform:none}
+}
+@media (hover:none){.row .go{opacity:1;transform:none}}
+.row h3{transition:color .35s var(--ease)}
+
+/* manifesto */
+.man{padding-top:0}
+.man .box{display:grid;grid-template-columns:1fr 1fr;border-radius:44px;overflow:hidden;background:var(--sky)}
+.man .ph{min-height:560px;position:relative;overflow:hidden}
+.man .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.man .tx{padding:80px 70px;display:flex;flex-direction:column;justify-content:center}
+.man blockquote{font-family:"Instrument Serif",serif;font-size:clamp(2rem,3.4vw,3rem);line-height:1.08;letter-spacing:-.01em}
+.man blockquote em{color:var(--blue)}
+.man .tx p{color:var(--mu);margin-top:24px;max-width:460px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.vals div{border-top:1px solid rgba(13,27,51,.18);padding-top:14px}
+.vals b{display:block;font-size:.95rem;margin-bottom:4px}
+.vals span{font-size:.86rem;color:var(--mu)}
+
+/* dúvidas */
+.fq .g{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.acc{border-bottom:1px solid var(--ln)}
+.acc button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-family:"Instrument Serif",serif;font-size:1.55rem;line-height:1.2}
+.acc button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:8px}
+.acc .pm{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1px solid var(--ln);position:relative;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.acc .pm:before,.acc .pm:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s var(--ease)}
+.acc .pm:after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc[data-open="true"] .pm{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acc[data-open="true"] .pm:after{transform:translate(-50%,-50%) rotate(0)}
+.acc .pn{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s var(--ease)}
+.acc .pn>div{overflow:hidden}
+.acc .pn p{color:var(--mu);padding-bottom:26px;max-width:620px}
+.js .acc:not([data-open="true"]) .pn{grid-template-rows:0fr}
+
+/* chamada final + contato */
+.fin{padding:0 0 110px}
+.fin .box{border-radius:44px;background:var(--blue);color:#fff;padding:90px 70px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end;position:relative;overflow:hidden}
+.fin .box:after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 70px rgba(255,255,255,.05),0 0 0 140px rgba(255,255,255,.04)}
+.fin .h2{font-size:clamp(2.6rem,5.6vw,5rem);margin:0}
+.fin .h2 em{color:#d6e4fb}
+.fin p{opacity:.85;margin-top:18px;max-width:520px}
+.fin .cta{justify-content:flex-end;position:relative;z-index:1}
+.fin .b1{background:#fff;color:var(--ink)}
+.fin .b1:hover{background:var(--ink);color:#fff}
+.ct .g{display:grid;grid-template-columns:1fr 1.25fr;gap:20px}
+.info{display:grid;gap:14px;align-content:start}
+.it{display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:22px;background:var(--paper);border:1px solid var(--ln);transition:border-color .3s var(--ease)}
+a.it:hover{border-color:rgba(47,111,214,.5)}
+.it .o{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:var(--sky);display:grid;place-items:center;color:var(--blue)}
+.it .o svg{width:22px;height:22px}
+.it small{display:block;color:var(--mu);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.it b{font-weight:600}
+.map{border-radius:var(--r);overflow:hidden;min-height:440px;border:1px solid var(--ln);background:var(--sky)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;filter:saturate(.7)}
+
+footer{border-top:1px solid var(--ln);padding:40px 0 110px;color:var(--mu);font-size:.86rem}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+/* WhatsApp */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 16px 40px -12px rgba(37,211,102,.8)}
+.wa svg{width:30px;height:30px}
+.mbar{display:none}
+
+/* entrada ao rolar */
+.js .rv{opacity:0;transform:translateY(28px)}
+.js.nogsap .rv{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .links{display:none}
+  .hero .g,.bio .g,.imp .g,.fq .g,.ct .g,.man .box,.fin .box{grid-template-columns:1fr}
+  .port{justify-self:center;margin-top:10px}
+  .card{left:-10px}
+  .tag{right:-6px}
+  .side{position:relative;top:0}
+  .stage{max-height:340px;height:340px;aspect-ratio:auto}
+  .steps{padding-top:0}
+  .bio .g{gap:40px}
+  .row{grid-template-columns:50px 1fr;gap:6px 16px}
+  .row p{grid-column:2}
+  .row .go{grid-column:2;justify-self:start}
+  .man .ph{min-height:420px}
+  .man .tx{padding:50px 30px}
+  .fin .box{padding:60px 30px}
+  .fin .cta{justify-content:flex-start}
+}
+@media (max-width:600px){
+  section{padding:84px 0}
+  nav .in{height:64px}
+  nav .btn{display:none}
+  .hero{padding-top:20px}
+  .facts{gap:22px}
+  .facts div b{font-size:1.9rem}
+  .card{padding:12px 14px;bottom:18px}
+  .tag{top:18px;font-size:.74rem}
+  .strip span{font-size:1.5rem}
+  .imp{border-radius:30px;margin:0 10px}
+  .step{padding:24px}
+  .tl:before,.tl .fill{left:76px}
+  .tl .li{grid-template-columns:64px 1fr;gap:34px}
+  .tl .li:before{left:71px}
+  .tl .y{font-size:1.2rem}
+  .vals{grid-template-columns:1fr}
+  .man .box,.fin .box{border-radius:30px}
+  .acc button{font-size:1.3rem}
+  .wa{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
+  .mbar a{display:flex;justify-content:center;align-items:center;gap:8px;padding:15px;border-radius:18px;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.35)}
+  .mbar .l{background:var(--ink);color:#fff}
+  .mbar .w{background:#25d366;color:#fff}
+  .mbar svg{width:18px;height:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="pv">Prévia criada pela <b>ImpulzAI Tecnologia</b> para a Lopes Odontologia. Este ainda não é o site oficial da clínica.</div>
+
+<nav id="nav"><div class="wrap in">
+  <a href="#" class="logo" aria-label="Lopes Odontologia, início"><b>L<svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.2C8.2 2.3 5.6 1.6 3.7 2.8 1.3 4.3 1.2 8 2.3 11c.8 2.2 1.3 4.4 1.6 6.6.3 2.4 2.6 2.7 3.2.4l1-3.8c.4-1.5 1.4-1.5 1.8 0l1 3.8c.6 2.3 2.9 2 3.2-.4.3-2.2.8-4.4 1.6-6.6 1.1-3 1-6.7-1.4-8.2-1.9-1.2-4.5-.5-6.3 1.4z"/></svg>PES</b><span>Odontologia</span></a>
+  <div class="links"><a href="#dra-flavia">Dra. Flávia</a><a href="#implantes">Implantes</a><a href="#tratamentos">Tratamentos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
+  <a class="btn b1" data-wa="Olá! Vim pelo site e gostaria de agendar uma avaliação com a Dra. Flávia." href="#contato">Agendar avaliação</a>
+</div></nav>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="kick hi">São Judas · São José do Rio Preto</span>
+    <h1 class="hi">Transformando <em>sorrisos</em>, mudando vidas.</h1>
+    <p class="lead hi">A Dra. Flávia Lopes e equipe cuidam do seu sorriso do diagnóstico ao resultado final, com foco em implantes e um atendimento que trata cada paciente como amigo.</p>
+    <div class="cta hi">
+      <a class="btn bb" data-wa="Olá! Vim pelo site e gostaria de agendar uma avaliação com a Dra. Flávia." href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg>Agendar pelo WhatsApp</a>
+      <a class="btn bg" href="#tratamentos">Ver tratamentos</a>
+    </div>
+    <div class="facts hi">
+      <div><b>2003</b><span>início na UNESP Araçatuba</span></div>
+      <div><b>2012</b><span>especialização em implantes</span></div>
+      <div><b>+18 anos</b><span>de odontologia</span></div>
+    </div>
+  </div>
+  <div class="port hi">
+    <div class="fr"><img src="fotos/dra-flavia.jpg" alt="Dra. Flávia Lopes no consultório da Lopes Odontologia" width="639" height="650"></div>
+    <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5C10.4 3.8 8 3.2 6.3 4.3c-2.2 1.4-2.3 4.7-1.3 7.4.7 2 1.2 4 1.5 6 .3 2.2 2.4 2.5 2.9.4l.9-3.4c.4-1.4 1.3-1.4 1.7 0l.9 3.4c.5 2.1 2.6 1.8 2.9-.4.3-2 .8-4 1.5-6 1-2.7.9-6-1.3-7.4-1.7-1.1-4.1-.5-5.7 1.2z"/></svg></span><div><b>Dra. Flávia Lopes</b><span>Cirurgiã-dentista · CRO-SP 91048</span></div></div>
+    <div class="tag">Implantes <i>·</i> Protocolo <i>·</i> Estética</div>
+  </div>
+</div></header>
+
+<div class="strip" aria-hidden="true"><div class="t">
+  <span>Implantes</span><span><em>Protocolo</em></span><span>Lente de contato</span><span><em>Clareamento</em></span><span>Gengivoplastia</span><span><em>Dentes inclusos</em></span><span>Ortodontia</span><span><em>Endodontia</em></span><span>Clínica geral</span>
+  <span>Implantes</span><span><em>Protocolo</em></span><span>Lente de contato</span><span><em>Clareamento</em></span><span>Gengivoplastia</span><span><em>Dentes inclusos</em></span><span>Ortodontia</span><span><em>Endodontia</em></span><span>Clínica geral</span>
+</div></div>
+
+<section class="bio" id="dra-flavia"><div class="wrap g">
+  <div>
+    <span class="kick rv">Quem cuida de você</span>
+    <h2 class="h2 rv">Dra. Flávia <em>Lopes</em></h2>
+    <p class="say rv">“A área de implantes é a que mais me dedico e aquela que <em>mais me realiza</em> profissionalmente.”</p>
+    <p class="who rv"><b>Dra. Flávia Lopes</b> · Cirurgiã-dentista formada pela UNESP Araçatuba</p>
+  </div>
+  <div class="tl" id="tl" role="list">
+    <span class="fill" aria-hidden="true"></span>
+    <div class="li rv" role="listitem"><span class="y">Olímpia</span><div><h3>Raízes no interior</h3><p>Nascida em Olímpia, no interior de São Paulo, cresceu perto da região onde hoje atende.</p></div></div>
+    <div class="li rv" role="listitem"><span class="y">2003</span><div><h3>Odontologia na UNESP</h3><p>Aprovada no vestibular da faculdade de odontologia da UNESP, em Araçatuba.</p></div></div>
+    <div class="li rv" role="listitem"><span class="y">Rio Preto</span><div><h3>Primeiro consultório</h3><p>Logo após receber a carteirinha do CRO, começou a atender em São José do Rio Preto.</p></div></div>
+    <div class="li rv" role="listitem"><span class="y">2012</span><div><h3>Especialização em implantes</h3><p>Uma escolha que virou paixão e o foco principal do seu trabalho, ao lado da clínica geral, ortodontia e endodontia.</p></div></div>
+    <div class="li rv" role="listitem"><span class="y">Hoje</span><div><h3>Lopes Odontologia</h3><p>Consultório próprio no São Judas, com equipe e escaneamento digital para planejar cada tratamento.</p></div></div>
+  </div>
+</div></section>
+
+<section class="imp" id="implantes"><div class="wrap g">
+  <div class="side">
+    <span class="kick rv">Foco em implantes</span>
+    <h2 class="h2 rv">Voltar a <em>mastigar e sorrir</em> com segurança.</h2>
+    <p class="sub rv">Implantes dentários são a maneira mais confortável de substituir dentes que faltam. Veja como funciona o caminho até o sorriso pronto.</p>
+    <div class="stage rv"><canvas data-model="odonto" aria-hidden="true"></canvas><span class="hint">Arraste para girar</span></div>
+  </div>
+  <div class="steps">
+    <article class="step rv">
+      <span class="n">ETAPA 01</span>
+      <h3>Avaliação e escaneamento</h3>
+      <p>Tudo começa com uma conversa e uma avaliação completa. Com o escaneamento digital, a boca vira um modelo na tela, sem a massa de moldagem.</p>
+      <div class="ph"><img src="fotos/escaneamento.jpg" alt="Dra. Flávia Lopes fazendo escaneamento digital em uma paciente" loading="lazy" width="540" height="880" style="object-position:50% 30%"></div>
+    </article>
+    <article class="step rv">
+      <span class="n">ETAPA 02</span>
+      <h3>Planejamento sob medida</h3>
+      <p>Com o modelo digital e os exames, a Dra. Flávia explica as opções para o seu caso: um único implante, vários, ou um protocolo para a arcada inteira.</p>
+    </article>
+    <article class="step rv">
+      <span class="n">ETAPA 03</span>
+      <h3>Implante e acompanhamento</h3>
+      <p>O implante é instalado com cuidado e, depois, os dentes feitos em laboratório chegam para completar o sorriso. Você é acompanhado em cada retorno.</p>
+
+    </article>
+  </div>
+</div></section>
+
+<section class="tr" id="tratamentos"><div class="wrap">
+  <div class="hd">
+    <div><span class="kick rv">Tratamentos</span><h2 class="h2 rv">O que fazemos <em>pelo seu sorriso</em>.</h2></div>
+    <p class="sub rv">Toque em um tratamento para conversar com a clínica pelo WhatsApp sobre ele.</p>
+  </div>
+  <div class="idx">
+    <a class="row rv" data-wa="Olá! Gostaria de saber mais sobre implantes dentários." href="#contato"><span class="k">01</span><h3>Implantes</h3><p>Repõem dentes perdidos com firmeza e naturalidade, para mastigar e sorrir sem medo.</p><span class="go">Conversar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="row rv" data-wa="Olá! Gostaria de saber mais sobre protocolo (prótese sobre implantes)." href="#contato"><span class="k">02</span><h3>Protocolo</h3><p>Prótese fixa sobre implantes para quem precisa reabilitar a arcada inteira.</p><span class="go">Conversar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="row rv" data-wa="Olá! Gostaria de saber mais sobre lentes de contato dental." href="#contato"><span class="k">03</span><h3>Lente de contato</h3><p>Lâminas finas que corrigem cor, forma e pequenos desalinhamentos dos dentes.</p><span class="go">Conversar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="row rv" data-wa="Olá! Gostaria de saber mais sobre clareamento dental." href="#contato"><span class="k">04</span><h3>Clareamento</h3><p>Dentes mais claros com acompanhamento profissional do começo ao fim.</p><span class="go">Conversar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="row rv" data-wa="Olá! Gostaria de saber mais sobre gengivoplastia." href="#contato"><span class="k">05</span><h3>Gengivoplastia</h3><p>Ajuste do contorno da gengiva para um sorriso mais harmônico.</p><span class="go">Conversar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="row rv" data-wa="Olá! Gostaria de avaliar meus dentes do siso / dentes inclusos." href="#contato"><span class="k">06</span><h3>Dentes inclusos</h3><p>Avaliação e extração do siso e de dentes que não nasceram, antes que causem problemas.</p><span class="go">Conversar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="row rv" data-wa="Olá! Gostaria de saber mais sobre ortodontia (aparelho)." href="#contato"><span class="k">07</span><h3>Ortodontia</h3><p>Aparelhos para alinhar os dentes e corrigir a mordida.</p><span class="go">Conversar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="row rv" data-wa="Olá! Gostaria de saber mais sobre tratamento de canal (endodontia)." href="#contato"><span class="k">08</span><h3>Endodontia</h3><p>Tratamento de canal para salvar o dente e acabar com a dor.</p><span class="go">Conversar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="row rv" data-wa="Olá! Gostaria de agendar uma limpeza / consulta de clínica geral." href="#contato"><span class="k">09</span><h3>Clínica geral e limpeza</h3><p>Prevenção, restaurações e profilaxia para manter a saúde da boca em dia.</p><span class="go">Conversar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+</div></section>
+
+<section class="man"><div class="wrap"><div class="box">
+  <div class="ph"><img src="fotos/atendimento.jpg" alt="Dra. Flávia Lopes atendendo uma paciente" loading="lazy" style="object-position:50% 35%"></div>
+  <div class="tx">
+    <span class="kick rv">Nosso jeito de cuidar</span>
+    <blockquote class="rv" style="margin-top:20px">Muito além do tratamento, <em>cultivamos amizades</em>.</blockquote>
+    <p class="rv">A confiança nasce do cuidado, da escuta e do respeito. Por isso tratamos nossos pacientes como amigos, num ambiente acolhedor, onde você se sinta à vontade para sorrir de verdade.</p>
+    <div class="vals">
+      <div class="rv"><b>Escuta</b><span>Cada consulta começa entendendo o que você sente.</span></div>
+      <div class="rv"><b>Clareza</b><span>Você entende cada etapa antes de decidir.</span></div>
+      <div class="rv"><b>Acompanhamento</b><span>Retornos para o sorriso durar.</span></div>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="fq" id="duvidas" style="padding-top:0"><div class="wrap g">
+  <div><span class="kick rv">Dúvidas</span><h2 class="h2 rv">Perguntas <em>frequentes</em></h2><p class="sub rv">Não achou sua resposta? Chame a clínica no WhatsApp.</p></div>
+  <div class="rv">
+    <div class="acc" data-open="true"><button aria-expanded="true" aria-controls="r1" id="q1">Como faço para agendar?<span class="pm" aria-hidden="true"></span></button><div class="pn" id="r1" role="region" aria-labelledby="q1"><div><p>É só tocar em “Agendar pelo WhatsApp”. A equipe responde por lá e combina com você o melhor horário para a avaliação.</p></div></div></div>
+    <div class="acc" data-open="false"><button aria-expanded="false" aria-controls="r2" id="q2">Implante dói?<span class="pm" aria-hidden="true"></span></button><div class="pn" id="r2" role="region" aria-labelledby="q2"><div><p>O procedimento é feito com anestesia local, e o pós-operatório é acompanhado de perto. Na avaliação, a Dra. Flávia explica como será no seu caso e tira todas as dúvidas antes de começar.</p></div></div></div>
+    <div class="acc" data-open="false"><button aria-expanded="false" aria-controls="r3" id="q3">Limpeza dental (profilaxia) dói?<span class="pm" aria-hidden="true"></span></button><div class="pn" id="r3" role="region" aria-labelledby="q3"><div><p>A profilaxia é um procedimento de rotina que remove placa bacteriana, tártaro e manchas superficiais. Em geral é tranquila, e quanto mais em dia estiver, mais rápida e confortável fica.</p></div></div></div>
+    <div class="acc" data-open="false"><button aria-expanded="false" aria-controls="r4" id="q4">Meu siso não dói. Preciso tirar?<span class="pm" aria-hidden="true"></span></button><div class="pn" id="r4" role="region" aria-labelledby="q4"><div><p>Nem sempre, mas mesmo sem dor o siso pode empurrar outros dentes, inflamar a gengiva, criar áreas difíceis de limpar e até causar infecções. Uma avaliação com exame de imagem mostra se é o caso de extrair.</p></div></div></div>
+    <div class="acc" data-open="false"><button aria-expanded="false" aria-controls="r5" id="q5">Gengiva sangrando é normal?<span class="pm" aria-hidden="true"></span></button><div class="pn" id="r5" role="region" aria-labelledby="q5"><div><p>Não. Sangramento costuma ser sinal de gengivite, que além da boca está associada a problemas no coração, no controle do diabetes e na gravidez. Vale marcar uma avaliação para tratar cedo.</p></div></div></div>
+  </div>
+</div></section>
+
+<div class="fin"><div class="wrap"><div class="box">
+  <div>
+    <span class="kick rv" style="color:#d6e4fb">Agenda aberta</span>
+    <h2 class="h2 rv" style="margin-top:18px">Seu novo sorriso começa com <em>uma mensagem</em>.</h2>
+    <p class="rv">Agende sua avaliação com a Dra. Flávia Lopes pelo WhatsApp.</p>
+  </div>
+  <div class="cta rv">
+    <a class="btn b1" data-wa="Olá! Vim pelo site e gostaria de agendar uma avaliação com a Dra. Flávia." href="#contato">Agendar pelo WhatsApp</a>
+  </div>
+</div></div></div>
+
+<section class="ct" id="contato" style="padding-top:0"><div class="wrap">
+  <span class="kick rv">Contato</span>
+  <h2 class="h2 rv" style="margin-bottom:40px">Venha nos <em>conhecer</em>.</h2>
+  <div class="g">
+    <div class="info">
+      <a class="it rv" href="https://www.google.com/maps/search/?api=1&query=Av.+Maj.+Leo+Lerro,+1515,+S%C3%A3o+Judas,+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+SP" target="_blank" rel="noopener"><span class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><small>Endereço</small><b>Av. Maj. Leo Lerro, 1515, Sala 01</b><br>São Judas, São José do Rio Preto, SP<br>CEP 15075-230</div></a>
+      <a class="it rv" data-wa="Olá! Vim pelo site e gostaria de agendar uma avaliação com a Dra. Flávia." href="https://wa.me/5517988073430" target="_blank" rel="noopener"><span class="o"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg></span><div><small>WhatsApp</small><b>(17) 98807-3430</b></div></a>
+      <a class="it rv" href="https://www.instagram.com/odontologialopes.rp/" target="_blank" rel="noopener"><span class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><div><small>Instagram</small><b>@odontologialopes.rp</b></div></a>
+    </div>
+    <div class="map rv"><iframe loading="lazy" title="Mapa da Lopes Odontologia" src="https://www.google.com/maps?q=Av.+Maj.+Leo+Lerro,+1515,+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+SP&output=embed"></iframe></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap in">
+  <span>Lopes Odontologia · Dra. Flávia Lopes, CRO-SP 91048 · São José do Rio Preto, SP</span>
+  <span>Prévia por <b>ImpulzAI Tecnologia</b></span>
+</div></footer>
+
+<a class="wa" data-wa="Olá! Vim pelo site e gostaria de agendar uma avaliação com a Dra. Flávia." href="#contato" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg></a>
+<div class="mbar">
+  <a class="l" href="https://www.google.com/maps/search/?api=1&query=Av.+Maj.+Leo+Lerro,+1515,+S%C3%A3o+Judas,+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Como chegar</a>
+  <a class="w" data-wa="Olá! Vim pelo site e gostaria de agendar uma avaliação com a Dra. Flávia." href="#contato"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Agendar no WhatsApp</a>
+</div>
+
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script src="/assets/vendor/SplitText.min.js"></script>
+<script>
+(()=>{
+const WA='5517988073430';
+// todos os botões de agendamento abrem o WhatsApp com a mensagem certa
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+// acordeão
+document.querySelectorAll('.acc button').forEach(b=>b.addEventListener('click',()=>{const a=b.closest('.acc'),o=a.dataset.open!=='true';a.dataset.open=o;b.setAttribute('aria-expanded',o)}));
+const root=document.documentElement,nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>40),{passive:true});
+if(!window.gsap||!window.ScrollTrigger){root.classList.add('nogsap');return}
+gsap.registerPlugin(ScrollTrigger,...(window.SplitText?[SplitText]:[]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+gsap.defaults({ease:'power3.out'});
+// abertura
+if(!reduce){
+  const tl=gsap.timeline({delay:.1});
+  const h=$('.hero h1');
+  if(window.SplitText){const sp=SplitText.create(h,{type:'lines',mask:'lines'});tl.from(sp.lines,{yPercent:105,duration:1.1,ease:'expo.out',stagger:.09},.1)}
+  else tl.from(h,{y:24,autoAlpha:0,duration:.8},.1);
+  tl.from('.hero .kick',{y:10,autoAlpha:0,duration:.6},0)
+    .from('.hero .lead,.hero .cta,.hero .facts',{y:16,autoAlpha:0,duration:.8,stagger:.08},.45)
+    .from('.port .fr',{clipPath:'inset(100% 0 0 0 round 240px 240px 26px 26px)',duration:1.4,ease:'expo.inOut'},.15)
+    .from('.port .fr img',{scale:1.25,duration:1.8,ease:'expo.out'},.4)
+    .from('.port .card',{x:-24,autoAlpha:0,duration:.8},1)
+    .from('.port .tag',{y:-12,autoAlpha:0,duration:.7},1.1);
+  gsap.to('.port .fr img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+}
+// nav some ao descer
+ScrollTrigger.create({start:120,end:'max',onUpdate:s=>nav.classList.toggle('hid',s.direction===1&&s.scroll()>500)});
+// blocos ao rolar
+ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,duration:reduce?.3:.9,stagger:.07,overwrite:true})});
+// títulos linha a linha
+if(!reduce&&window.SplitText)$$('section .h2,.fin .h2').forEach(h=>{h.classList.remove('rv');gsap.set(h,{autoAlpha:1,y:0});const sp=SplitText.create(h,{type:'lines',mask:'lines'});gsap.from(sp.lines,{yPercent:105,duration:1,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:h,start:'top 88%',once:true}})});
+// trajetória: a linha azul acompanha a rolagem
+const fill=$('#tl .fill');
+if(fill){gsap.to(fill,{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 70%',end:'bottom 60%',scrub:true}});
+  $$('#tl .li').forEach(li=>ScrollTrigger.create({trigger:li,start:'top 62%',onEnter:()=>li.classList.add('on'),onLeaveBack:()=>li.classList.remove('on')}))}
+// etapas do implante: destaca a etapa em foco
+$$('.step').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 60%',end:'bottom 40%',toggleClass:'on'}));
+if(!reduce){
+  $$('.step .ph img,.man .ph img').forEach(img=>gsap.fromTo(img,{yPercent:-6,scale:1.12},{yPercent:6,ease:'none',scrollTrigger:{trigger:img.parentElement,scrub:true}}));
+}
+// 3D: ponteiro + rolagem na seção de implantes
+addEventListener('impulz3d',e=>{const st=e.detail;if(!st)return;
+  if(reduce){st.intro=1;return}
+  gsap.to(st,{intro:1,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'.stage',start:'top 80%',once:true}});
+  const rx=gsap.quickTo(st,'rx',{duration:.8,ease:'power3'}),ry=gsap.quickTo(st,'ry',{duration:.8,ease:'power3'});
+  const sec=$('.imp');
+  sec.addEventListener('pointermove',ev=>{const r=sec.getBoundingClientRect();ry((ev.clientX-r.left)/r.width*2-1);rx((ev.clientY-r.top)/r.height*2-1)});
+  sec.addEventListener('pointerleave',()=>{rx(0);ry(0)});
+  gsap.to(st,{scroll:1,ease:'none',scrollTrigger:{trigger:'.imp',start:'top bottom',end:'bottom top',scrub:1}});
+});
+})();
+</script>
+<script type="module">
+import('/assets/impulz3d.js?v=1').then(m=>{const c=document.querySelector('.stage canvas');const st=c&&m.mount(c);dispatchEvent(new CustomEvent('impulz3d',{detail:st}))}).catch(()=>{document.querySelector('.stage')?.classList.add('no3d')});
+</script>
+</body>
+</html>
