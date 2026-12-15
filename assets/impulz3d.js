@@ -2,7 +2,7 @@
 // blockout -> estrutura -> forma -> material -> luz -> interação -> otimização).
 // Uso: <canvas data-model="oficina|odonto|odontoped|fisio|estetica"> dentro de .stage
 import * as THREE from 'three';
-import { RoomEnvironment } from '/assets/vendor/RoomEnvironment.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888';
 const lathe = (pts, seg = 96) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"/assets/vendor/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"../assets/vendor/three.module.min.js"}}</script>
 <style>
 :root{
   --ink:#0d1b33;--navy:#132a52;--blue:#2f6fd6;--blue2:#8fb5f0;--sky:#e6eefb;--bone:#f6f4f0;--paper:#fffdfa;
@@ -417,9 +417,9 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   <a class="w" data-wa="Olá! Vim pelo site e gostaria de agendar uma avaliação com a Dra. Flávia." href="#contato"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Agendar no WhatsApp</a>
 </div>
 
-<script src="/assets/vendor/gsap.min.js"></script>
-<script src="/assets/vendor/ScrollTrigger.min.js"></script>
-<script src="/assets/vendor/SplitText.min.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/SplitText.min.js"></script>
 <script>
 (()=>{
 const WA='5517988073430';
@@ -476,7 +476,7 @@ addEventListener('impulz3d',e=>{const st=e.detail;if(!st)return;
 })();
 </script>
 <script type="module">
-import('/assets/impulz3d.js?v=1').then(m=>{const c=document.querySelector('.stage canvas');const st=c&&m.mount(c);dispatchEvent(new CustomEvent('impulz3d',{detail:st}))}).catch(()=>{document.querySelector('.stage')?.classList.add('no3d')});
+import('../assets/impulz3d.js?v=1').then(m=>{const c=document.querySelector('.stage canvas');const st=c&&m.mount(c);dispatchEvent(new CustomEvent('impulz3d',{detail:st}))}).catch(()=>{document.querySelector('.stage')?.classList.add('no3d')});
 </script>
 </body>
 </html>
